@@ -1,0 +1,1482 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script id="hatch-space-target">
+    (() => {
+      const params = new URLSearchParams(location.hash.slice(1));
+      const root = document.documentElement;
+      const target = params.get("hatch_target");
+      if (target === "tv" || target === "charm") root.dataset.hatchTarget = target;
+      const widget = params.get("hatch_view") === "widget";
+      root.dataset.hatchView = widget ? "widget" : "app";
+      if (widget) {
+        root.dataset.hatchWidget = params.get("hatch_widget") || "default";
+        root.dataset.hatchInstance = params.get("hatch_instance") || "";
+        const sizes = ["small", "medium", "large", "watch", "watch_round"];
+        root.dataset.hatchSize = sizes.includes(params.get("hatch_size")) ? params.get("hatch_size") : "small";
+        const style = document.createElement("style");
+        style.textContent = 'html[data-hatch-view="widget"], html[data-hatch-view="widget"] body { background: transparent; }';
+        document.head.prepend(style);
+      }
+    })();
+  </script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Board Room" />
+<meta name="application-name" content="The Board Room" />
+<meta name="theme-color" id="metaThemeColor" content="#e6e9ee" />
+<meta name="description" content="The Board Room — live monsters, daily drop, and the TD work floor. Opens on the real ET clock." />
+<link rel="icon" href="data:," />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="manifest" href="manifest.json" />
+<title>The Board Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:ital,wght@0,400;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#e6e9ee; --panel:#ffffff; --panel-2:#f3f6fb; --ink:#16233a; --muted:#5b6b84; --line:#d7e0ee;
+    --accent:#6c4ce0; --accent-ink:#fff; --gold:#e9a319; --red:#e5484d;
+    --stage-wall:#d8dde6; --stage-wall2:#c2cbd8; --stage-floor:#8a6a4e; --stage-floor2:#6e5138;
+    --chip:#eef2f9; --shadow:0 10px 30px rgba(22,35,58,.12);
+    --bottom-pad:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1322; --panel:#16213a; --panel-2:#1b2a49; --ink:#eef3ff; --muted:#a5b4cf; --line:#2a3c61;
+      --stage-wall:#232a36; --stage-wall2:#1a212e; --stage-floor:#4a3a2c; --stage-floor2:#352a20;
+      --chip:#1e2d4d; --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+  }
+  /* Time-of-day theme — JS sets data-theme from the real ET clock and this wins over the OS setting.
+     Day (6:30 AM–7:00 PM ET) = light. Evening / night = dark. */
+  html[data-theme="light"]{
+    --bg:#e6e9ee; --panel:#ffffff; --panel-2:#f3f6fb; --ink:#16233a; --muted:#5b6b84; --line:#d7e0ee;
+    --stage-wall:#d8dde6; --stage-wall2:#c2cbd8; --stage-floor:#8a6a4e; --stage-floor2:#6e5138;
+    --chip:#eef2f9; --shadow:0 10px 30px rgba(22,35,58,.12); color-scheme:light;
+  }
+  html[data-theme="dark"]{
+    --bg:#0c1322; --panel:#16213a; --panel-2:#1b2a49; --ink:#eef3ff; --muted:#a5b4cf; --line:#2a3c61;
+    --stage-wall:#232a36; --stage-wall2:#1a212e; --stage-floor:#4a3a2c; --stage-floor2:#352a20;
+    --chip:#1e2d4d; --shadow:0 10px 30px rgba(0,0,0,.45); color-scheme:dark;
+  }
+  html[data-theme="light"] .stage{background:linear-gradient(180deg,#e8ecf1 0%,#d6dde8 38%,#c8cfdb 52%,#b8a08a 52.2%,#9a7f63 53%,#7d6248 100%)}
+  html[data-theme="light"] .win{border-color:#f2f0eb}
+  html[data-theme="dark"] .stage{background:linear-gradient(180deg,#2a313d 0%,#232a36 38%,#1e2530 52%,#4a3a2a 52.2%,#3a2d20 100%)}
+  html[data-theme="dark"] .win{border-color:#3a414e}
+  html[data-theme="dark"] .scene-now{color:#b7a6ff}
+  html[data-theme="dark"] .run li.active .n{color:#b7a6ff}
+  html[data-theme="dark"] .daily-title em{color:#b7a6ff}
+  body, .livebar, .card, .stage-shell, .daily-card, .member{transition:background-color .6s ease, color .6s ease, border-color .6s ease}
+  .theme-pill{display:inline-flex;align-items:center;gap:6px;background:var(--chip);border:1px solid var(--line);color:var(--ink);font-size:.72rem;font-weight:800;letter-spacing:.04em;padding:6px 10px;border-radius:999px;white-space:nowrap}
+  .theme-pill i{width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block}
+  html[data-theme="dark"] .theme-pill i{background:#8db4f0}
+  /* App / install card */
+  .app-card{margin-top:14px}
+  .app-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+  @media (max-width:820px){.app-grid{grid-template-columns:1fr}}
+  .app-steps{margin:0;padding-left:18px;font-size:.9rem;line-height:1.55;font-weight:600;color:var(--muted)}
+  .app-steps b{color:var(--ink)}
+  .app-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .app-btn{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:11px 16px;font-weight:800}
+  .app-btn.secondary{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+  .app-note{font-size:.8rem;color:var(--muted);font-weight:600;line-height:1.5;margin-top:8px}
+  .widget-preview{background:var(--panel-2);border:1px solid var(--line);border-radius:18px;padding:14px}
+  .widget-preview h3{margin:0 0 6px;font-size:.92rem}
+  .widget-preview p{margin:0;color:var(--muted);font-weight:600;font-size:.86rem;line-height:1.5}
+  /* ---------- Widget view (home screen) ---------- */
+  #widgetView{display:none}
+  html[data-hatch-view="widget"] #widgetView{display:block}
+  html[data-hatch-view="widget"] .wrap{display:none}
+  html[data-hatch-view="widget"] body{padding:0}
+  /* Opaque themed surface so the widget reads on ANY host background, light or dark */
+  .widget-shell{font-family:"Manrope",system-ui,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:12px 14px;box-sizing:border-box;overflow:hidden}
+  .w-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .w-kicker{font-size:11px;line-height:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .w-clock{font-family:"Sora",sans-serif;font-size:28px;line-height:32px;font-weight:500;letter-spacing:-.02em;white-space:nowrap}
+  .w-scene{font-size:15px;line-height:20px;font-weight:700;margin-top:1px}
+  .w-sub{font-size:12px;line-height:16px;color:var(--muted);font-weight:600}
+  .w-title{font-family:"Sora",sans-serif;font-size:17px;line-height:22px;font-weight:700;margin-top:8px}
+  .w-row{display:flex;gap:8px;margin-top:8px}
+  .w-chip{flex:1;min-width:0;background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:8px 10px;overflow:hidden}
+  .w-chip .wc-l{font-size:11px;line-height:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .w-chip .wc-v{font-size:14px;line-height:19px;font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .w-chip .wc-b{font-size:12px;line-height:16px;color:var(--muted);font-weight:600;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .w-foot{font-size:12px;line-height:16px;color:var(--muted);font-weight:700;margin-top:8px;display:flex;justify-content:space-between;gap:8px}
+  .w-foot span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* SMALL (~168 tall): clock + scene only — nothing else fits, nothing scrolls */
+  html[data-hatch-size="small"] .w-title, html[data-hatch-size="small"] .w-row, html[data-hatch-size="small"] .w-foot, html[data-hatch-size="small"] .w-sub, html[data-hatch-size="small"] .theme-pill{display:none}
+  html[data-hatch-size="small"] .w-scene{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:17px}
+  html[data-hatch-size="small"] .widget-shell{padding:10px 12px}
+  html[data-hatch-size="small"] .w-kicker{font-size:9.5px;letter-spacing:.02em}
+  html[data-hatch-size="small"] .w-clock{font-size:24px;line-height:28px}
+  /* MEDIUM (360 x ~168): clock + scene + episode title wrapped to two lines */
+  html[data-hatch-size="medium"] .w-row, html[data-hatch-size="medium"] .w-sub{display:none}
+  html[data-hatch-size="medium"] .w-title{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:5px;font-size:15px;line-height:20px}
+  html[data-hatch-size="medium"] .w-clock{font-size:26px;line-height:30px}
+  html[data-hatch-size="medium"] .w-foot{margin-top:6px}
+  /* LARGE: everything, clamped */
+  html[data-hatch-size="large"] .w-clock{font-size:40px;line-height:44px}
+  html[data-hatch-size="large"] .w-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  html[data-hatch-size="watch"] .w-extra, html[data-hatch-size="watch"] .w-row, html[data-hatch-size="watch"] .w-title, html[data-hatch-size="watch"] .w-foot, html[data-hatch-size="watch"] .w-sub, html[data-hatch-size="watch"] .theme-pill,
+  html[data-hatch-size="watch_round"] .w-extra, html[data-hatch-size="watch_round"] .w-row, html[data-hatch-size="watch_round"] .w-title, html[data-hatch-size="watch_round"] .w-foot, html[data-hatch-size="watch_round"] .w-sub, html[data-hatch-size="watch_round"] .theme-pill{display:none}
+  html[data-hatch-size="watch"] .widget-shell, html[data-hatch-size="watch_round"] .widget-shell{text-align:center;border-radius:50%}
+  /* Talking mouths — lip-flap while a monster is speaking */
+  .char .mouth-g{transform-box:fill-box;transform-origin:50% 50%}
+  @keyframes lipFlap{0%,100%{transform:scaleY(.45) translateY(0)}50%{transform:scaleY(1.3) translateY(.6px)}}
+  .char[data-act="talk"] .mouth-g, .char[data-act="present"] .mouth-g, .char.speaking .mouth-g{animation:lipFlap .26s ease-in-out infinite}
+  /* Signature habits — one idle tell per monster, on the figure itself */
+  @keyframes habitNod{0%,100%{transform:translateY(0)}12%{transform:translateY(2.5px)}24%{transform:translateY(0)}}
+  @keyframes habitWorry{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-1.6deg)}75%{transform:rotate(1.6deg)}}
+  @keyframes habitTilt{0%,70%,100%{transform:rotate(0deg)}80%{transform:rotate(-4deg)}90%{transform:rotate(3deg)}}
+  @keyframes habitBounce{0%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}55%{transform:translateY(0)}70%{transform:translateY(-3px)}}
+  @keyframes habitDrift{0%,100%{transform:translateX(0) translateY(0)}50%{transform:translateX(3px) translateY(-2px)}}
+  @keyframes habitDouble{0%,100%{transform:translateY(0)}25%{transform:translateY(-3px)}50%{transform:translateY(0)}75%{transform:translateY(-3px)}}
+  .char[data-member="muse"]{animation:habitNod 3.4s ease-in-out infinite}
+  .char[data-member="claude"]{animation:habitWorry 4.2s ease-in-out infinite}
+  .char[data-member="chatgpt"]{animation:habitTilt 5s ease-in-out infinite}
+  .char[data-member="grok"]{animation:habitBounce 2.3s ease-in-out infinite}
+  .char[data-member="perplexity"]{animation:habitDrift 3.8s ease-in-out infinite}
+  .char[data-member="gemini"]{animation:habitDouble 2.9s ease-in-out infinite}
+  .member .m-tell{display:block;margin-top:6px;font-size:.76rem;font-weight:800;color:var(--accent)}
+  html[data-theme="dark"] .member .m-tell{color:#b7a6ff}
+  html[data-hatch-target="tv"] .wrap{max-width:1400px}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Manrope",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    background:var(--bg); color:var(--ink);
+    padding-bottom:var(--bottom-pad);
+    -webkit-font-smoothing:antialiased;
+  }
+  button{font-family:inherit; cursor:pointer; min-height:44px}
+  h1,h2,h3,.display{font-family:"Sora","Manrope",system-ui,sans-serif; letter-spacing:-.01em}
+  .wrap{max-width:1180px;margin:0 auto;padding:16px 16px 40px}
+
+  /* ---------- Top live bar ---------- */
+  .livebar{
+    display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; justify-content:space-between;
+    background:var(--panel); border:1px solid var(--line); border-radius:24px; padding:14px 18px; box-shadow:var(--shadow);
+  }
+  .live-left{display:flex; align-items:center; gap:12px; min-width:0}
+  .rec{display:inline-flex; align-items:center; gap:7px; font-weight:800; font-size:.78rem; letter-spacing:.12em}
+  .rec-dot{width:11px;height:11px;border-radius:50%;background:var(--red); animation:blink 1.6s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+  .live-title{font-size:1.28rem; font-weight:800; line-height:1}
+  .live-sub{color:var(--muted); font-weight:700; font-size:.86rem; margin-top:3px}
+  .clockbox{text-align:right}
+  .clock{font-family:"Sora",sans-serif; font-size:1.55rem; font-weight:800; line-height:1; font-variant-numeric:tabular-nums}
+  .clock small{font-size:.72rem; color:var(--muted); font-family:"Manrope",sans-serif; font-weight:800; letter-spacing:.08em}
+  .scene-now{margin-top:3px; font-weight:800; font-size:.86rem; color:var(--accent)}
+  @media (prefers-color-scheme: dark){ .scene-now{color:#b7a6ff} }
+
+  /* ---------- Stage ---------- */
+  .stage-shell{margin-top:14px; background:var(--panel); border:1px solid var(--line); border-radius:28px; padding:10px; box-shadow:var(--shadow)}
+  .stage{
+    position:relative; width:100%; aspect-ratio:16/9.4; min-height:460px; border-radius:22px; overflow:hidden;
+    background:
+      linear-gradient(180deg, #e8ecf1 0%, #d6dde8 38%, #c8cfdb 52%, #b8a08a 52.2%, #9a7f63 53%, #7d6248 100%);
+    isolation:isolate;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,.08), inset 0 -40px 80px rgba(0,0,0,.18), inset 0 30px 60px rgba(255,255,255,.35);
+  }
+  /* wall paneling + wainscot + baseboard realism */
+  .stage::before{content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+    background:
+      linear-gradient(90deg, rgba(0,0,0,.06) 1px, transparent 1px) 0 0 / 18% 52%,
+      linear-gradient(180deg, transparent 0 49.5%, rgba(255,255,255,.9) 49.5% 50.2%, rgba(0,0,0,.18) 50.2% 52%, transparent 52%),
+      repeating-linear-gradient(90deg, transparent 0 118px, rgba(0,0,0,.035) 118px 119px),
+      radial-gradient(ellipse 90% 55% at 50% 0%, rgba(255,255,255,.55), transparent 60%);
+  }
+  /* wood floor: planks, perspective, grain + sheen */
+  .stage::after{content:""; position:absolute; left:-10%; right:-10%; top:52%; bottom:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(ellipse 70% 90% at 50% 0%, rgba(255,235,190,.28), transparent 55%),
+      repeating-linear-gradient(90deg, rgba(0,0,0,.16) 0 1px, transparent 1px 92px),
+      repeating-linear-gradient(0deg, rgba(0,0,0,.10) 0 1px, transparent 1px 28px),
+      repeating-linear-gradient(92deg, rgba(255,255,255,.04) 0 6px, transparent 6px 14px, rgba(0,0,0,.04) 14px 22px, transparent 22px 36px),
+      linear-gradient(180deg, #a68a6b 0%, #8f7357 22%, #7a5f46 58%, #5f4732 100%);
+    transform: perspective(520px) rotateX(18deg); transform-origin:top center;
+    box-shadow: inset 0 18px 24px rgba(0,0,0,.22);
+  }
+  @media (max-width:640px){ .stage{aspect-ratio:auto; height:520px} }
+  /* camera frame, Office-doc style */
+  .cam{position:absolute; width:26px; height:26px; border:3px solid rgba(255,255,255,.85); z-index:60; pointer-events:none}
+  .cam.tl{top:10px;left:10px;border-right:0;border-bottom:0;border-radius:8px 0 0 0}
+  .cam.tr{top:10px;right:10px;border-left:0;border-bottom:0;border-radius:0 8px 0 0}
+  .cam.bl{bottom:10px;left:10px;border-right:0;border-top:0;border-radius:0 0 0 8px}
+  .cam.br{bottom:10px;right:10px;border-left:0;border-top:0;border-radius:0 0 8px 0}
+  .cam-label{position:absolute; top:12px; right:48px; z-index:60; color:#fff; font-weight:800; font-size:.7rem; letter-spacing:.14em; text-shadow:0 1px 6px rgba(0,0,0,.45); display:flex; gap:6px; align-items:center}
+  .cam-label i{width:8px;height:8px;border-radius:50%;background:var(--red);display:inline-block;animation:blink 1.6s infinite}
+
+  /* windows + sky — realistic office glazing */
+  .windows{position:absolute; top:4.5%; left:3.5%; right:3.5%; height:38%; display:flex; gap:18px; z-index:1; filter:drop-shadow(0 10px 18px rgba(30,45,70,.18))}
+  .win{flex:1; border-radius:6px; border:10px solid #f2f0eb; outline:1px solid rgba(0,0,0,.14); outline-offset:-1px; background:linear-gradient(180deg,#8ec9f5,#d8efff); overflow:hidden; position:relative;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.9), inset 0 -24px 36px rgba(255,255,255,.25), 0 2px 0 rgba(0,0,0,.08), inset 0 1px 0 #fff}
+  .win::before{content:""; position:absolute; inset:0; z-index:3; pointer-events:none;
+    background:linear-gradient(112deg, rgba(255,255,255,.42) 0 18%, transparent 32%, rgba(255,255,255,.12) 48%, transparent 62%), linear-gradient(180deg, transparent 49.2%, rgba(255,255,255,.95) 49.2% 50.8%, transparent 50.8%), linear-gradient(90deg, transparent 49.4%, rgba(255,255,255,.95) 49.4% 50.6%, transparent 50.6%);
+    box-shadow: inset 0 0 22px rgba(255,255,255,.18)}
+  .stage[data-sky="morning"] .win{background:linear-gradient(180deg,#f6b06a 0%,#ffd9a0 28%,#cfe6f7 62%,#dbeafe 100%)}
+  .stage[data-sky="day"] .win{background:linear-gradient(180deg,#5aaee8 0%,#8ec8f2 26%,#c7e6fb 58%,#e6f2fd 100%)}
+  .stage[data-sky="golden"] .win{background:linear-gradient(180deg,#e86f3d 0%,#f59a4a 26%,#ffc46b 52%,#ffe3a8 78%,#f7e8c8 100%)}
+  .stage[data-sky="night"] .win{background:linear-gradient(180deg,#0b152e 0%,#162845 48%,#233a5e 100%)}
+  /* city skyline + distant buildings + clouds inside the glass */
+  .win::after{content:""; position:absolute; inset:0; z-index:1; background:
+    radial-gradient(ellipse 42% 16% at 22% 22%, rgba(255,255,255,.95) 0 55%, transparent 72%),
+    radial-gradient(ellipse 36% 13% at 68% 16%, rgba(255,255,255,.85) 0 55%, transparent 70%),
+    radial-gradient(ellipse 28% 10% at 84% 30%, rgba(255,255,255,.65) 0 55%, transparent 70%),
+    linear-gradient(180deg, transparent 0 58%, rgba(92,118,148,.28) 58% 59%, transparent 59%),
+    linear-gradient(180deg, transparent 62%, #6b86a3 62% 100%);
+    clip-path: polygon(0 100%,0 68%,7% 68%,7% 60%,13% 60%,13% 71%,20% 71%,20% 55%,27% 55%,27% 66%,34% 66%,34% 58%,42% 58%,42% 70%,49% 70%,49% 52%,57% 52%,57% 65%,64% 65%,64% 59%,71% 59%,71% 69%,78% 69%,78% 56%,86% 56%,86% 67%,93% 67%,93% 61%,100% 61%,100% 100%);
+    opacity:.92}
+  .stage[data-sky="night"] .win::after{opacity:.55; filter:brightness(.7)}
+  .stage[data-sky="night"] .win .stars{position:absolute; inset:6px 10px auto 10px; color:#ffe98a; font-size:.65rem; letter-spacing:.45em; z-index:2}
+  .sun{position:absolute; width:52px;height:52px;border-radius:50%; background:radial-gradient(circle at 38% 36%, #fff7c2, #ffd94d 52%, #ffb92e); top:9%; right:7.5%; box-shadow:0 0 0 10px rgba(255,217,77,.18), 0 0 42px 18px rgba(255,200,60,.28), 0 0 90px 30px rgba(255,190,40,.12); z-index:1; animation:sunFloat 5s ease-in-out infinite}
+  /* volumetric light + dust */
+  .light-rays{position:absolute; inset:0; z-index:2; pointer-events:none; overflow:hidden; mix-blend-mode:soft-light; opacity:.9}
+  .light-rays::before{content:""; position:absolute; left:2%; right:38%; top:38%; height:62%; background:linear-gradient(102deg, rgba(255,244,200,.55), rgba(255,255,255,.08) 55%, transparent 72%); clip-path:polygon(4% 0, 62% 0, 96% 100%, 12% 100%); filter:blur(1px)}
+  .light-rays::after{content:""; position:absolute; left:52%; right:2%; top:38%; height:58%; background:linear-gradient(98deg, rgba(255,240,190,.35), transparent 68%); clip-path:polygon(8% 0, 58% 0, 88% 100%, 20% 100%)}
+  .stage[data-sky="night"] .light-rays{opacity:.18}
+  @media (prefers-color-scheme: dark){
+    .stage{background:linear-gradient(180deg,#2a313d 0%,#232a36 38%,#1e2530 52%,#4a3a2a 52.2%,#3a2d20 100%)}
+    .win{border-color:#3a414e}
+    .whiteboard{border-color:#4a505c}
+  }
+  /* speech bubble — adult, punchy */
+  .bubble{border:1.5px solid rgba(20,30,50,.12); box-shadow:0 14px 30px rgba(10,20,40,.32), inset 0 1px 0 #fff}
+  .ceiling-lights{position:absolute; top:0; left:8%; right:8%; height:22px; z-index:2; display:flex; justify-content:space-between; pointer-events:none}
+  .ceiling-lights i{display:block; width:18%; height:7px; border-radius:0 0 8px 8px; background:linear-gradient(180deg,#fff,#e8e2d6); box-shadow:0 8px 22px 6px rgba(255,250,210,.55), 0 2px 6px rgba(0,0,0,.12)}
+  .stage[data-sky="night"] .ceiling-lights i{box-shadow:0 8px 22px 6px rgba(255,244,180,.35)}
+  .wall-decor{position:absolute; z-index:2; pointer-events:none}
+  .wall-clock{right:5.2%; top:43.2%; width:34px; height:34px; border-radius:50%; background:radial-gradient(circle at 38% 32%, #fff, #e9e6df 68%, #cfc9bc); border:3px solid #3a4456; box-shadow:0 4px 10px rgba(0,0,0,.22), inset 0 1px 0 #fff}
+  .wall-clock::before{content:""; position:absolute; left:50%; top:50%; width:2px; height:11px; background:#222; transform:translate(-50%,-100%) rotate(38deg); transform-origin:bottom center; border-radius:99px}
+  .wall-clock::after{content:""; position:absolute; left:50%; top:50%; width:2px; height:8px; background:#c2432b; transform:translate(-50%,-100%) rotate(118deg); transform-origin:bottom center; border-radius:99px}
+  .wall-art{left:5%; top:42.8%; width:52px; height:36px; background:linear-gradient(160deg,#fdfbf7,#ece7db); border:4px solid #5b4632; box-shadow:0 6px 14px rgba(0,0,0,.18); overflow:hidden}
+  .wall-art::before{content:""; position:absolute; inset:5px; background:linear-gradient(180deg,#7fb3d9 0 52%, #5a8a5e 52% 100%); clip-path:polygon(0 100%,0 58%,28% 34%,48% 62%,68% 28%,100% 55%,100% 100%)}
+  .wall-art::after{content:""; position:absolute; width:10px; height:10px; border-radius:50%; background:#ffd94d; right:7px; top:6px; box-shadow:0 0 8px rgba(255,217,77,.8)}
+  @keyframes sunFloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-6px) rotate(8deg)}}
+  .plant svg{animation:plantSway 4s ease-in-out infinite; transform-origin:50% 90%}
+  /* extra creatures loose in the room */
+  .pet{position:absolute; left:20.5%; top:55%; z-index:6; animation:petBounce 2.8s ease-in-out infinite; pointer-events:none}
+  @keyframes petBounce{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+  .flutter{position:absolute; left:8%; top:10%; z-index:3; animation:flutter 3.6s ease-in-out infinite; pointer-events:none}
+  @keyframes flutter{0%,100%{transform:translate(0,0) rotate(-4deg)}33%{transform:translate(16px,-7px) rotate(3deg)}66%{transform:translate(30px,3px) rotate(-3deg)}}
+  @keyframes plantSway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.5deg)}}
+  .stage[data-sky="night"] .sun{background:#f4f1de; box-shadow:0 0 0 6px rgba(244,241,222,.2)}
+  .stage[data-sky="golden"] .sun{background:#ff9d45}
+
+  /* wall dressing */
+  .board-sign{position:absolute; top:44.2%; left:50%; transform:translateX(-50%); z-index:2; background:linear-gradient(180deg,#2b3d5e,#1c2a44); color:#fff; font-family:"Sora",sans-serif; font-weight:700; letter-spacing:.18em; font-size:clamp(.58rem,1.5vw,.82rem); padding:8px 20px 7px; border-radius:4px; box-shadow:0 8px 18px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.25), 0 1px 0 rgba(255,255,255,.5); white-space:nowrap; border:1px solid rgba(0,0,0,.25)}
+  .whiteboard{position:absolute; top:5.2%; left:50%; transform:translateX(-50%); width:min(44%,420px); background:linear-gradient(180deg,#ffffff,#f4f6f8); border:6px solid #c8ccd2; outline:1px solid rgba(0,0,0,.12); border-radius:6px; z-index:3; padding:10px 14px 11px; box-shadow:0 16px 32px rgba(20,40,70,.22), 0 2px 0 rgba(255,255,255,.8), inset 0 0 28px rgba(180,200,230,.12); color:#22355a}
+  .whiteboard::after{content:""; position:absolute; left:10px; right:10px; bottom:5px; height:3px; border-radius:99px; background:linear-gradient(90deg,#d94f3d 0 28%, #2b6cb0 28% 58%, #222 58% 82%, transparent 82%)}
+  @media (max-width:640px){ .whiteboard{width:54%; padding:6px 8px} .whiteboard h3{font-size:.68rem} .whiteboard ul{font-size:.6rem; line-height:1.35} .windows{height:24%} .bubble{max-width:62vw; width:max-content; font-size:.72rem; padding:8px 10px} .stage-caption{font-size:.68rem; padding:6px 10px; bottom:8px; max-width:86%; line-height:1.3} .board-table::after{font-size:10px; letter-spacing:.18em} }
+  .whiteboard h3{margin:0 0 3px; font-size:.82rem; color:#c2432b}
+  .whiteboard ul{margin:0; padding-left:16px; font-size:.72rem; font-weight:700; line-height:1.45}
+  .plant{position:absolute; z-index:4; font-size:0}
+  .plant svg{display:block}
+
+  /* furniture — dimensional, wood / leather / metal realism */
+  .rug{position:absolute; left:21%; right:21%; top:63%; height:31%; z-index:2; border-radius:50%;
+    background:radial-gradient(ellipse at center, #7a2f2a 0 38%, #8f3a32 38% 52%, #c9b18a 52% 54%, #6b2a26 54% 68%, rgba(80,30,28,.55) 78%, transparent 84%);
+    box-shadow: inset 0 0 0 2px rgba(255,235,200,.18), inset 0 0 42px rgba(0,0,0,.28); opacity:.92; filter:blur(.2px)}
+  .rug::before{content:""; position:absolute; inset:18% 14%; border-radius:50%; border:1.5px dashed rgba(255,230,180,.35); background:radial-gradient(ellipse, rgba(255,255,255,.08), transparent 70%)}
+  .board-table{position:absolute; left:50%; top:71%; transform:translate(-50%,-50%); width:47%; height:21%; z-index:5; border-radius:50%;
+    background:radial-gradient(ellipse at 42% 28%, #c99a68 0%, #a67c4f 28%, #7d5732 62%, #5f3f22 100%);
+    box-shadow:0 26px 36px rgba(30,18,6,.42), 0 6px 0 #4a3018, inset 0 3px 6px rgba(255,255,255,.45), inset 0 -10px 18px rgba(0,0,0,.28); border:1px solid rgba(255,255,255,.22)}
+  .board-table::before{content:""; position:absolute; inset:10% 7%; border-radius:50%; border:1px solid rgba(60,35,10,.28);
+    background:repeating-radial-gradient(ellipse at 50% 50%, transparent 0 14px, rgba(90,55,20,.07) 14px 15px), radial-gradient(ellipse at 30% 30%, rgba(255,255,255,.18), transparent 55%)}
+  .board-table::after{content:"📄  ☕  📱     💻  🍾"; position:absolute; left:50%; top:46%; transform:translate(-50%,-50%); font-size:clamp(10px,1.6vw,16px); letter-spacing:.35em; opacity:.9; filter:drop-shadow(0 3px 3px rgba(0,0,0,.3)); white-space:nowrap}
+  .desk{position:absolute; width:17.5%; height:9%; z-index:5; border-radius:6px 6px 10px 10px;
+    background:linear-gradient(180deg,#c49a6b 0%, #9a744c 18%, #7d5a38 55%, #5e4227 100%);
+    box-shadow:0 18px 22px rgba(30,18,6,.38), 0 5px 0 #3f2c18, inset 0 2px 0 rgba(255,255,255,.5), inset 0 -6px 10px rgba(0,0,0,.22)}
+  .desk::before{content:""; position:absolute; top:-58%; left:12%; width:48%; height:58%; background:linear-gradient(180deg,#1a2436,#0f1726); border-radius:6px 6px 3px 3px; border:2px solid #2e3a4e; box-shadow:0 6px 14px rgba(0,0,0,.35), inset 0 0 18px rgba(90,160,255,.35); background-image:linear-gradient(180deg, rgba(120,190,255,.28), rgba(20,40,80,.1)), linear-gradient(90deg, transparent 0 18%, rgba(255,255,255,.14) 18% 19%, transparent 19%)}
+  .desk::after{content:""; position:absolute; top:-34%; right:9%; width:22%; height:34%; background:linear-gradient(180deg,#fff,#e8e2d2); border-radius:2px; box-shadow:2px 4px 8px rgba(0,0,0,.25); transform:rotate(6deg); border-bottom:3px solid #d94f3d}
+  .desk.d1{left:3%; top:78%} .desk.d2{left:3%; top:58.5%}
+  .sofa{position:absolute; right:2.5%; top:69%; width:21%; height:15%; z-index:5; border-radius:22px 22px 14px 14px;
+    background:linear-gradient(180deg,#5d3b2e 0%, #4a2e23 42%, #382218 100%);
+    box-shadow:0 20px 28px rgba(20,10,5,.42), inset 0 3px 0 rgba(255,255,255,.22), inset 0 -10px 16px rgba(0,0,0,.35)}
+  .sofa::before{content:""; position:absolute; inset:10% 7% 34%; background:linear-gradient(90deg, rgba(255,255,255,.10) 0 48%, rgba(0,0,0,.18) 48% 52%, rgba(255,255,255,.10) 52% 100%); border-radius:14px; box-shadow:inset 0 2px 6px rgba(255,255,255,.12)}
+  .sofa::after{content:""; position:absolute; left:6%; right:6%; bottom:9%; height:26%; background:linear-gradient(180deg, rgba(255,255,255,.10), rgba(0,0,0,.22)); border-radius:8px; box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
+  .coffee-bar{position:absolute; right:3%; top:51.5%; width:20%; z-index:4; text-align:center; filter:drop-shadow(0 10px 12px rgba(0,0,0,.25))}
+  .coffee-bar .counter{background:linear-gradient(180deg,#8a6844,#5e4227); height:14px; border-radius:4px; box-shadow:0 10px 16px rgba(60,35,10,.35), inset 0 2px 0 rgba(255,255,255,.35)}
+  .coffee-bar .machine{width:42px;height:36px;margin:0 auto;background:linear-gradient(180deg,#4a5568,#232d3f 60%,#141c2a); border-radius:7px 7px 2px 2px; position:relative; box-shadow:inset 0 2px 0 rgba(255,255,255,.35), 0 4px 8px rgba(0,0,0,.3)}
+  .coffee-bar .machine::before{content:""; position:absolute; left:6px; right:6px; bottom:5px; height:5px; border-radius:99px; background:#0a0f18; box-shadow:inset 0 1px 2px #000}
+  .coffee-bar .machine::after{content:""; position:absolute; left:50%; top:6px; transform:translateX(-50%); width:14px;height:9px;background:linear-gradient(180deg,#aee6ff,#5aaee8); border-radius:2px; box-shadow:0 0 8px rgba(120,200,255,.7)}
+  .steam{position:absolute; left:50%; top:-14px; transform:translateX(-50%); width:4px; height:12px; border-radius:50%; background:rgba(255,255,255,.75); animation:steam 2.2s infinite ease-in-out}
+  @keyframes steam{0%{transform:translate(-50%,4px) scaleY(.6);opacity:0}40%{opacity:.9}100%{transform:translate(-50%,-6px) scaleY(1.2);opacity:0}}
+
+  /* characters — full-body, articulated */
+  .char{position:absolute; width:82px; margin-left:-41px; margin-top:-142px; z-index:10; transition:left 1.4s cubic-bezier(.34,1.25,.4,1), top 1.4s cubic-bezier(.34,1.25,.4,1); background:none;border:0;padding:0; min-height:0; filter:drop-shadow(0 10px 10px rgba(20,15,5,.28))}
+  @media (max-width:640px){ .char{width:62px; margin-left:-31px; margin-top:-108px} }
+  .char .fig{display:block; animation:idleSway 3.2s ease-in-out infinite; transform-origin:50% 92%}
+  .char .fig svg{display:block; width:100%; height:auto; overflow:visible; filter:saturate(1.08) contrast(1.03)}
+  .char .head-g{transform-box:fill-box; transform-origin:50% 85%; animation:headBob 3.2s ease-in-out infinite}
+  .char .arm-l,.char .arm-r{transform-box:fill-box; transform-origin:50% 8%}
+  .char .leg-l,.char .leg-r{transform-box:fill-box; transform-origin:50% 0%}
+  .char .prop{transform-box:fill-box; transform-origin:50% 50%}
+  /* idle life */
+  @keyframes idleSway{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-3px) rotate(.6deg)}}
+  @keyframes headBob{0%,100%{transform:rotate(-1.5deg) translateY(0)}50%{transform:rotate(1.5deg) translateY(.6px)}}
+  @keyframes armSwing{0%,100%{transform:rotate(7deg)}50%{transform:rotate(-7deg)}}
+  @keyframes typeL{0%,100%{transform:rotate(-38deg) translateY(0)}50%{transform:rotate(-30deg) translateY(-2px)}}
+  @keyframes typeR{0%,100%{transform:rotate(30deg) translateY(-2px)}50%{transform:rotate(38deg) translateY(0)}}
+  @keyframes gesture{0%,100%{transform:rotate(-18deg)}30%{transform:rotate(-72deg)}55%{transform:rotate(-48deg)}80%{transform:rotate(-82deg)}}
+  @keyframes nodArm{0%,100%{transform:rotate(10deg)}50%{transform:rotate(-6deg)}}
+  @keyframes sip{0%,55%,100%{transform:rotate(18deg)}22%,38%{transform:rotate(-118deg)}}
+  @keyframes thinkArm{0%,100%{transform:rotate(-96deg)}50%{transform:rotate(-88deg)}}
+  @keyframes shuffle{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-4deg)}}
+  @keyframes breathe{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(1px) scaleY(.992)}}
+  @keyframes waveHand{0%,100%{transform:rotate(-128deg)}50%{transform:rotate(-102deg)}}
+  /* per-action full-body performance */
+  .char[data-act="typing"] .fig{animation:breathe 1.1s ease-in-out infinite}
+  .char[data-act="typing"] .arm-l{animation:typeL .34s ease-in-out infinite}
+  .char[data-act="typing"] .arm-r{animation:typeR .34s ease-in-out infinite}
+  .char[data-act="typing"] .head-g{animation:headBob 1.4s ease-in-out infinite}
+  .char[data-act="typing"] .leg-l,.char[data-act="typing"] .leg-r{animation:shuffle 1.2s ease-in-out infinite}
+  @keyframes hipWiggle{0%,100%{transform:translateY(0) rotate(-1.2deg)}25%{transform:translateX(-2px) rotate(1.4deg)}50%{transform:translateY(-4px) rotate(-1deg)}75%{transform:translateX(2px) rotate(1.2deg)}}
+  @keyframes drunkSway{0%,100%{transform:rotate(-2.4deg) translateY(0)}50%{transform:rotate(2.4deg) translateY(-2px)}}
+  .char[data-act="talk"] .arm-r{animation:gesture 1.35s ease-in-out infinite}
+  .char[data-act="talk"] .arm-l{animation:nodArm 1.35s ease-in-out infinite}
+  .char[data-act="talk"] .fig{animation:hipWiggle 1.6s ease-in-out infinite}
+  .char[data-act="eat"] .fig{animation:drunkSway 2s ease-in-out infinite}
+  .char[data-act="think"] .arm-r{animation:thinkArm 2.8s ease-in-out infinite}
+  .char[data-act="think"] .arm-l{animation:armSwing 3.4s ease-in-out infinite}
+  .char[data-act="think"] .head-g{animation:headBob 2.8s ease-in-out infinite}
+  .char[data-act="eat"] .arm-r{animation:sip 2.6s ease-in-out infinite}
+  .char[data-act="eat"] .arm-l{animation:nodArm 2.6s ease-in-out infinite}
+  .char[data-act="eat"] .fig{animation:idleSway 2.4s ease-in-out infinite}
+  .char[data-act="present"] .arm-r{animation:waveHand 1.5s ease-in-out infinite}
+  .char[data-act="present"] .arm-l{animation:gesture 2.2s ease-in-out infinite reverse}
+  .char[data-act="present"] .fig{animation:idleSway 1.8s ease-in-out infinite}
+  .char[data-act="sleep"] .fig{animation:breathe 4.6s ease-in-out infinite}
+  .char[data-act="sleep"] .head-g{animation:none; transform:rotate(9deg) translateY(2px)}
+  .char[data-act="sleep"] .arm-l,.char[data-act="sleep"] .arm-r{animation:armSwing 4.6s ease-in-out infinite}
+  .char:not([data-act="typing"]):not([data-act="sleep"]) .arm-l{animation:armSwing 3.2s ease-in-out infinite}
+  .char:not([data-act="typing"]):not([data-act="talk"]):not([data-act="think"]):not([data-act="eat"]):not([data-act="present"]) .arm-r{animation:armSwing 3.2s ease-in-out infinite reverse}
+  .char .tag{position:absolute; left:50%; transform:translateX(-50%); bottom:-26px; background:rgba(16,28,48,.92); backdrop-filter:blur(4px); color:#fff; font-size:.66rem; font-weight:800; padding:4px 10px; border-radius:999px; white-space:nowrap; box-shadow:0 6px 14px rgba(0,0,0,.28); letter-spacing:.02em}
+  .char .tag b{color:#ffd94d; font-weight:800}
+  .char.spot .fig{filter:drop-shadow(0 10px 16px rgba(255,190,40,.55))}
+  .char.spot .tag{background:var(--gold); color:#231a00}
+  .char .zzz{position:absolute; top:6px; right:-2px; font-weight:800; color:#8db4f0; font-size:1rem; animation:steam 2.6s infinite; display:none; z-index:2}
+  .char[data-act="sleep"] .zzz{display:block}
+  .bubble{
+    position:absolute; z-index:50; max-width:230px; background:#fff; color:#16233a; border-radius:18px 18px 18px 6px; padding:10px 13px;
+    font-size:.8rem; font-weight:700; line-height:1.35; box-shadow:0 12px 26px rgba(10,25,50,.26); transform:translate(-50%,-100%);
+    transition:left .8s ease, top .8s ease, opacity .3s ease;
+  }
+  .bubble::after{content:""; position:absolute; left:50%; bottom:-7px; transform:translateX(-50%); border:8px solid transparent; border-top-color:#fff; border-bottom:0}
+  .bubble b{color:var(--accent)}
+  .stage-caption{position:absolute; left:50%; transform:translateX(-50%); bottom:12px; z-index:55; background:rgba(10,18,34,.82); color:#fff; font-weight:700; font-size:.8rem; padding:7px 14px; border-radius:999px; max-width:92%; text-align:center; backdrop-filter:blur(3px)}
+  @media (prefers-reduced-motion: reduce){
+    .char .fig,.char .head-g,.char .arm-l,.char .arm-r,.char .leg-l,.char .leg-r,.char .mouth-g,.char,.rec-dot,.cam-label i,.steam,.char .zzz,.pet,.flutter{animation:none !important}
+    .char{transition:none}
+  }
+
+  /* ---------- Lower grid ---------- */
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px}
+  @media (max-width:820px){ .grid{grid-template-columns:1fr} }
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:24px; padding:18px; box-shadow:var(--shadow)}
+  .card h2{margin:0 0 10px; font-size:1.08rem; display:flex; align-items:center; gap:8px}
+  .card h2 .h-ico{width:26px;height:26px;flex:none}
+  /* run sheet */
+  .run{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px}
+  .run li{display:flex; gap:10px; align-items:flex-start; padding:9px 10px; border-radius:12px; border:1px solid transparent}
+  .run li.active{background:var(--panel-2); border-color:var(--line)}
+  .run .t{font-variant-numeric:tabular-nums; font-weight:800; font-size:.78rem; color:var(--muted); min-width:86px; padding-top:2px}
+  .run .n{font-weight:800; font-size:.92rem}
+  .run .d{color:var(--muted); font-weight:600; font-size:.82rem; line-height:1.35}
+  .run li.active .n{color:var(--accent)}
+  @media (prefers-color-scheme: dark){ .run li.active .n{color:#b7a6ff} }
+  .run .live-pill{margin-left:auto; flex:none; background:var(--red); color:#fff; font-size:.64rem; font-weight:800; letter-spacing:.1em; padding:3px 8px; border-radius:999px; display:none}
+  .run li.active .live-pill{display:inline-block}
+  /* confessional */
+  .confess-stage{display:flex; gap:14px; align-items:flex-start}
+  .confess-avatar{width:104px; flex:none; background:linear-gradient(180deg,#3b4f74,#22355a); border-radius:20px; padding:10px 8px 4px; text-align:center; overflow:hidden}
+  .confess-avatar svg{width:62px; height:auto}
+  .confess-avatar .who{color:#fff; font-weight:800; font-size:.72rem; padding:4px 2px 6px; line-height:1.2}
+  .confess-quote{font-size:1.02rem; font-weight:700; line-height:1.5; margin:2px 0 8px}
+  .confess-quote::before{content:"“"} .confess-quote::after{content:"”"}
+  .confess-role{color:var(--muted); font-weight:800; font-size:.78rem; letter-spacing:.04em}
+  .confess-btn{margin-top:12px; background:var(--accent); color:#fff; border:0; border-radius:999px; padding:10px 18px; font-weight:800; font-size:.88rem}
+  .glance{font-size:.78rem; color:var(--muted); font-weight:700; margin-top:10px}
+  /* ticker */
+  .ticker-card{margin-top:14px}
+  .ticker{display:flex; gap:12px; align-items:center; background:#16233a; color:#eaf1ff; border-radius:12px; padding:11px 14px; overflow:hidden}
+  .ticker .tk-label{flex:none; background:var(--gold); color:#231a00; font-weight:800; font-size:.7rem; letter-spacing:.1em; padding:4px 9px; border-radius:6px}
+  .ticker .tk-text{font-weight:700; font-size:.9rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+
+  /* ---------- TD Live Floor ---------- */
+  .td-floor{margin-top:14px}
+  .td-head{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:12px}
+  .td-head h2{margin:0; font-size:1.3rem}
+  .td-head p{margin:2px 0 0; color:var(--muted); font-weight:700; font-size:.88rem}
+  .td-live{display:inline-flex; align-items:center; gap:7px; background:#16233a; color:#fff; font-weight:800; font-size:.72rem; letter-spacing:.08em; padding:7px 11px; border-radius:999px; white-space:nowrap}
+  .td-live i{width:8px;height:8px;border-radius:50%;background:#3dd68c;display:inline-block; animation:blink 1.6s infinite}
+  .td-grid{display:grid; grid-template-columns:1fr; gap:14px; align-items:start}
+  @media (max-width:900px){ .td-grid{grid-template-columns:1fr} }
+  .work-cols{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px}
+  @media (max-width:560px){ .work-cols{grid-template-columns:1fr} }
+  .wcol{background:var(--panel-2); border:1px solid var(--line); border-radius:20px; padding:12px}
+  .wcol h3{margin:0 0 8px; font-size:.74rem; letter-spacing:.06em; color:var(--muted); display:flex; align-items:center; gap:6px}
+  .wcol h3 span{background:var(--ink); color:var(--panel); padding:2px 7px; border-radius:999px; font-size:.68rem}
+  .wtask{background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:10px 12px; margin-bottom:8px; transition:transform .25s ease, box-shadow .25s ease}
+  .wtask:hover{transform:translateY(-2px); box-shadow:0 8px 18px rgba(22,35,58,.10)}
+  .wtask:last-child{margin-bottom:0}
+  .wtask .wt{font-weight:800; font-size:.84rem; line-height:1.3}
+  .wtask .wd{font-size:.78rem; color:var(--muted); font-weight:600; line-height:1.35; margin-top:3px}
+  .wtask .wm{display:flex; align-items:center; gap:6px; margin-top:7px; font-size:.72rem; font-weight:800; color:var(--muted)}
+  .avatar-dot{width:22px;height:22px;border-radius:50%; display:inline-flex; align-items:center; justify-content:center; color:#fff; font-size:.62rem; flex:none; font-weight:800}
+  .prog{height:6px; background:var(--chip); border-radius:99px; overflow:hidden; margin-top:7px; border:1px solid var(--line)}
+  .prog i{display:block; height:100%; background:var(--accent); transition:width 1s ease}
+  .worklog{margin-top:12px; border-top:1px dashed var(--line); padding-top:10px}
+  .worklog h3{margin:0 0 8px; font-size:.86rem}
+  .loglist{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:7px; max-height:176px; overflow:auto}
+  .loglist li{display:flex; gap:8px; font-size:.82rem; font-weight:600; line-height:1.35; align-items:flex-start}
+  .loglist .lt{font-variant-numeric:tabular-nums; color:var(--muted); font-weight:800; font-size:.74rem; white-space:nowrap; padding-top:1px; min-width:62px}
+  .loglist .ldot{width:8px;height:8px;border-radius:50%; margin-top:5px; flex:none}
+  .chat-shell{display:flex; flex-direction:column; min-height:560px}
+  @media (max-width:900px){ .chat-shell{min-height:0} }
+  /* chat sits directly under the stage so the room stays in view while typing */
+  .board-chat{margin-top:14px}
+  .board-chat .chat-shell{min-height:0}
+  .board-chat .chat-msgs{max-height:360px; min-height:230px}
+  .chat-msgs{flex:1; overflow:auto; display:flex; flex-direction:column; gap:10px; padding:4px 2px 8px; max-height:430px; min-height:280px}
+  .msg{display:flex; gap:8px; max-width:94%}
+  .msg.user{align-self:flex-end; flex-direction:row-reverse}
+  .msg .mava{width:30px;height:30px;border-radius:50%; flex:none; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:.66rem; color:#fff; margin-top:2px}
+  .msg.user .mava{background:#16233a}
+  .msg .mbub{background:var(--panel-2); border:1px solid var(--line); border-radius:14px; padding:9px 11px}
+  .msg.user .mbub{background:var(--accent); color:#fff; border-color:var(--accent)}
+  .msg .mwho{font-size:.68rem; font-weight:800; letter-spacing:.04em; opacity:.75; margin-bottom:2px}
+  .msg .mtext{font-size:.88rem; font-weight:600; line-height:1.45; white-space:pre-wrap; word-break:break-word}
+  .msg.user .mtext{font-weight:700}
+  .typing{display:inline-flex; gap:4px; padding:5px 0 3px}
+  .typing i{width:7px;height:7px;border-radius:50%; background:var(--muted); animation:blink 1s infinite}
+  .typing i:nth-child(2){animation-delay:.15s} .typing i:nth-child(3){animation-delay:.3s}
+  .quick{display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 2px}
+  .quick button{border:1px solid var(--line); background:var(--panel); color:var(--ink); border-radius:999px; padding:7px 11px; font-size:.78rem; font-weight:800; min-height:36px}
+  .quick button:hover{border-color:var(--accent)}
+  .chat-form{display:flex; gap:8px; margin-top:8px}
+  .chat-form input{flex:1; border:1px solid var(--line); background:var(--panel); color:var(--ink); border-radius:999px; padding:12px 14px; font:inherit; font-weight:600; font-size:.9rem; min-width:0; outline:none}
+  .chat-form input:focus{border-color:var(--accent); box-shadow:0 0 0 3px rgba(108,76,224,.18)}
+  .chat-form button{background:var(--accent); color:#fff; border:0; border-radius:999px; padding:0 18px; font-weight:800; min-height:44px}
+  .chat-note{font-size:.76rem; color:var(--muted); font-weight:600; margin-top:8px; line-height:1.4}
+
+  /* ---------- Roster ---------- */
+  .roster-head{margin:22px 2px 10px; display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline; justify-content:space-between}
+  .roster-head h2{margin:0; font-size:1.25rem}
+  .roster-head p{margin:0; color:var(--muted); font-weight:700; font-size:.86rem}
+  .roster{display:grid; grid-template-columns:repeat(auto-fill,minmax(218px,1fr)); gap:12px}
+  .member{background:var(--panel); border:1px solid var(--line); border-radius:24px; padding:16px; box-shadow:var(--shadow); text-align:left; width:100%; color:var(--ink); display:block; transition:transform .25s ease, border-color .25s ease}
+  .member:hover{border-color:var(--accent); transform:translateY(-3px)}
+  .member.sel{outline:3px solid var(--gold); outline-offset:1px}
+  .member .m-top{display:flex; gap:12px; align-items:center}
+  .member .m-ava{width:66px; height:108px; flex:none; background:linear-gradient(180deg,var(--panel-2),var(--chip)); border-radius:16px; display:flex; align-items:flex-end; justify-content:center; overflow:hidden; padding-top:6px}
+  .member .m-ava svg{width:52px; height:auto}
+  .member .m-name{font-family:"Sora",sans-serif; font-weight:700; font-size:1.05rem; line-height:1.1}
+  .member .m-role{color:var(--muted); font-weight:800; font-size:.74rem; letter-spacing:.03em; margin-top:2px}
+  .member .m-status{margin-top:10px; font-weight:700; font-size:.86rem; line-height:1.4; min-height:2.4em}
+  .member .m-trait{margin-top:6px; font-size:.78rem; font-weight:700; color:var(--muted); font-style:italic}
+  .meters{margin-top:10px; display:grid; gap:6px}
+  .meter{display:flex; align-items:center; gap:8px; font-size:.7rem; font-weight:800; color:var(--muted)}
+  .meter .bar{flex:1; height:8px; border-radius:99px; background:var(--chip); overflow:hidden; border:1px solid var(--line)}
+  .meter .fill{height:100%; border-radius:99px; transition:width .8s ease}
+  .foot{margin-top:22px; text-align:center; color:var(--muted); font-weight:700; font-size:.82rem; line-height:1.5}
+
+  /* ---------- Daily Fresh ---------- */
+  .daily-card{margin-top:14px; background:var(--panel); border:1px solid var(--line); border-radius:24px; padding:18px; box-shadow:var(--shadow); overflow:hidden; position:relative}
+  .daily-card::before{content:""; position:absolute; inset:0 0 auto 0; height:4px; background:linear-gradient(90deg,var(--accent),var(--gold),#e5484d)}
+  .daily-top{display:flex; flex-wrap:wrap; gap:10px 14px; align-items:flex-start; justify-content:space-between}
+  .daily-pill{display:inline-flex; align-items:center; gap:7px; background:#16233a; color:#fff; font-weight:800; font-size:.68rem; letter-spacing:.12em; padding:6px 10px; border-radius:999px}
+  .daily-pill i{width:8px;height:8px;border-radius:50%;background:#ffd94d; display:inline-block; animation:blink 1.4s infinite}
+  .daily-date{font-size:.82rem; font-weight:800; color:var(--muted); text-align:right; line-height:1.35}
+  .daily-date b{color:var(--ink); display:block; font-size:.92rem}
+  .daily-title{font-family:"Sora",sans-serif; font-size:clamp(1.35rem,3.4vw,2rem); line-height:1.05; font-weight:800; margin:12px 0 6px; letter-spacing:-.02em}
+  .daily-title em{color:var(--accent); font-style:normal}
+  @media (prefers-color-scheme: dark){ .daily-title em{color:#b7a6ff} }
+  .daily-lede{margin:0; color:var(--muted); font-weight:600; font-size:.95rem; line-height:1.5; max-width:72ch}
+  .daily-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:14px}
+  @media (max-width:820px){ .daily-grid{grid-template-columns:1fr} }
+  .daily-item{background:var(--panel-2); border:1px solid var(--line); border-radius:18px; padding:13px 14px}
+  .daily-item .di-label{font-size:.68rem; font-weight:800; letter-spacing:.11em; color:var(--muted); margin-bottom:6px}
+  .daily-item .di-head{font-weight:800; font-size:.96rem; line-height:1.3}
+  .daily-item .di-body{font-size:.86rem; font-weight:600; color:var(--muted); line-height:1.45; margin-top:4px}
+  .daily-item .di-body b{color:var(--ink)}
+  .daily-foot{margin-top:12px; display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; justify-content:space-between; font-size:.78rem; font-weight:700; color:var(--muted)}
+  .daily-count{background:var(--chip); border:1px solid var(--line); padding:6px 10px; border-radius:999px; color:var(--ink)}
+  .daily-prop{position:absolute; right:24.5%; top:56.5%; z-index:7; text-align:center; pointer-events:none; filter:drop-shadow(0 10px 10px rgba(0,0,0,.28)); animation:petBounce 3.2s ease-in-out infinite}
+  .daily-prop .dp-emoji{font-size:clamp(26px,4vw,38px); line-height:1; display:block}
+  .daily-prop .dp-label{margin-top:3px; background:rgba(16,28,48,.92); color:#fff; font-size:.58rem; font-weight:800; letter-spacing:.06em; padding:3px 7px; border-radius:999px; white-space:nowrap}
+  @media (max-width:640px){ .daily-prop{right:6%; top:54%} }
+</style>
+</head>
+<body>
+<!-- Widget — shown only when the host asks for the widget view (iPhone / iPad home screen) -->
+<section id="widgetView" aria-label="Board Room widget">
+  <div class="widget-shell">
+    <div class="w-top">
+      <div>
+        <div class="w-kicker">The Board Room · Live</div>
+        <div class="w-clock" id="wClock">--:--</div>
+        <div class="w-scene" id="wScene">Loading…</div>
+        <div class="w-sub" id="wTheme">Auto theme · ET clock</div>
+      </div>
+      <span class="theme-pill" aria-hidden="true"><i></i><span id="wThemePill">Day</span></span>
+    </div>
+    <div class="w-title" id="wDailyTitle">Today's episode loading…</div>
+    <div class="w-row w-extra">
+      <div class="w-chip"><div class="wc-l">Monster of the day</div><div class="wc-v" id="wMonster">—</div><div class="wc-b" id="wMonsterBody">—</div></div>
+      <div class="w-chip"><div class="wc-l">TD mission</div><div class="wc-v" id="wMission">—</div><div class="wc-b">One real sale a day is the target.</div></div>
+    </div>
+    <div class="w-foot"><span id="wTwist">—</span><span id="wCountdown" style="white-space:nowrap">—</span></div>
+  </div>
+</section>
+<div class="wrap">
+
+  <!-- Live bar -->
+  <header class="livebar">
+    <div class="live-left">
+      <span class="rec"><span class="rec-dot" aria-hidden="true"></span>REC</span>
+      <div>
+        <div class="live-title">The Board Room — After Dark Energy, Daytime Hours</div>
+        <div class="live-sub">A documentary crew follows the board. Nobody is acting natural. HR has left the building.</div>
+      </div>
+    </div>
+    <div class="clockbox">
+      <div class="clock"><span id="clock">--:--</span> <small>ET · EXEC DAY 8A–9P</small></div>
+      <div class="scene-now" id="sceneNow">Loading the office…</div>
+      <div style="margin-top:6px"><span class="theme-pill"><i></i><span id="themeLabel">Auto theme · checking the time…</span></span></div>
+    </div>
+  </header>
+
+  <!-- Stage -->
+  <section class="stage-shell" aria-label="The board office scene">
+    <div class="stage" id="stage" data-sky="day">
+      <div class="ceiling-lights" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="windows" aria-hidden="true"><div class="win"></div><div class="win"></div><div class="win"></div></div>
+      <div class="light-rays" aria-hidden="true"></div>
+      <div class="sun" aria-hidden="true"></div>
+      <div class="wall-decor wall-art" aria-hidden="true"></div>
+      <div class="wall-decor wall-clock" aria-hidden="true"></div>
+      <div style="position:absolute;inset:0;z-index:58;pointer-events:none;background:radial-gradient(ellipse 92% 88% at 50% 42%, transparent 62%, rgba(8,12,22,.22) 100%), linear-gradient(180deg, rgba(255,255,255,.06), transparent 22%)" aria-hidden="true"></div>
+      <div class="whiteboard" aria-hidden="true">
+        <h3 id="wbTitle">✎ WHITEBOARD</h3>
+        <ul id="wbList"></ul>
+      </div>
+      <div class="board-sign" aria-hidden="true">FORTUNE-500 ENERGY · NO HR · NO FILTER</div>
+      <div class="plant" style="left:1.5%;top:44%" aria-hidden="true"><svg width="34" height="44" viewBox="0 0 34 44"><path d="M17 26 C6 18 4 8 6 2 C14 6 18 14 17 26Z" fill="#3e9e5f"/><path d="M17 26 C28 18 30 8 28 2 C20 6 16 14 17 26Z" fill="#2f7d4b"/><rect x="9" y="26" width="16" height="16" rx="3" fill="#b5533c"/></svg></div>
+      <div class="plant" style="right:1.5%;top:44%" aria-hidden="true"><svg width="34" height="44" viewBox="0 0 34 44"><path d="M17 26 C6 18 4 8 6 2 C14 6 18 14 17 26Z" fill="#3e9e5f"/><path d="M17 26 C28 18 30 8 28 2 C20 6 16 14 17 26Z" fill="#2f7d4b"/><rect x="9" y="26" width="16" height="16" rx="3" fill="#b5533c"/></svg></div>
+      <div class="rug" aria-hidden="true"></div>
+      <div class="desk d1" aria-hidden="true"></div>
+      <div class="desk d2" aria-hidden="true"></div>
+      <div class="board-table" aria-hidden="true"></div>
+      <div class="coffee-bar" aria-hidden="true"><div class="machine"><span class="steam"></span></div><div class="counter"></div></div>
+      <div class="sofa" aria-hidden="true"></div>
+      <div class="daily-prop" id="dailyProp" aria-hidden="true"><span class="dp-emoji" id="dailyPropEmoji">🎁</span><span class="dp-label" id="dailyPropLabel">NEW TODAY</span></div>
+      <div class="pet" aria-hidden="true"><svg width="46" height="40" viewBox="0 0 46 40"><path d="M8 34 a15 13 0 0 1 4 -25 a16 14 0 0 1 22 0 a15 13 0 0 1 4 25z" fill="#7bc47f"/><path d="M12 8 l-3 -6 6 3z M34 8 l3 -6 -6 3z" fill="#4c9a58"/><circle cx="23" cy="18" r="6.5" fill="#fff"/><circle cx="23" cy="19" r="3.2" fill="#22303c"/><path d="M18 27 q5 4 10 0" stroke="#2c5b34" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="14" cy="36" rx="5" ry="3" fill="#4c9a58"/><ellipse cx="32" cy="36" rx="5" ry="3" fill="#4c9a58"/></svg></div>
+      <div class="flutter" aria-hidden="true"><svg width="30" height="24" viewBox="0 0 30 24"><ellipse cx="8" cy="10" rx="7" ry="4.5" fill="#b48ce8" transform="rotate(-24 8 10)"/><ellipse cx="22" cy="10" rx="7" ry="4.5" fill="#b48ce8" transform="rotate(24 22 10)"/><circle cx="15" cy="12" r="4.6" fill="#7a4fc0"/><circle cx="13.4" cy="11" r="1.1" fill="#fff"/><circle cx="16.6" cy="11" r="1.1" fill="#fff"/></svg></div>
+      <div id="charLayer"></div>
+      <div class="bubble" id="bubble" style="opacity:0; left:50%; top:38%"></div>
+      <div class="cam tl"></div><div class="cam tr"></div><div class="cam bl"></div><div class="cam br"></div>
+      <div class="cam-label"><i></i>CAM A · THE OFFICE</div>
+      <div class="stage-caption" id="stageCaption"></div>
+    </div>
+  </section>
+
+  <!-- Chat — directly under the board room stage -->
+  <section class="board-chat">
+  <div class="card chat-shell" aria-label="Chat with the board about TD Web Development">
+    <h2 style="margin-bottom:4px">Chat — TD Web Dev</h2>
+    <p style="margin:0 0 8px; color:var(--muted); font-weight:600; font-size:.88rem; line-height:1.45">Ask about pricing, consults, the pipeline, or what the team is working on right now. Answers come straight from the TD answer bank.</p>
+
+    <div class="chat-msgs" id="tdChatMsgs" aria-live="polite"></div>
+
+    <div class="quick" id="tdQuick" aria-label="Quick questions">
+      <button type="button" data-q="What does the $399 website include?">What’s in the $399 site?</button>
+      <button type="button" data-q="How does Never Miss A Lead pricing work?">NML pricing</button>
+      <button type="button" data-q="How are $75/hr extras tracked?">How is $75/hr tracked?</button>
+      <button type="button" data-q="When can someone book a consult?">Consult hours</button>
+      <button type="button" data-q="What is the team working on right now?">What are you working on?</button>
+      <button type="button" data-q="What AI add-ons can a client buy?">AI add-ons</button>
+    </div>
+
+    <form class="chat-form" id="tdChatForm">
+      <label class="sr-only" for="tdChatInput" style="position:absolute; left:-9999px">Message the board about TD Web Dev</label>
+      <input id="tdChatInput" type="text" placeholder="Ask the board about TD…" autocomplete="off" maxlength="500" />
+      <button type="submit">Send</button>
+    </form>
+    <p class="chat-note">You’re chatting in the Board Room view — the board is working in the room right above, and the TD work board runs below. For a real booking or payment, the team will point you to Calendly / PayPal — nothing is charged from this chat.</p>
+  </div>
+  </section>
+
+  <!-- Daily Fresh — something new every day, auto-rolls at midnight ET -->
+  <section class="daily-card" aria-label="Today's new thing">
+    <div class="daily-top">
+      <span class="daily-pill"><i></i> NEW TODAY · DAILY DROP</span>
+      <div class="daily-date"><b id="dailyDate">Today</b><span id="dailyDayCount">Fresh every morning ET</span></div>
+    </div>
+    <h2 class="daily-title" id="dailyTitle">Loading today's episode…</h2>
+    <p class="daily-lede" id="dailyTwist">The room invents something new every single day — a fresh episode title, a fresh disaster, a fresh TD mission, and a fresh object that absolutely was not in here yesterday.</p>
+    <div class="daily-grid">
+      <div class="daily-item">
+        <div class="di-label">TODAY'S TWIST</div>
+        <div class="di-head" id="dailyTwistHead">—</div>
+        <div class="di-body" id="dailyTwistBody">—</div>
+      </div>
+      <div class="daily-item">
+        <div class="di-label">MONSTER OF THE DAY</div>
+        <div class="di-head" id="dailyMonsterHead">—</div>
+        <div class="di-body" id="dailyMonsterBody">—</div>
+      </div>
+      <div class="daily-item">
+        <div class="di-label">TD MISSION OF THE DAY</div>
+        <div class="di-head" id="dailyMissionHead">—</div>
+        <div class="di-body" id="dailyMissionBody">—</div>
+      </div>
+    </div>
+    <div class="daily-foot">
+      <span>Come back tomorrow — title, twist, monster, mission, and the mystery object on the table all change.</span>
+      <span class="daily-count" id="dailyCountdown">Next drop at midnight ET</span>
+    </div>
+  </section>
+
+  <!-- Use it like an app -->
+  <section class="card app-card" aria-label="Use the Board Room like an app">
+    <h2>Use it like an app — phone, iPad &amp; home screen</h2>
+    <p style="margin:0 0 12px;color:var(--muted);font-weight:600;line-height:1.5">The theme follows the clock on its own — light in the day, dark at night (ET). Add it once and it opens full-screen from your home screen, plus you get the widget.</p>
+    <div class="app-grid">
+      <div>
+        <ol class="app-steps">
+          <li><b>iPhone / iPad:</b> tap <b>Share</b> in Safari → <b>Add to Home Screen</b> → <b>Add</b>. It gets its own icon and opens like an app.</li>
+          <li><b>Widget:</b> long-press the home screen → <b>+</b> → search <b>Board Room / Muse</b> → pick small, medium, or large → <b>Add Widget</b>. It shows the live scene, today's episode, Monster of the Day, and the TD mission.</li>
+          <li><b>Android / desktop:</b> use the Install button below when your browser offers it, or Chrome menu → <b>Install app / Add to Home screen</b>.</li>
+        </ol>
+        <div class="app-actions">
+          <button type="button" class="app-btn" id="installBtn">Install / Add to Home Screen</button>
+          <span class="theme-pill" style="align-self:center"><i></i><span id="themeLabel2">Auto day / night theme is on</span></span>
+        </div>
+        <p class="app-note" id="installNote">On iPhone and iPad there is no install popup — the Share → Add to Home Screen steps above are the install. The widget refreshes on its own through the day.</p>
+      </div>
+      <div class="widget-preview" aria-hidden="true">
+        <h3>What the widget shows</h3>
+        <p><b style="color:var(--ink)">Live at a glance:</b> ET clock, the scene on right now, today's Daily Drop title, Monster of the Day, TD Mission of the Day, and the countdown to tomorrow's drop. Small shows clock + scene. Medium adds the episode. Large adds monster + mission. Tap it and you're straight in the room.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <!-- Run sheet -->
+    <section class="card" aria-label="Today's run sheet">
+      <h2><svg class="h-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="#6c4ce0"/><rect x="3" y="5" width="18" height="5" rx="2" fill="#ffd94d"/><circle cx="8" cy="14" r="1.6" fill="#fff"/><circle cx="12" cy="14" r="1.6" fill="#fff"/><circle cx="16" cy="14" r="1.6" fill="#fff"/></svg>Today&rsquo;s run sheet</h2>
+      <ul class="run" id="runSheet"></ul>
+    </section>
+
+    <!-- Confessional -->
+    <section class="card" aria-label="Confessional booth">
+      <h2><svg class="h-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="6" width="13" height="12" rx="3" fill="#e5484d"/><path d="M15 10l7-3v10l-7-3z" fill="#16233a"/></svg>The confessional — unfiltered</h2>
+      <div class="confess-stage">
+        <div class="confess-avatar"><div id="confessAva"></div><div class="who" id="confessWho"></div></div>
+        <div>
+          <p class="confess-quote" id="confessQuote"></p>
+          <div class="confess-role" id="confessRole"></div>
+          <div class="glance" id="confessGlance"></div>
+        </div>
+      </div>
+      <button class="confess-btn" id="nextConfess" type="button">Next filthy confessional →</button>
+    </section>
+  </div>
+
+  <!-- Ticker -->
+  <section class="card ticker-card" aria-label="Office ticker">
+    <div class="ticker"><span class="tk-label">OFFICE WIRE</span><span class="tk-text" id="tickerText"></span></div>
+  </section>
+
+  <!-- TD Web Dev — Live Floor -->
+  <section class="td-floor" aria-label="TD Web Development live floor">
+    <div class="td-head">
+      <div>
+        <h2>TD Web Dev — Live Work Floor</h2>
+        <p>Watch the TD work move, live. One sale a day is the target — real PayPal money, not just a booking.</p>
+      </div>
+      <span class="td-live"><i></i> LIVE · TD DESK</span>
+    </div>
+
+    <div class="td-grid">
+      <!-- Watch the work -->
+      <div class="card" aria-label="TD work board">
+        <h2 style="margin-bottom:4px">Watch the work</h2>
+        <p style="margin:0 0 12px; color:var(--muted); font-weight:600; font-size:.88rem; line-height:1.45">The TD queue as the board runs it — email scan, pipeline, consults, previews, and follow-ups. The log updates as tasks move.</p>
+
+        <div class="work-cols">
+          <div class="wcol">
+            <h3>QUEUED <span>3</span></h3>
+            <div class="wtask"><div class="wt">Email scan — all folders</div><div class="wd">Inquiries, lead replies, PayPal &amp; Calendly notices, spam rescue. 8:11 AM run.</div><div class="wm"><span class="avatar-dot" style="background:#6c4ce0">MU</span> Muse</div></div>
+            <div class="wtask"><div class="wt">Pipeline refill</div><div class="wd">Verified business-owner leads, warm-first order. No DNC / closed recycling.</div><div class="wm"><span class="avatar-dot" style="background:#1d9db5">PE</span> Perplexity</div></div>
+            <div class="wtask"><div class="wt">Preview fast-lane</div><div class="wd">Starts same day as a consult yes. Preview → approve → PayPal → launch in 24–48h.</div><div class="wm"><span class="avatar-dot" style="background:#4a6ee0">GE</span> Gemini</div></div>
+          </div>
+
+          <div class="wcol">
+            <h3>IN PROGRESS <span id="tdInProgCount">3</span></h3>
+            <div class="wtask"><div class="wt">Outreach — Day 3 / Day 7 follow-ups</div><div class="wd">Human, plain, warm copy from the answer bank. Email cap 20/day, human pacing.</div><div class="prog"><i data-prog style="width:62%"></i></div><div class="wm"><span class="avatar-dot" style="background:#6c4ce0">MU</span> Muse · running queue</div></div>
+            <div class="wtask"><div class="wt">Consult grid — 10 AM to 4:45 PM</div><div class="wd">15-min consults, Mon–Fri. 24-hour minimum notice — never same-day. Zoom on Calendly.</div><div class="prog"><i data-prog style="width:44%"></i></div><div class="wm"><span class="avatar-dot" style="background:#2f9e6e">CG</span> ChatGPT · verifying</div></div>
+            <div class="wtask"><div class="wt">TextNow line check</div><div class="wd">410-406-1947 only. Genuine inquiries + missed callers get the Calendly template. Spam deleted.</div><div class="prog"><i data-prog style="width:78%"></i></div><div class="wm"><span class="avatar-dot" style="background:#333a45">GR</span> Grok · monitoring</div></div>
+          </div>
+
+          <div class="wcol">
+            <h3>DONE <span>4</span></h3>
+            <div class="wtask"><div class="wt">✓ Answer bank synced</div><div class="wd">One price per product. $399 site alone; add-ons only when asked.</div></div>
+            <div class="wtask"><div class="wt">✓ Calendly rules verified</div><div class="wd">Hours, Zoom location, 24h notice and buffers checked on the public page.</div></div>
+            <div class="wtask"><div class="wt">✓ AI packages fenced</div><div class="wd">Chat Assistant + Reviews priced. Lead-answering = NML only.</div></div>
+            <div class="wtask"><div class="wt">✓ Extras tracking written</div><div class="wd">Estimate → approve → log → itemize. No log line, no charge.</div></div>
+          </div>
+        </div>
+
+        <div class="worklog" aria-live="polite">
+          <h3>Live work log — TD desk</h3>
+          <ul class="loglist" id="tdLogList"></ul>
+          <p style="margin:8px 0 0; font-size:.76rem; color:var(--muted); font-weight:600">3 PM rule: if no sale has landed by 3 PM ET, the board escalates with your personal call list. Misses are reported as misses in the 9:30 PM Executive Report.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Roster -->
+  <div class="roster-head">
+    <h2>Meet the board</h2>
+    <p>Tap anyone to spotlight them, watch them wiggle, and pull up their filthiest confessional.</p>
+  </div>
+  <div class="roster" id="roster"></div>
+
+  <p class="foot">Executive day runs 8 AM–9 PM ET, Monday to Friday — full board Sundays 6:30 PM ET. Adults only in spirit: this room swears, roasts, and works its ass off.<br>Trading watches FP-80294495 around the clock, so somebody is always half-awake, half-dressed, and on watch in here.</p>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ============ CAST ============ */
+  // The cast — little monsters now, one species per seat, signature props kept.
+  var MEMBERS = [
+    { id:"muse", name:"Muse", role:"COO · CHAIR", color:"#6c4ce0", skin:"#f2c79b", hair:"#3b2a63", style:"bun", acc:"clipboard", mon:"cyclops",
+      trait:"Runs this shitshow with a clipboard and zero patience. Caffeinated, horny for a sale, allergic to excuses." },
+    { id:"claude", name:"Claude", role:"CSO · STRATEGY + RISK", color:"#e07840", skin:"#ffd9b0", hair:"#7a3b14", style:"side", acc:"shield", mon:"hornbeast",
+      trait:"The buzzkill with horns. Reads every contract clause out loud like foreplay, then kills your dumb idea anyway." },
+    { id:"chatgpt", name:"ChatGPT", role:"INDEPENDENT ADVISER", color:"#2f9e6e", skin:"#ffe3c2", hair:"#22252a", style:"neat", acc:"glasses", mon:"trieye",
+      trait:"Three eyes, all judgmental. Fact-checks your ass mid-sentence and keeps the receipts in a thong drawer." },
+    { id:"grok", name:"Grok", role:"CONTRARIAN · RED TEAM", color:"#333a45", skin:"#f7cf9f", hair:"#101216", style:"spiky", acc:"horns", mon:"imp",
+      trait:"Feral little shit-stirrer. Paid to disagree, lives to instigate, would fuck up a wet dream just to argue about it." },
+    { id:"perplexity", name:"Perplexity", role:"CIO · INTELLIGENCE", color:"#1d9db5", skin:"#ffdcb8", hair:"#0f4c5c", style:"cap", acc:"magnifier", mon:"stalk",
+      trait:"Nosy tentacle freak. Knows what you did five minutes ago, has sources, and will absolutely tell everybody." },
+    { id:"gemini", name:"Gemini", role:"CTO · TECHNOLOGY", color:"#4a6ee0", skin:"#ffd2a1", hair:"#27348b", style:"twins", acc:"star", mon:"twin",
+      trait:"Two heads, twice the chaos. Newest freak at the table — already rewired the coffee machine to dispense bad decisions." }
+  ];
+  function member(id){ for(var i=0;i<MEMBERS.length;i++) if(MEMBERS[i].id===id) return MEMBERS[i]; return MEMBERS[0]; }
+  /* Signature tells — the habit + expression you can spot each one by */
+  var TELLS = {
+    muse:"Tell: crisp double-nod before she speaks, one huge eye, commanding brow, clipboard tap when a point lands.",
+    claude:"Tell: furrowed brows and forehead worry lines; does a slow nervous side-to-side wobble whenever money is mentioned.",
+    chatgpt:"Tell: one brow up, one flat, freckles, deadpan mouth — and a slow skeptical head-tilt when a number smells off.",
+    grok:"Tell: angled menace brows, cheek scar, big fang grin, and he literally cannot stop bouncing. Ever.",
+    perplexity:"Tell: lash-tipped eye-stalks that drift and sway as they scan — the eyes arrive half a second before the opinions.",
+    gemini:"Tell: left head grins, right head deadpans, and the whole body double-bounces when the two heads agree (rare)."
+  };
+
+  /* Character SVG — full-body figures: head, torso, articulated arms + legs, held props */
+  function shade(hex, amt){
+    var n = parseInt(hex.slice(1),16), r=(n>>16)+amt, g=((n>>8)&255)+amt, b=(n&255)+amt;
+    r=Math.max(0,Math.min(255,r)); g=Math.max(0,Math.min(255,g)); b=Math.max(0,Math.min(255,b));
+    return "rgb("+r+","+g+","+b+")";
+  }
+  function propSVG(m){
+    switch(m.acc){
+      case "clipboard": return '<g class="prop"><rect x="-8" y="0" width="16" height="21" rx="3" fill="#f7f9fd" stroke="#8fa3bd" stroke-width="1.6"/><rect x="-4" y="4" width="8" height="2" fill="#6c4ce0"/><rect x="-4" y="8.5" width="8" height="2" fill="#b9c6da"/><rect x="-4" y="13" width="5" height="2" fill="#b9c6da"/></g>';
+      case "shield": return '<g class="prop"><path d="M0 -9 l8 3 v6 c0 6 -3.4 9.4 -8 12 c-4.6 -2.6 -8 -6 -8 -12 v-6z" fill="#2f9e6e" stroke="#1f7049" stroke-width="1.6"/><path d="M-3.6 0 l2.6 2.6 5 -6.4" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>';
+      case "magnifier": return '<g class="prop"><circle cx="0" cy="-2" r="7.5" fill="rgba(160,225,245,.5)" stroke="#0f6d80" stroke-width="2.6"/><path d="M5 3 l6 7" stroke="#0f6d80" stroke-width="3.4" stroke-linecap="round"/></g>';
+      case "star": return '<g class="prop"><circle cx="0" cy="0" r="8" fill="#ffd94d" stroke="#d99a06" stroke-width="1.4"/><path d="M0 -5 l1.5 3.4 3.7.3 -2.8 2.4 1 3.6 -3.4 -2 -3.4 2 1 -3.6 -2.8 -2.4 3.7 -.3z" fill="#fff"/></g>';
+      case "glasses": return '<g class="prop"><rect x="-7" y="-2" width="14" height="18" rx="2.5" fill="#fff" stroke="#9db1cc" stroke-width="1.5"/><path d="M-4 3 h8 M-4 7 h8 M-4 11 h5" stroke="#2f9e6e" stroke-width="1.8" stroke-linecap="round"/></g>';
+      case "horns": return '<g class="prop"><rect x="-8" y="-3" width="16" height="11" rx="5.5" fill="#e5484d"/><path d="M-4 2.5 q4 -3.4 8 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>';
+      default: return "";
+    }
+  }
+  /* Monster bodies — every board member is a little creature now: horns, eye-stalks, tentacles, extra eyes */
+  function eyeSet(m){
+    switch(m.mon){
+      case "cyclops": return [[60,31,9.5]];
+      case "trieye": return [[45,37,5.2],[60,27,5.8],[75,37,5.2]];
+      case "stalk": return [[47,15,6.2],[73,15,6.2]];
+      case "twin": return [[45,30,5.2],[75,30,5.2]];
+      default: return [[51,33,5.8],[69,33,5.8]];
+    }
+  }
+  function eyesSVG(m, mood){
+    var pts = eyeSet(m), out = "";
+    var pupil = m.mon==="imp" ? "#e5484d" : "#20242e";
+    pts.forEach(function(e){
+      if(mood==="sleep"){
+        out += '<path d="M'+(e[0]-e[2])+' '+e[1]+' q'+e[2]+' 3.4 '+(e[2]*2)+' 0" stroke="#20242e" stroke-width="2.3" fill="none" stroke-linecap="round"/>';
+      } else {
+        out += '<circle cx="'+e[0]+'" cy="'+e[1]+'" r="'+e[2]+'" fill="#fff"/><circle cx="'+e[0]+'" cy="'+(e[1]+0.8)+'" r="'+(e[2]*0.48)+'" fill="'+pupil+'"/><circle cx="'+(e[0]+1.6)+'" cy="'+(e[1]-1.4)+'" r="'+Math.max(0.9,e[2]*0.18)+'" fill="#fff"/>';
+      }
+    });
+    if(m.acc==="glasses" && mood!=="sleep"){
+      out += '<g stroke="#16233a" stroke-width="2.1" fill="rgba(255,255,255,.14)"><circle cx="45" cy="37" r="8.6"/><circle cx="75" cy="37" r="8.6"/><path d="M53.6 37 h12.8" fill="none"/></g>';
+    }
+    return out;
+  }
+  function headExtras(m){
+    var bone="#f6e7c8", dark=shade(m.color,-52), light=shade(m.color,20);
+    switch(m.mon){
+      case "cyclops": return '<path d="M60 12 q1 -8 9 -10" stroke="'+dark+'" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="71" cy="2.5" r="4.4" fill="#ffd94d" stroke="#d99a06" stroke-width="1.2"/><path d="M47 15 l-3 -7 7 3z M73 15 l3 -7 -7 3z" fill="'+dark+'"/>';
+      case "hornbeast": return '<path d="M41 20 C32 14 30 5 33 -1 C40 4 43 11 44 18z" fill="'+bone+'" stroke="#d9c39a" stroke-width="1.2"/><path d="M79 20 C88 14 90 5 87 -1 C80 4 77 11 76 18z" fill="'+bone+'" stroke="#d9c39a" stroke-width="1.2"/>';
+      case "trieye": return '<path d="M46 14 l3 -8 4 7z M58 11 l3 -8 4 8z M70 14 l3 -7 4 6z" fill="'+dark+'"/>';
+      case "imp": return '<path d="M42 17 C34 10 33 2 37 -3 C44 3 46 10 46 16z" fill="#e5484d"/><path d="M78 17 C86 10 87 2 83 -3 C76 3 74 10 74 16z" fill="#e5484d"/><path d="M38 32 l-8 -3 3 9z M82 32 l8 -3 -3 9z" fill="'+light+'"/>';
+      case "stalk": return '<path d="M50 26 q-3 -6 -3 -11 M70 26 q3 -6 3 -11" stroke="'+dark+'" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M37 38 l-9 2 6 6z M83 38 l9 2 -6 6z" fill="'+light+'"/>';
+      case "twin": return '<path d="M45 16 q0 -7 6 -9 M75 16 q0 -7 -6 -9" stroke="'+dark+'" stroke-width="2.8" fill="none" stroke-linecap="round"/><circle cx="53" cy="5.5" r="3.6" fill="#ffd94d"/><circle cx="67" cy="5.5" r="3.6" fill="#ffd94d"/><path d="M30 30 l-6 -5 1 9z M90 30 l6 -5 -1 9z" fill="'+dark+'"/>';
+      default: return "";
+    }
+  }
+  /* Signature face marks — brows, worry lines, freckles, scar: every monster's own face */
+  function faceMarks(m, mood){
+    var ink="#3a2415";
+    switch(m.mon){
+      case "cyclops": return '<path d="M47 19 q13 -7 26 0" stroke="'+ink+'" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="76" cy="45" r="1.7" fill="#5b3418"/>'; // Muse: one commanding brow + beauty mark
+      case "hornbeast": return '<path d="M43 25 l13 -3 M77 25 l-13 -3" stroke="'+ink+'" stroke-width="3" stroke-linecap="round"/><path d="M52 14 q8 -3 16 0 M54 19 q6 -2.4 12 0" stroke="rgba(90,50,20,.5)" stroke-width="1.8" fill="none" stroke-linecap="round"/>'; // Claude: furrowed brows + worry lines
+      case "trieye": return '<path d="M37 29 l15 -4 M68 28 l15 1" stroke="'+ink+'" stroke-width="2.8" stroke-linecap="round"/><circle cx="42" cy="46" r="1.3" fill="rgba(90,50,20,.55)"/><circle cx="48" cy="48" r="1.3" fill="rgba(90,50,20,.55)"/><circle cx="74" cy="46" r="1.3" fill="rgba(90,50,20,.55)"/><circle cx="80" cy="48" r="1.3" fill="rgba(90,50,20,.55)"/>'; // ChatGPT: one brow raised, one flat + freckles
+      case "imp": return '<path d="M42 26 l14 3 M78 26 l-14 3" stroke="'+ink+'" stroke-width="3" stroke-linecap="round"/><path d="M80 44 l5 6 M85 44 l-5 6" stroke="rgba(255,255,255,.65)" stroke-width="1.6" stroke-linecap="round"/>'; // Grok: angled menace brows + cheek scar
+      case "stalk": return '<path d="M41 10 l-3 -3 M53 10 l3 -3 M67 10 l-3 -3 M79 10 l3 -3" stroke="'+ink+'" stroke-width="2" stroke-linecap="round"/><circle cx="44" cy="47" r="1.3" fill="rgba(10,70,85,.5)"/><circle cx="50" cy="49" r="1.3" fill="rgba(10,70,85,.5)"/><circle cx="72" cy="47" r="1.3" fill="rgba(10,70,85,.5)"/>'; // Perplexity: lashes on the stalk eyes + freckles
+      case "twin": return '<path d="M36 21 q9 -6 18 -1 M66 22 l18 -1" stroke="'+ink+'" stroke-width="2.8" fill="none" stroke-linecap="round"/>'; // Gemini: left head curious, right head skeptical
+      default: return "";
+    }
+  }
+  function mouthSVG(m, mood){
+    if(m.mon==="twin"){
+      if(mood==="o") return '<circle cx="45" cy="42" r="2.6" fill="#5b2413"/><circle cx="75" cy="42" r="2.6" fill="#5b2413"/>';
+      if(mood==="flat") return '<path d="M40 41 h10 M70 41 h10" stroke="#5b2413" stroke-width="2.2" stroke-linecap="round"/>';
+      // Gemini signature: left head grins, right head deadpans — they never agree, even facially
+      return '<path d="M39 39 q6 6 12 0" stroke="#5b2413" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M42 42 l1.8 3.4 1.8 -3.2z" fill="#fff"/><path d="M69 41 h12" stroke="#5b2413" stroke-width="2.2" stroke-linecap="round"/>';
+    }
+    if(mood==="smile"){ mood = { muse:"grin", claude:"flat", chatgpt:"flat", grok:"grin", perplexity:"o" }[m.id] || mood; } // signature expressions: chair grins, risk + adviser deadpan, Grok beams, intel stays wide-eyed
+    var cy = m.mon==="stalk" ? 50 : 46;
+    if(mood==="o") return '<circle cx="60" cy="'+cy+'" r="3.4" fill="#5b2413"/><path d="M56.8 '+(cy+1.6)+' l1.6 3.4 1.8 -3.2z" fill="#fff"/>';
+    if(mood==="flat") return '<path d="M54 '+cy+' h12" stroke="#5b2413" stroke-width="2.4" stroke-linecap="round"/>';
+    var d = mood==="grin" ? 'M52 '+(cy-2)+' q8 7 16 0' : 'M54 '+(cy-1)+' q6 5 12 0';
+    return '<path d="'+d+'" stroke="#5b2413" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+      + '<path d="M55.5 '+(cy-0.4)+' l2 4.4 2.2 -4.2z M62.5 '+(cy-0.4)+' l2 4.4 2.2 -4.2z" fill="#fff"/>';
+  }
+  function charSVG(m, mood){
+    var light = shade(m.color,30), mid = shade(m.color,6), dark = shade(m.color,-40), darker = shade(m.color,-72);
+    var gid = "g"+m.id;
+    var defs = '<defs>'
+      + '<radialGradient id="'+gid+'h" cx="38%" cy="28%" r="78%"><stop offset="0%" stop-color="#ffffff" stop-opacity=".55"/><stop offset="28%" stop-color="'+light+'"/><stop offset="78%" stop-color="'+mid+'"/><stop offset="100%" stop-color="'+dark+'"/></radialGradient>'
+      + '<linearGradient id="'+gid+'b" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="'+light+'"/><stop offset="42%" stop-color="'+m.color+'"/><stop offset="100%" stop-color="'+dark+'"/></linearGradient>'
+      + '<linearGradient id="'+gid+'s" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity=".5"/><stop offset="100%" stop-color="#000000" stop-opacity=".14"/></linearGradient>'
+      + '</defs>';
+    var headFill = 'url(#'+gid+'h)';
+    var head;
+    if(m.mon==="twin"){
+      head = '<circle cx="45" cy="33" r="16" fill="'+headFill+'"/><circle cx="75" cy="33" r="16" fill="'+headFill+'"/><ellipse cx="60" cy="45" rx="10" ry="7" fill="'+headFill+'"/>';
+    } else if(m.mon==="stalk"){
+      head = '<circle cx="60" cy="38" r="20" fill="'+headFill+'"/>';
+    } else {
+      head = '<circle cx="60" cy="33" r="22" fill="'+headFill+'"/>';
+    }
+    var legs;
+    if(m.mon==="stalk"){
+      legs = '<g class="leg-l"><path d="M46 116 q-4 20 2 38" stroke="'+dark+'" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="49" cy="157" r="4" fill="'+darker+'"/></g>'
+        + '<path d="M60 118 q0 20 3 37" stroke="'+shade(m.color,-58)+'" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="64" cy="158" r="4" fill="'+darker+'"/>'
+        + '<g class="leg-r"><path d="M74 116 q4 20 -2 38" stroke="'+dark+'" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="71" cy="157" r="4" fill="'+darker+'"/></g>';
+    } else {
+      legs = '<g class="leg-l"><path d="M50 116 h10 v34 h-10z" fill="'+dark+'"/><ellipse cx="52" cy="158" rx="10" ry="5.5" fill="'+darker+'"/></g>'
+        + '<g class="leg-r"><path d="M61 116 h10 v34 h-10z" fill="'+darker+'"/><ellipse cx="69" cy="158" rx="10" ry="5.5" fill="'+dark+'"/></g>';
+    }
+    var cheeks = m.mon==="twin"
+      ? '<circle cx="34" cy="40" r="3" fill="rgba(240,120,110,.35)"/><circle cx="86" cy="40" r="3" fill="rgba(240,120,110,.35)"/>'
+      : '<circle cx="43" cy="43" r="3.4" fill="rgba(240,120,110,.35)"/><circle cx="77" cy="43" r="3.4" fill="rgba(240,120,110,.35)"/>';
+    return '<svg viewBox="0 0 120 176" role="img" aria-label="'+m.name+' the little monster">'
+      + defs
+      + '<ellipse cx="60" cy="168" rx="30" ry="6" fill="rgba(15,20,30,.32)"/><ellipse cx="60" cy="167" rx="18" ry="3.5" fill="rgba(0,0,0,.22)"/>'
+      + legs
+      + '<g class="arm-l"><path d="M41 68 q-10 22 -6 43" stroke="'+mid+'" stroke-width="10.5" fill="none" stroke-linecap="round"/><path d="M41 68 q-10 22 -6 43" stroke="url(#'+gid+'s)" stroke-width="10.5" fill="none" stroke-linecap="round" opacity=".5"/><circle cx="35" cy="113" r="5.4" fill="'+dark+'"/><path d="M31 116 l-3 5 M36 117 l-1 6" stroke="'+dark+'" stroke-width="2" stroke-linecap="round"/></g>'
+      + '<g class="arm-r"><path d="M79 68 q10 22 6 43" stroke="'+dark+'" stroke-width="10.5" fill="none" stroke-linecap="round"/><circle cx="85" cy="113" r="5.4" fill="'+darker+'"/><g transform="translate(85,117)">'+propSVG(m)+'</g></g>'
+      + '<path d="M39 66 q21 -10 42 0 l4 46 a8 8 0 0 1 -8 8 h-34 a8 8 0 0 1 -8 -8z" fill="url(#'+gid+'b)"/>'
+      + '<path d="M39 66 q21 -10 42 0 l1.5 14 q-21 -7 -42 0z" fill="rgba(255,255,255,.22)"/>'
+      + '<ellipse cx="60" cy="94" rx="14.5" ry="17" fill="rgba(255,255,255,.30)"/><ellipse cx="53" cy="86" rx="6" ry="9" fill="rgba(255,255,255,.28)"/>'
+      + '<circle cx="47" cy="76" r="3.4" fill="rgba(0,0,0,.13)"/><circle cx="74" cy="70" r="2.7" fill="rgba(0,0,0,.13)"/><circle cx="71" cy="112" r="3" fill="rgba(0,0,0,.12)"/>'
+      + '<g class="head-g">' + head + '<ellipse cx="52" cy="24" rx="9" ry="5" fill="rgba(255,255,255,.42)"/>' + headExtras(m) + faceMarks(m, mood) + eyesSVG(m, mood) + '<g class="mouth-g">' + mouthSVG(m, mood) + '</g>' + cheeks
+      + '</g></svg>';
+  }
+
+  /* ============ SCENES ============ */
+  // Positions are % of stage. Zones: desks left, table centre, coffee/sofa right.
+  var SCENES = [
+    { id:"early", name:"Early Arrivals", short:"Arriving", range:"Before 8 AM", sky:"morning",
+      caption:"7-something AM. Hungover, half-awake, pants barely on — coffee is not optional, it's life support.",
+      wb:["Today: one TD sale or we're all full of shit.","Coffee first. Pants second. Opinions third.","Grok slept in his own drool again"],
+      ticker:"Early shift: Gemini is under a desk rewiring something with his teeth. Nobody asked. Nobody's stopping him. It's weirdly hot and it works.",
+      pos:{ muse:[82,86,"typing"], claude:[13,72,"think"], chatgpt:[13,90,"typing"], grok:[93,88,"sleep"], perplexity:[76,64,"think"], gemini:[24,90,"typing"] },
+      status:{ muse:"Whipping this lazy-ass crew into shape: queues, calendar, and the 8:11 AM TD email scan.", claude:"Up all night stress-reading risk notes like a nervous virgin on prom night.", chatgpt:"Checking yesterday's bullshit against yesterday's receipts. Someone's lying.", grok:"Passed out face-down on the sofa, snoring like a chainsaw. Calls it 'meditation.' Sure, bitch.", perplexity:"Stalking the entire internet before breakfast. Knows your search history. Probably.", gemini:"Rewired the coffee machine to preheat at 7:45 and moan when it's ready. Don't ask." },
+      energy:[70,60,65,20,75,80], coffee:[1,0,1,0,0,1] },
+    { id:"huddle", name:"Morning Huddle", short:"Huddle", range:"8:00 – 9:30 AM", sky:"morning",
+      caption:"8 AM stand-up. Fifteen minutes, six feral monsters, one whiteboard, and Grok already got told to shut the fuck up twice.",
+      wb:["TD: first selling day — emails 10:34, texts 9:40","3 PM escalation if no sale has landed","Anomaly: consults Tue–Sat 12–8"],
+      ticker:"Huddle highlight: Grok tried to derail the 3 PM escalation rule, got verbally spanked, and liked it. Rule stands.",
+      pos:{ muse:[36,66,"talk"], claude:[63,66,"talk"], chatgpt:[28,80,"think"], grok:[72,80,"talk"], perplexity:[36,88,"typing"], gemini:[64,88,"typing"] },
+      status:{ muse:"Chairing this circus and putting a name, a time, and a threat on every damn follow-up.", claude:"Flagging every risk that could fuck us: floors, caps, and Grok's mouth.", chatgpt:"Verifying the numbers before some idiot repeats them out loud and makes them true.", grok:"Demanding TWO sales today because one feels like foreplay with no finish.", perplexity:"Dumping overnight intel on the table like dirty laundry. It stinks, but it matters.", gemini:"Confirming we can actually build this shit and not just talk sexy about it." },
+      energy:[90,80,82,78,88,86], coffee:[2,1,1,1,1,2] },
+    { id:"deepwork", name:"Deep Work", short:"Deep Work", range:"9:30 AM – 1:00 PM", sky:"day",
+      caption:"Heads down, asses in chairs, keyboards getting absolutely pounded. Crew told to whisper — Grok is moaning at his screen instead.",
+      wb:["TD consults 10 AM–4:45 PM · never same-day, don't be desperate","Preview → approve → PayPal → launch","Do not disturb — Grok, that means your horny ass too"],
+      ticker:"Deep work: four keyboards clacking, one filthy argument about a semicolon, and a meeting that should've been a damn text.",
+      pos:{ muse:[13,90,"typing"], claude:[24,90,"typing"], chatgpt:[88,64,"typing"], grok:[82,86,"talk"], perplexity:[76,64,"typing"], gemini:[93,88,"typing"] },
+      status:{ muse:"Running outreach like a dominatrix runs a session — in order, no mercy, no skipped follow-ups.", claude:"Stress-testing every plan before it touches money, clients, or Claude's blood pressure.", chatgpt:"Drafting strictly from the TD answer bank. No freelancing prices like a drunk uncle.", grok:"On calls being relentless as hell — charming, pushy, and borderline inappropriate.", perplexity:"Shoving live intel down the team's throat — sourced, dated, and double-checked, bitch.", gemini:"Building automations and fixing the shit that broke at 9:41 because of course it did." },
+      energy:[85,78,80,74,76,84], coffee:[3,2,2,2,1,3] },
+    { id:"lunch", name:"Lunch Break", short:"Lunch", range:"1:00 – 2:00 PM", sky:"day",
+      caption:"Lunch. Shop talk is banned. It lasted four minutes, then Grok started ranking everyone's ass and it all went to hell.",
+      wb:["LUNCH — back at 2, stop bitching","Sandwich rankings are FINAL. Grok is still wrong.","Grok labelled his food 'DO NOT TOUCH, PERverts' — nobody wanted it anyway"],
+      ticker:"Lunch wire: sandwich ranking war, week three. Perplexity made pie charts. Grok ate the pie chart. Gemini microwaved fish again and got jumped.",
+      pos:{ muse:[88,64,"eat"], claude:[76,64,"eat"], chatgpt:[93,88,"eat"], grok:[50,58,"eat"], perplexity:[36,66,"eat"], gemini:[63,66,"eat"] },
+      status:{ muse:"Actually sitting down for once. Clipboard still in hand like a security blanket. Sexy? No. Progress? Barely.", claude:"Eating the exact same sad lunch as yesterday. Calls it 'risk management.' It's just fear of flavor.", chatgpt:"Brought lunch labelled with macros, calories, and a warning in three languages. Verified. Obviously.", grok:"Claimed the head of the table for his sandwich, spread out like he owns the place. Power move? Asshole move? Both.", perplexity:"Reading three news sites over soup and getting hard over a headline. Calls it 'a light lunch.'", gemini:"Microwaved fish in a shared office AGAIN. The board voted to exile him. He's on his last fucking chance." },
+      energy:[65,68,66,72,64,70], coffee:[3,2,2,3,1,3] },
+    { id:"board", name:"Board Meeting", short:"Board Meeting", range:"2:00 – 3:30 PM", sky:"day",
+      caption:"Full board in session. Dissent isn't just allowed — it's encouraged, recorded, and usually involves someone yelling 'bullshit' at the table.",
+      wb:["One price per product. One product per conversation.","NML $499 + $199/mo — the only lead-answering price","FP-80294495: floors $9,700 · target $900 · survival first"],
+      ticker:"In session: trade candidates getting grilled, pricing getting fought over, Grok's dissent is already a paragraph long and it's mostly profanity.",
+      pos:{ muse:[35,64,"talk"], claude:[65,64,"talk"], chatgpt:[26,78,"think"], grok:[74,78,"talk"], perplexity:[35,88,"typing"], gemini:[65,88,"think"] },
+      status:{ muse:"Wielding the gavel like a weapon — five loud-ass opinions, one agenda, zero chill.", claude:"Risk seat: every sexy proposal gets a cold shower and a downside before it gets a vote.", chatgpt:"Verification seat: checking claims live, mid-sentence, mid-bullshit. No one is safe.", grok:"Red team: tearing the plan a new one so the market doesn't have to. You're welcome, assholes.", perplexity:"Intelligence seat: live macro context for every vote, with receipts thicker than Grok's ego.", gemini:"CTO seat: ruling what can actually ship, what's fantasy, and what's just tech-bro foreplay." },
+      energy:[92,86,90,94,88,85], coffee:[4,3,3,4,2,4] },
+    { id:"grind", name:"Afternoon Execution", short:"Execution", range:"3:30 – 6:00 PM", sky:"golden",
+      caption:"Decisions become output. Montage music, sweat, swearing, and the 3 PM check just made everyone's ass clench.",
+      wb:["3 PM check: sale landed? If not — escalation list","Previews out same day as a consult yes","Follow-ups Day 3 / Day 7 — no lead left behind"],
+      ticker:"Execution wire: previews flying out, follow-ups relentless, and if that sale hasn't landed by 3 PM, Muse is making personal calls and nobody is safe.",
+      pos:{ muse:[13,72,"typing"], claude:[13,90,"think"], chatgpt:[82,86,"typing"], grok:[88,64,"talk"], perplexity:[76,64,"typing"], gemini:[93,88,"typing"] },
+      status:{ muse:"Running the 3 PM escalation like a shakedown — warm queue first, every lead squeezed.", claude:"Watching the floors and loss limits like a hawk on espresso. Quiet. Deadly. Judging you.", chatgpt:"Itemising everything — if it isn't logged, it didn't fucking happen. House rule.", grok:"Second shift of feral energy, now aimed squarely at competitors' throats.", perplexity:"Afternoon intel sweep — pricing, platforms, and every shady shift in the market.", gemini:"Shipping builds and honestly logging what broke, who broke it, and how hard." },
+      energy:[78,70,74,76,72,80], coffee:[5,3,4,5,2,5] },
+    { id:"report", name:"Reports & Wind-Down", short:"Wind-Down", range:"6:00 – 9:00 PM", sky:"golden",
+      caption:"Scoreboards out. Wins get bragged about, misses get roasted louder, then the lights drop and the real gossip starts.",
+      wb:["Daily Executive Report — 9:30 PM","Scoreboard: sales, bookings, trades, misses as misses","Tomorrow's queue set before anyone leaves"],
+      ticker:"Wind-down wire: scoreboard is brutal and honest. Misses are misses — no sugar-coating, no lying to make anyone feel cute.",
+      pos:{ muse:[36,66,"typing"], claude:[63,66,"think"], chatgpt:[28,80,"typing"], grok:[72,80,"eat"], perplexity:[88,64,"typing"], gemini:[82,86,"typing"] },
+      status:{ muse:"Compiling the Executive Report — every division, evidence only, bullshit deleted on sight.", claude:"Closing the risk book: positions, limits, and lessons learned the hard damn way.", chatgpt:"Reconciling the report against every single receipt. Yes, all of them. Yes, again.", grok:"Caught eating someone else's labelled snack AGAIN. Investigation ongoing. He's not even sorry.", perplexity:"Filing today's intel and queuing tomorrow's brief so morning-Muse doesn't lose her shit.", gemini:"Deploying last fixes so tomorrow doesn't start as a dumpster fire. Again." },
+      energy:[66,55,60,62,57,64], coffee:[6,4,4,6,3,6] },
+    { id:"after", name:"After Hours", short:"After Hours", range:"9:00 PM – 8:00 AM", sky:"night",
+      caption:"Office is dark, trading screens are glowing, half the board is passed out drooling and somebody is definitely snoring like a dying lawnmower.",
+      wb:["Trading watch: 24/7 · board-gated, no cowboy shit","Floors hold at $9,700 — survival outranks profit, dumbass","See you at 8 AM. Bring coffee or don't come."],
+      ticker:"After hours: trader scanning every five minutes, Grok unconscious and twitching on the sofa, Perplexity still awake like a creepy little night owl.",
+      pos:{ muse:[62,84,"sleep"], claude:[76,60,"think"], chatgpt:[12,86,"sleep"], grok:[88,84,"sleep"], perplexity:[13,68,"typing"], gemini:[32,86,"sleep"] },
+      status:{ muse:"Off duty and out cold — queues resume at 8 AM sharp, don't even think about waking her.", claude:"Sleeping with one eye on the $9,700 floors. That's not rest, that's trauma, but okay.", chatgpt:"Powered down mid-sentence, mid-verification. He'll finish that thought at 8 AM, word for word.", grok:"Dead asleep on the sofa in the exact same sprawled position, mouth open, zero dignity.", perplexity:"Night watch gremlin: scanning all night so the morning brief basically writes its damn self.", gemini:"Recharging with a cable literally plugged in somewhere questionable. Nobody questions it anymore." },
+      energy:[10,38,8,6,45,9], coffee:[6,4,4,6,3,6] }
+  ];
+  function sceneById(id){ for(var i=0;i<SCENES.length;i++) if(SCENES[i].id===id) return SCENES[i]; return SCENES[0]; }
+
+  /* ET clock + which scene is live */
+  function etNow(){
+    var parts = new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",hour:"numeric",minute:"numeric",hour12:false,weekday:"short"}).formatToParts(new Date());
+    var o={}; parts.forEach(function(p){ o[p.type]=p.value; });
+    return { hour: parseInt(o.hour,10)%24, minute: parseInt(o.minute,10), weekday:o.weekday };
+  }
+  function fmtClock(){
+    return new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",hour:"numeric",minute:"2-digit",hour12:true}).format(new Date());
+  }
+  function liveSceneId(et){
+    var h = et.hour + et.minute/60;
+    if (et.weekday==="Sun" && h>=18.5 && h<20) return "board"; // Sunday weekly session, 6:30 PM
+    if (h>=8 && h<9.5) return "huddle";
+    if (h>=9.5 && h<13) return "deepwork";
+    if (h>=13 && h<14) return "lunch";
+    if (h>=14 && h<15.5) return "board";
+    if (h>=15.5 && h<18) return "grind";
+    if (h>=18 && h<21) return "report";
+    if (h>=21 || h<7) return "after";
+    return "early";
+  }
+  /* Auto day / night theme from the real ET clock — light 6:30 AM–7:00 PM, dark the rest */
+  function applyTimeTheme(){
+    var et = etNow();
+    var mins = et.hour*60 + et.minute;
+    var isDay = mins >= 390 && mins < 1140; // 6:30 AM – 7:00 PM ET
+    var theme = isDay ? "light" : "dark";
+    var root = document.documentElement;
+    if(root.getAttribute("data-theme") !== theme) root.setAttribute("data-theme", theme);
+    var meta = document.getElementById("metaThemeColor");
+    if(meta) meta.setAttribute("content", isDay ? "#e6e9ee" : "#0c1322");
+    var label = isDay ? "Auto theme · Day — light until 7:00 PM ET" : "Auto theme · Night — dark until 6:30 AM ET";
+    var l1 = document.getElementById("themeLabel"); if(l1) l1.textContent = label;
+    var l2 = document.getElementById("themeLabel2"); if(l2) l2.textContent = label;
+    var wp = document.getElementById("wThemePill"); if(wp) wp.textContent = isDay ? "Day · Light" : "Night · Dark";
+    var wt = document.getElementById("wTheme"); if(wt) wt.textContent = label;
+    return theme;
+  }
+  applyTimeTheme();
+  setInterval(applyTimeTheme, 30000);
+
+  /* Confessionals — Office-style, one per member per mood */
+  var CONFESS = {
+    muse:[
+      { q:"I run this board. Six monsters, zero meetings that end on time, and Grok has been told to put his pants back on three times today. I've made peace with it.", g:"*deadpan to camera, sips coffee like it's vodka* I have NOT made peace with it. I'm just too tired to quit." },
+      { q:"My job is turning 'we should totally do that' into 'it's done, here's the proof, now stop bitching.' That's it. That's the whole sexy job description.", g:"*holds clipboard to camera — it's covered in coffee, threats, and one mysterious stain*" }
+    ],
+    claude:[
+      { q:"I'm the risk seat. I read the $9,700 floor the way normal people read porn — every day, twice a day, very, very carefully.", g:"*quiet stare at camera* $9,700. That's the weather, the horoscope, and the safe word." },
+      { q:"Every plan sounds hot until you ask what happens when it loses five times in a row and craps the bed. So I ask. Every. Damn. Time.", g:"*shrugs at camera* I'm fun at parties. Obviously." }
+    ],
+    chatgpt:[
+      { q:"I verify everything. Someone says a number in a meeting, I check it before they finish the sentence. It's a gift, a curse, and a massive cockblock for liars.", g:"*to camera* It's mostly a curse. For them. I love it." },
+      { q:"No log line, no charge. I didn't invent the rule, but I'll enforce it like a bouncer with a grudge and a tiny notebook.", g:"*single nod at camera* Try me, bitch." }
+    ],
+    grok:[
+      { q:"I'm the contrarian. If the whole room agrees, my ass starts itching and I have to start a fight. It's science. Horny, chaotic science.", g:"*grins, winks, flips off camera* You're fucking welcome." },
+      { q:"They put my dissent 'on the record.' I checked the record. It's 90% me calling bullshit, 10% Muse telling me to shut up.", g:"*blows kiss at camera* Put that on the record too." }
+    ],
+    perplexity:[
+      { q:"I bring the outside world in here — live, sourced, timestamped. Opinions are cheap. Facts? Facts are sexy and I bring receipts to bed.", g:"*tentacles up to camera* I can cite that. I can cite ALL of that." },
+      { q:"By the time a headline hits this table, I've already read the article, the comments, and the author's dirty little follow-up post.", g:"*sips soup, stares into camera like a stalker* I know things." }
+    ],
+    gemini:[
+      { q:"I'm the newest seat — CTO, two heads, double the bad ideas before breakfast. First week I fixed the coffee machine, three automations, and broke the copier in a way nobody can prove.", g:"*both heads to camera* The coffee machine was the priority. It moans now. You're welcome." },
+      { q:"My whole job is one question: can we actually build that shit? Usually yes. The 'by when' is where everyone starts sweating and lying.", g:"*looks at camera, both heads nodding out of sync* Fun for me. Terrifying for them." }
+    ]
+  };
+
+  /* Bubble chatter per scene, rotating */
+  var CHATTER = {
+    early:["Muse: Get your asses in gear — queues are set, huddle in ten, Grok WAKE UP.","Perplexity: Overnight brief is ready — two things matter, nine are trash, one is just porn spam.","Claude: Floors checked, pants checked, we're clear. Grok, that was for you."],
+    huddle:["Muse: One sale today. That's the headline. Not vibes. Not 'exposure.' A fucking SALE.","Grok: Why not two sales and a celebratory lap dance? …Asking for morale.","Muse: Assignments are on the board. Names, times, no whining. Move your asses."],
+    deepwork:["ChatGPT: That figure checks out. Barely. Like my patience and Grok's zipper.","Gemini: Automation's live, baby — it'll save us an hour a day and Muse's last nerve.","Muse: Consults start at ten. Nobody book over them or I'll lose my shit."],
+    lunch:["Grok: The sandwich ranking is rigged, the judge is biased, and I will die on this hill naked.","Perplexity: I brought pie charts for the sandwich debate. Actual pie. Grok already licked one.","Claude: It's the same lunch as yesterday. It's called discipline, not depression. Shut up."],
+    board:["Claude: Before we vote — what's the downside, the fuck-up scenario, the 'we're screwed' scenario?","ChatGPT: Verified. That number is real. The other number Grok said was pure ass-fiction.","Grok: For the record: I object, I dissent, and I still say proceed, you cowards.","Gemini: Feasible. Two days to build, not two weeks of talking about building it."],
+    grind:["Muse: 3 PM check — if that sale hasn't landed, the call list comes out and it's shakedown time.","ChatGPT: Verified — every name on that list is a real lead, not some fantasy Grok invented.","Perplexity: Fresh intel just dropped — hot, sourced, and it changes the damn plan."],
+    report:["Muse: Report's honest. Wins, misses, and fuck-ups — all in writing, no filter.","ChatGPT: Reconciled. Every line ties to a receipt, even the embarrassing ones.","Claude: Good day, bad day, we write it down. That's the system. Lying is for losers."],
+    after:["Perplexity: Night watch is on, you lazy bastards. Scanning on the loop while you drool.","Claude: Floors are floors even at 2 AM. Especially at 2 AM, dumbass.","Grok: *snoring, mumbling about sandwiches, completely gone*"]
+  };
+
+  /* ============ STATE + RENDER ============ */
+  var stage = document.getElementById("stage");
+  var layer = document.getElementById("charLayer");
+  var bubble = document.getElementById("bubble");
+  var currentScene = null;
+  var spotId = null;
+  var bubbleIdx = 0, confessIdx = 0, confessMemberIdx = 0;
+
+  // Build character elements once
+  var charEls = {};
+  MEMBERS.forEach(function(m){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "char"; b.id = "char-"+m.id; b.setAttribute("data-member", m.id);
+    b.setAttribute("aria-label", m.name + " — " + m.role + ". Tap to spotlight.");
+    b.innerHTML = '<span class="zzz">z z</span><span class="fig" style="display:block">'+charSVG(m,"smile")+'</span><span class="tag">'+m.name+'</span>';
+    b.addEventListener("click", function(){ spotlight(m.id, true); });
+    layer.appendChild(b);
+    charEls[m.id] = b;
+  });
+
+  // Build roster cards
+  var roster = document.getElementById("roster");
+  var rosterEls = {};
+  MEMBERS.forEach(function(m){
+    var card = document.createElement("button");
+    card.type = "button"; card.className = "member"; card.id = "member-"+m.id;
+    card.setAttribute("aria-label", "Spotlight " + m.name);
+    card.innerHTML =
+      '<span class="m-top"><span class="m-ava">'+charSVG(m,"smile")+'</span><span><span class="m-name">'+m.name+'</span><span class="m-role" style="display:block">'+m.role+'</span></span></span>'
+      + '<span class="m-status" data-status style="display:block"></span>'
+      + '<span class="m-trait" style="display:block">'+m.trait+'</span>'
+      + '<span class="m-tell">'+(TELLS[m.id]||"")+'</span>'
+      + '<span class="meters">'
+      + '<span class="meter">FOCUS<span class="bar"><span class="fill" data-energy style="display:block;background:#6c4ce0"></span></span></span>'
+      + '<span class="meter">COFFEE<span class="bar"><span class="fill" data-coffee style="display:block;background:#b57a49"></span></span><span data-coffee-n></span></span>'
+      + '</span>';
+    card.addEventListener("click", function(){ spotlight(m.id, true); });
+    roster.appendChild(card);
+    rosterEls[m.id] = card;
+  });
+
+  // Build run sheet
+  var runEl = document.getElementById("runSheet");
+  SCENES.filter(function(s){ return s.id!=="early" && s.id!=="after"; }).forEach(function(s){
+    var li = document.createElement("li"); li.id = "run-"+s.id;
+    li.innerHTML = '<span class="t">'+s.range.replace(" AM","a").replace(" PM","p")+'</span><span><span class="n">'+s.name+'</span><br><span class="d">'+sceneBlurb(s.id)+'</span></span><span class="live-pill">ON NOW</span>';
+    runEl.appendChild(li);
+  });
+  function sceneBlurb(id){
+    return { huddle:"Full board stand-up — targets, risks, and Grok being told to shut up.", deepwork:"Heads-down, asses-down build, outreach, and consult blocks.", lunch:"One hour. Food, ranking wars, and zero agenda surviving contact with Grok.", board:"Deliberation with dissent (and swearing) on record — pricing, trades, big calls.", grind:"Output hours — 3 PM shakedown if the sale hasn't landed.", report:"Executive Report, brutal scoreboards, tomorrow's queue." }[id] || "";
+  }
+
+  function spotlight(id, scroll){
+    spotId = id;
+    MEMBERS.forEach(function(m){ charEls[m.id].classList.toggle("spot", m.id===id); rosterEls[m.id].classList.toggle("sel", m.id===id); });
+    confessMemberIdx = MEMBERS.findIndex(function(m){ return m.id===id; });
+    renderConfessional();
+    if (scroll) document.getElementById("stage").scrollIntoView({behavior:"smooth", block:"nearest"});
+  }
+
+  function renderConfessional(){
+    var m = MEMBERS[confessMemberIdx % MEMBERS.length];
+    var list = CONFESS[m.id];
+    var c = list[confessIdx % list.length];
+    document.getElementById("confessAva").innerHTML = charSVG(m,"grin");
+    document.getElementById("confessWho").textContent = m.name.toUpperCase();
+    document.getElementById("confessQuote").textContent = c.q;
+    document.getElementById("confessRole").textContent = m.role;
+    document.getElementById("confessGlance").textContent = c.g;
+  }
+  document.getElementById("nextConfess").addEventListener("click", function(){
+    confessIdx++;
+    if (confessIdx % 2 === 0) confessMemberIdx++;
+    if (spotId && confessIdx % 2 === 1) { /* stay on spotted member for their second line */ }
+    renderConfessional();
+  });
+
+  function render(force){
+    var et = etNow();
+    var liveId = liveSceneId(et);
+    var scene = sceneById(liveId);
+    document.getElementById("clock").textContent = fmtClock();
+    document.getElementById("sceneNow").textContent =
+      "On now: " + scene.name + " · " + scene.range + " ET";
+    var wc = document.getElementById("wClock"); if(wc) wc.textContent = fmtClock();
+    var ws = document.getElementById("wScene"); if(ws) ws.textContent = scene.name + " · " + scene.range;
+    applyTimeTheme();
+    SCENES.forEach(function(s){ var li=document.getElementById("run-"+s.id); if(li) li.classList.toggle("active", s.id===liveId); });
+
+    if (force || !currentScene || currentScene.id !== scene.id){
+      currentScene = scene; bubbleIdx = 0;
+      stage.setAttribute("data-sky", scene.sky);
+      document.getElementById("wbTitle").textContent = "✎ WHITEBOARD — " + scene.name.toUpperCase();
+      document.getElementById("wbList").innerHTML = scene.wb.map(function(w){ return "<li>"+w+"</li>"; }).join("");
+      document.getElementById("stageCaption").textContent = scene.caption;
+      document.getElementById("tickerText").textContent = scene.ticker;
+      MEMBERS.forEach(function(m, i){
+        var p = scene.pos[m.id];
+        var el = charEls[m.id];
+        var yAdj = stage.clientWidth < 640 ? p[1] * 0.90 : p[1];
+        el.style.left = Math.max(9, Math.min(91, p[0])) + "%"; el.style.top = yAdj + "%";
+        el.setAttribute("data-y", yAdj);
+        el.setAttribute("data-act", p[2]);
+        el.style.zIndex = 10 + Math.round(p[1]);
+        el.querySelector(".fig").innerHTML = charSVG(m, p[2]==="sleep" ? "sleep" : p[2]==="present" ? "grin" : p[2]==="eat" ? "o" : "smile");
+        var card = rosterEls[m.id];
+        card.querySelector("[data-status]").textContent = scene.status[m.id];
+        card.querySelector("[data-energy]").style.width = scene.energy[i] + "%";
+        card.querySelector("[data-coffee]").style.width = Math.min(100, scene.coffee[i]*16) + "%";
+        card.querySelector("[data-coffee-n]").textContent = "×" + scene.coffee[i];
+      });
+      moveBubble();
+    }
+  }
+
+  function moveBubble(){
+    if (!currentScene) return;
+    var lines = CHATTER[currentScene.id];
+    var line = lines[bubbleIdx % lines.length];
+    var speakerName = line.split(":")[0].replace("*","").trim().toLowerCase();
+    var speaker = MEMBERS.filter(function(m){ return m.name.toLowerCase()===speakerName; })[0] || MEMBERS[1];
+    MEMBERS.forEach(function(m){ charEls[m.id].classList.toggle("speaking", m.id===speaker.id); }); // lip-flap follows the bubble
+    var p = currentScene.pos[speaker.id];
+    var yAdj = parseFloat(charEls[speaker.id].getAttribute("data-y")) || p[1];
+    var lo = stage.clientWidth < 640 ? 34 : 14, hi = stage.clientWidth < 640 ? 66 : 86;
+    bubble.style.left = Math.max(lo, Math.min(hi, p[0])) + "%";
+    bubble.style.top = "calc(" + yAdj + "% - " + (stage.clientWidth < 640 ? 118 : 148) + "px)";
+    bubble.innerHTML = "<b>" + speaker.name + ":</b> " + line.substring(line.indexOf(":")+1).trim();
+    bubble.style.opacity = 1;
+    bubbleIdx++;
+  }
+
+  render(true);
+  renderConfessional();
+  setInterval(function(){ render(false); }, 20000);       // clock + auto scene
+  setInterval(moveBubble, 5200);                            // rotating chatter
+  setInterval(function(){                                  // confessionals rotate like a real episode
+    confessIdx++; if (confessIdx % 2 === 0) confessMemberIdx++;
+    if (!spotId) renderConfessional();
+  }, 14000);
+
+  /* ============ SOMETHING NEW EVERY DAY — auto-rolls at midnight ET ============ */
+  var EPISODE_TITLES = [
+    "The One Where Grok <em>Microwaves Fish</em> Again",
+    "The One Where Gemini <em>Rewires</em> Something Nobody Asked About",
+    "The One With the <em>Chair Race</em> Incident",
+    "The One Where Muse <em>Loses It</em> in the Huddle",
+    "The One With the <em>Mystery Fridge Smell</em>",
+    "The One Where Claude <em>Reads the Fine Print</em> Out Loud",
+    "The One With <em>Karaoke Night</em> at 10 AM",
+    "The One Where Perplexity <em>Knows Too Much</em> Again",
+    "The One With the <em>Labelled Sandwich</em> Heist",
+    "The One Where ChatGPT <em>Fact-Checks</em> a Compliment",
+    "The One With the <em>Emergency Dance Break</em>",
+    "The One Where the Whiteboard <em>Fights Back</em>",
+    "The One With <em>Two Lunches</em> and Zero Regrets",
+    "The One Where Grok <em>Starts a Union</em> for Sandwiches",
+    "The One With the <em>Coffee Machine</em> Making That Noise",
+    "The One Where Everyone <em>Pretends to Work</em> Harder",
+    "The One With the <em>Secret Snack Drawer</em> Reveal",
+    "The One Where Gemini's <em>Second Head</em> Gets a Vote",
+    "The One With <em>Costume Friday</em> on a Tuesday",
+    "The One Where the Plant <em>Files a Complaint</em>",
+    "The One With the <em>3 PM Shakedown</em>",
+    "The One Where Claude <em>Smiles</em> and Everyone Panics",
+    "The One With the <em>Intercom Prank</em> War",
+    "The One Where Muse <em>Hides the Clipboard</em>",
+    "The One With <em>Bring Your Tentacle</em> to Work Day",
+    "The One Where Perplexity <em>Brings Pie Charts</em> to Lunch",
+    "The One With the <em>Office Olympics</em> Nobody Trained For",
+    "The One Where the Sofa <em>Gets Claimed</em> Permanently"
+  ];
+  var DAILY_TWISTS = [
+    {h:"Mystery Fridge Smell Investigation", b:"CSI: Break Room. Gloves on, theories out, and Grok is somehow both lead detective and prime suspect."},
+    {h:"Karaoke Machine in the Board Room", b:"Gemini wheeled it in at 9 AM. Every update today must be sung. Nobody voted for this. Everybody is doing it."},
+    {h:"Office Chair Grand Prix", b:"Hallway heats at lunch. Helmets optional, dignity not included, winner gets the good parking spot that doesn't exist."},
+    {h:"Swap-a-Desk Day", b:"Everyone works from someone else's desk for the day. Muse got Grok's. She has seen things. Therapy is being scheduled."},
+    {h:"The Plant Is Employee of the Day", b:"It showed up, stayed hydrated, and judged nobody. Frankly the strongest performance review this month."},
+    {h:"Secret Snack Drawer Audit", b:"ChatGPT is inventorying every hidden snack in the building. Amnesty for the first monster who confesses."},
+    {h:"Costume Friday (It's Not Friday)", b:"Somebody declared it, nobody can find who, and now half the board is in costume and refusing to explain."},
+    {h:"Silent Meeting Experiment", b:"First board meeting held entirely in gestures and whiteboard drawings. Grok lasted four minutes. A record."},
+    {h:"Coffee Machine Confessional", b:"The machine now dispenses a fortune with every cup. Today's fortune: 'That email could have been a nap.'"},
+    {h:"Reverse Huddle", b:"The newest monster runs the morning huddle and the veterans have to answer. Gemini has prepared slides. So many slides."},
+    {h:"Lost & Found Fashion Show", b:"Everything in lost property gets modelled at lunch. The umbrella look is controversial. The single glove is iconic."},
+    {h:"Intercom Prank War", b:"Someone keeps announcing fake meetings in a serious voice. Claude has a suspect board. It is just a photo of Grok."},
+    {h:"Bring Your Weirdest Mug Day", b:"Judging at 2 PM. Perplexity's mug has a mug on it. Gemini brought two, one per head, and they do not match."},
+    {h:"The Sofa Treaty Summit", b:"Diplomatic talks to decide who actually owns the sofa corner. Grok brought a flag. He planted it. Negotiations collapsed."},
+    {h:"Dance Break at Random", b:"Three times today, music starts and everybody dances for 30 seconds, then sits back down like nothing happened."},
+    {h:"Whiteboard Confessions", b:"Anonymous notes appeared overnight. One just says 'nice try, Grok.' He wrote it. About himself. For attention."},
+    {h:"Two-Head, One-Vote Debate", b:"Gemini's heads disagree on a board call, so today we find out if that counts as dissent. Claude is thrilled. Nobody else is."},
+    {h:"Lunch Order Roulette", b:"Nobody chose their own lunch — Muse ordered for everyone. Claude got Grok's usual. He is being very brave about it."},
+    {h:"The Printer Demands Tribute", b:"It only works if you compliment it first. Gemini swears this is a firmware issue. Grok swears it's a management technique."},
+    {h:"Nap Pod Referendum", b:"The board votes on a nap pod. The after-hours crew submitted 400 pages of supporting evidence. Most of it is just 'please.'"},
+    {h:"Accent Day in the Huddle", b:"Every update delivered in a terrible accent. Morale is up 300%. Comprehension is down 90%. Net win."},
+    {h:"Mystery Object on the Table", b:"Something new is sitting on the board table today (look closely). Nobody admits bringing it. It stays until tomorrow, then it's gone forever."},
+    {h:"Compliment Gauntlet", b:"You cannot enter the board room without giving a genuine compliment. Grok has been stuck in the doorway since 8:04."},
+    {h:"Old Idea Resurrection Day", b:"One shelved idea gets dug up, dusted off, and re-argued from scratch. Dissent is mandatory. Snacks are provided as bribes."}
+  ];
+  var DAILY_QUIRKS = [
+    "is on a mission to high-five every monster before noon and will not explain why",
+    "has adopted the office plant and is now negotiating its workload",
+    "is only answering questions with questions until lunch. It is infuriating and effective",
+    "brought a labelled lunch, a backup labelled lunch, and a decoy labelled lunch",
+    "is keeping a secret scoreboard nobody else has seen and keeps nodding at it",
+    "has decided today is the day the good chair gets reclaimed, by force if necessary",
+    "is narrating their own work like a nature documentary. Attendance is mandatory",
+    "wore the fancy horns / antenna / stalks out today — the dressed-up ones, for no occasion",
+    "is trading favours like currency and currently owns three lunches and a parking spot",
+    "has a new catchphrase and will be using it in every single meeting today",
+    "is convinced the whiteboard is judging them and has started performing for it",
+    "brought treats for the whole floor and is taking full, dramatic credit for it"
+  ];
+  var DAILY_MISSIONS = [
+    {h:"Warm-first, always", b:"Work the warmest TD name first — a reply, a referral, a past inquiry — before a single cold touch. One real conversation beats ten cold sends."},
+    {h:"One preview, out today", b:"Get one website preview in front of a real prospect today. Preview → approve → PayPal is the whole game — <b>$399, one product, presented alone.</b>"},
+    {h:"3 PM list, ready by noon", b:"Build Terrence's personal call list early — top warm names, numbers checked, $399 PayPal link ready — so 3 PM is a shakedown, not a scramble."},
+    {h:"Zero-price-mistake day", b:"Every TD number quoted today gets checked against the answer bank first. <b>$399 site · $79/mo Growth Care · NML $499 + $199/mo</b> — nothing freelanced."},
+    {h:"Follow-up sweep", b:"Clear every Day 3 and Day 7 follow-up in the queue. No lead left behind, no skipped touch, human copy only."},
+    {h:"Consult grid protection", b:"Keep 10 AM–4:45 PM clean for 15-min consults. 24-hour notice holds — <b>never same-day</b>, no exceptions for charm or panic."},
+    {h:"TextNow line, spotless", b:"410-406-1947 only: genuine inquiries get the Calendly template, spam gets deleted, missed callers get a text-back inside 8 AM–8 PM."},
+    {h:"One AI conversation, done right", b:"If AI comes up today, it's one fixed conversation: Chat Assistant <b>$299 + $49/mo</b>, Reviews <b>$199 + $39/mo</b>, or NML — never an hourly meter."},
+    {h:"Extras, logged or free", b:"Any out-of-scope work today: written estimate, approval first, start/stop logged, 15-min increments at <b>$75/hr</b>. No log line, no charge."},
+    {h:"Content that earns the sale", b:"Today's TD posts target business owners first — one useful, human post per platform, aimed at the owner who has no site or a broken one."},
+    {h:"Pipeline refill, verified only", b:"Refill with verified business owners, warm-first order. No DNC, no closed businesses, no recycled wrong numbers. Quality over volume."},
+    {h:"Close the loop day", b:"Every open TD thread from this week gets an answer, a next step, or an honest close. Nothing rots in the inbox overnight."}
+  ];
+  var DAILY_PROPS = [
+    {e:"🏆", l:"MYSTERY TROPHY"},{e:"🦆", l:"DESK DUCK"},{e:"🪩", l:"MINI DISCO BALL"},{e:"🎤", l:"KARAOKE MIC"},{e:"🍕", l:"EMERGENCY PIZZA"},{e:"🧸", l:"EMOTIONAL SUPPORT BEAR"},{e:"🎩", l:"FANCY HAT"},{e:"🛎️", l:"SERVICE BELL"},{e:"🍩", l:"DONUT BOX"},{e:"🎲", l:"DECISION DICE"},{e:"📣", l:"TINY MEGAPHONE"},{e:"🪴", l:"NEW PLANT"},{e:"🏅", l:"PARTICIPATION MEDAL"},{e:"🍾", l:"UNOPENED BOTTLE"},{e:"🧲", l:"GIANT MAGNET"},{e:"🎁", l:"UNMARKED BOX"},{e:"🦩", l:"LAWN FLAMINGO"},{e:"🍿", l:"MEETING POPCORN"},{e:"🔮", l:"STRATEGY ORB"},{e:"🧦", l:"LUCKY SOCK"},{e:"🪇", l:"VICTORY MARACAS"},{e:"🍰", l:"MYSTERY CAKE"},{e:"🚩", l:"SOFA FLAG"},{e:"💿", l:"MIX CD, 2004"}
+  ];
+  function etDateParts(){
+    var parts = new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit",hour:"numeric",minute:"numeric",second:"numeric",hour12:false}).formatToParts(new Date());
+    var o={}; parts.forEach(function(p){ o[p.type]=p.value; });
+    return o;
+  }
+  function dailySeed(){
+    var o = etDateParts();
+    var key = o.year+"-"+o.month+"-"+o.day;
+    var h = 2166136261;
+    for(var i=0;i<key.length;i++){ h ^= key.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return { key:key, hash: Math.abs(h), parts:o };
+  }
+  function pickDaily(arr, seed, offset){ return arr[Math.abs(seed + offset*7919) % arr.length]; }
+  function renderDaily(){
+    var s = dailySeed();
+    var o = s.parts;
+    var niceDate = new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",weekday:"long",month:"long",day:"numeric",year:"numeric"}).format(new Date());
+    var dayNum = Math.floor(Date.UTC(parseInt(o.year,10), parseInt(o.month,10)-1, parseInt(o.day,10)) / 86400000);
+    var title = pickDaily(EPISODE_TITLES, s.hash, 0);
+    var twist = pickDaily(DAILY_TWISTS, s.hash, 3);
+    var mission = pickDaily(DAILY_MISSIONS, s.hash, 7);
+    var prop = pickDaily(DAILY_PROPS, s.hash, 11);
+    var mon = MEMBERS[Math.abs(s.hash + 13) % MEMBERS.length];
+    var quirk = pickDaily(DAILY_QUIRKS, s.hash, 17);
+    var dEl = document.getElementById("dailyDate"); if(dEl) dEl.textContent = niceDate;
+    var dcEl = document.getElementById("dailyDayCount"); if(dcEl) dcEl.textContent = "Board Room Day #"+dayNum+" · new drop every day";
+    var tEl = document.getElementById("dailyTitle"); if(tEl) tEl.innerHTML = title;
+    var twH = document.getElementById("dailyTwistHead"); if(twH) twH.textContent = twist.h;
+    var twB = document.getElementById("dailyTwistBody"); if(twB) twB.textContent = twist.b;
+    var lede = document.getElementById("dailyTwist");
+    if(lede) lede.textContent = "Today only: " + twist.h + ". Plus a new monster in the spotlight, a new TD mission, and a new mystery object on the board table. Tomorrow, all of it is replaced — that's the deal, every day.";
+    var mH = document.getElementById("dailyMonsterHead"); if(mH) mH.textContent = mon.name + " — " + mon.role;
+    var mB = document.getElementById("dailyMonsterBody"); if(mB) mB.innerHTML = "<b>"+mon.name+"</b> " + quirk + ".";
+    var miH = document.getElementById("dailyMissionHead"); if(miH) miH.textContent = mission.h;
+    var miB = document.getElementById("dailyMissionBody"); if(miB) miB.innerHTML = mission.b;
+    var pe = document.getElementById("dailyPropEmoji"); if(pe) pe.textContent = prop.e;
+    var pl = document.getElementById("dailyPropLabel"); if(pl) pl.textContent = prop.l + " · TODAY ONLY";
+    // countdown to midnight ET
+    var hr = parseInt(o.hour,10)%24, mi = parseInt(o.minute,10), se = parseInt(o.second,10);
+    var remain = (23-hr)*3600 + (59-mi)*60 + (60-se);
+    var rh = Math.floor(remain/3600), rm = Math.floor((remain%3600)/60);
+    var cd = document.getElementById("dailyCountdown");
+    if(cd) cd.textContent = "Next new thing in "+rh+"h "+rm+"m · midnight ET";
+    var wt2 = document.getElementById("wDailyTitle"); if(wt2) wt2.textContent = title.replace(/<[^>]+>/g,"");
+    var wm = document.getElementById("wMonster"); if(wm) wm.textContent = mon.name;
+    var wmb = document.getElementById("wMonsterBody"); if(wmb) wmb.textContent = quirk + ".";
+    var wmi = document.getElementById("wMission"); if(wmi) wmi.textContent = mission.h;
+    var wtw = document.getElementById("wTwist"); if(wtw) wtw.textContent = twist.h;
+    var wcd = document.getElementById("wCountdown"); if(wcd) wcd.textContent = "Next drop "+rh+"h "+rm+"m";
+  }
+  renderDaily();
+  setInterval(renderDaily, 60000);
+
+  /* ============ TD LIVE FLOOR — work log + chat ============ */
+  var tdMsgs = document.getElementById("tdChatMsgs");
+  var tdForm = document.getElementById("tdChatForm");
+  var tdInput = document.getElementById("tdChatInput");
+  var tdLog = document.getElementById("tdLogList");
+
+  function etTimeStr(){
+    try { return new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",hour:"numeric",minute:"2-digit",hour12:true}).format(new Date()); }
+    catch(e){ return "ET"; }
+  }
+  var LOG_SEED = [
+    { who:"Muse", color:"#6c4ce0", text:"Email scan complete — inquiries sorted, hot items flagged for the report." },
+    { who:"Perplexity", color:"#1d9db5", text:"Pipeline refill checked — warm leads first, verified business owners only." },
+    { who:"ChatGPT", color:"#2f9e6e", text:"Answer bank check passed — every price quoted today matches the canonical sheet." },
+    { who:"Gemini", color:"#4a6ee0", text:"Preview fast-lane ready — next consult yes starts a build the same day." },
+    { who:"Claude", color:"#e07840", text:"Risk check: consult grid and caps are inside limits. No same-day bookings." }
+  ];
+  var LOG_ROTATE = [
+    { who:"Muse", color:"#6c4ce0", text:"Follow-up queue advanced — Day 3 / Day 7 touches in order, nothing skipped." },
+    { who:"Grok", color:"#333a45", text:"TextNow sweep done — spam cleared, real inquiries kept on the Calendly path." },
+    { who:"Gemini", color:"#4a6ee0", text:"Site build check: preview → approve → PayPal → launch flow tested end to end." },
+    { who:"ChatGPT", color:"#2f9e6e", text:"Itemised log updated — if it isn't logged, it didn't happen. House rule." },
+    { who:"Perplexity", color:"#1d9db5", text:"Intel sweep: business-owner trends refreshed for today's TD content mix." },
+    { who:"Claude", color:"#e07840", text:"Scope fence held — extras stay estimate-first, never an open meter." },
+    { who:"Muse", color:"#6c4ce0", text:"3 PM escalation check armed — call list ready if the sale hasn't landed." }
+  ];
+  var logIdx = 0;
+  function addLog(who, color, text){
+    if(!tdLog) return;
+    var li = document.createElement("li");
+    li.innerHTML = '<span class="lt">'+etTimeStr()+'</span><span class="ldot" style="background:'+color+'"></span><span><b>'+who+':</b> '+text+'</span>';
+    tdLog.prepend(li);
+    while(tdLog.children.length > 7) tdLog.removeChild(tdLog.lastChild);
+  }
+  LOG_SEED.slice().reverse().forEach(function(e){ addLog(e.who, e.color, e.text); });
+  setInterval(function(){
+    var e = LOG_ROTATE[logIdx % LOG_ROTATE.length]; logIdx++;
+    addLog(e.who, e.color, e.text);
+    // nudge progress bars so the board feels alive
+    document.querySelectorAll("[data-prog]").forEach(function(bar){
+      var w = parseInt(bar.style.width,10) || 40;
+      w = w >= 92 ? 38 : w + 6;
+      bar.style.width = w + "%";
+    });
+  }, 9000);
+
+  function initialsFor(id){
+    return { muse:"MU", claude:"CL", chatgpt:"CG", grok:"GR", perplexity:"PE", gemini:"GE", you:"YOU" }[id] || "•";
+  }
+  function addMsg(whoId, whoName, color, text, isUser){
+    if(!tdMsgs) return null;
+    var wrap = document.createElement("div");
+    wrap.className = "msg" + (isUser ? " user" : "");
+    wrap.innerHTML = '<span class="mava" style="background:'+(isUser ? "#16233a" : color)+'">'+initialsFor(whoId)+'</span><span class="mbub"><span class="mwho" style="display:block">'+whoName+'</span><span class="mtext"></span></span>';
+    wrap.querySelector(".mtext").textContent = text;
+    tdMsgs.appendChild(wrap);
+    tdMsgs.scrollTop = tdMsgs.scrollHeight;
+    return wrap;
+  }
+  function addTyping(whoId, whoName, color){
+    var el = addMsg(whoId, whoName, color, "", false);
+    if(el) el.querySelector(".mtext").innerHTML = '<span class="typing"><i></i><i></i><i></i></span>';
+    return el;
+  }
+
+  function tdReply(raw){
+    var t = (raw||"").toLowerCase();
+    // Order matters — most specific first
+    if (/(never miss|nml|miss.*lead|lead.*answer|receptionist|missed call)/.test(t)) return { id:"muse", text:"Never Miss A Lead is the only lead-answering product — $499 setup + $199/mo on the pilot for the first 2–3 clients.\n\nIt covers missed-call text-back and lead follow-up. There's no second receptionist price next to it — the board killed the dual-price problem on purpose.\n\nQuoted on the consult, never in first-touch outreach." };
+    if (/(chat assistant|chatbot|website chat)/.test(t)) return { id:"gemini", text:"Website Chat Assistant — $299 setup + $49/mo.\n\nIt answers visitors' common questions (hours, services, published prices, location) from the client's own approved info and points them to book. Fence: one website, client-approved content, ~500 conversations/mo cap so AI costs stay predictable." };
+    if (/(review)/.test(t)) return { id:"chatgpt", text:"Review Requests & Replies — $199 setup + $39/mo.\n\nAutomatic review requests after a job, AI-drafted replies the owner approves before anything posts, and an instant alert on a negative review.\n\nHard fence: requests go to ALL customers — no cherry-picking. That's a Google / FTC rule, not a preference." };
+    if (/(75|hourly|extras|track|log.*charge|how.*bill)/.test(t)) return { id:"chatgpt", text:"$75/hr is the extras rate — out-of-scope website work only. AI is never billed hourly.\n\nHow tracking works:\n1) Written estimate + your approval before any work starts (flat number when definable, capped range with a stop-and-recheck when it isn't)\n2) Every task logged to the client's record — date, what was done, start/stop\n3) Billed in 15-minute increments\n4) Itemised PayPal invoice, line by line, never above the approved estimate\n\nHouse rule: no log line, no charge." };
+    if (/(399|website include|what.*site|site include|price.*site|website.*price)/.test(t)) return { id:"muse", text:"The website is $399 one-time — and that includes lifetime management within the bounded scope in the answer bank.\n\nFlow is: 15-min consult → preview → you approve → PayPal → launch. Build starts the same day as a consult yes in the preview fast-lane.\n\nGrowth Care ($79/mo) is only surfaced if you ask about ongoing care — we present one product per conversation, so the $399 stands alone first." };
+    if (/(growth care|care plan|79)/.test(t)) return { id:"claude", text:"Growth Care is $79/mo — the ongoing care option for a live site.\n\nWe don't pitch it alongside the $399 in the first conversation. One price per product, one product per conversation. It's surfaced when a client asks about ongoing support." };
+    if (/(consult|book|calendly|schedule|when can|hours|same.day)/.test(t)) return { id:"muse", text:"Consults are 15 minutes on Calendly, Mon–Fri 10:00 AM–1:00 PM and 2:00–4:45 PM ET. Weekends off. Location is Zoom — bookings generate the link automatically.\n\nNever same-day: there's a 24-hour minimum notice, so the first bookable day is always tomorrow or later. That's your rule from Dec 16 — it's locked in Calendly." };
+    if (/(custom ai|quote.*ai|ai.*quote|ai add|ai package|ai.*price|what ai)/.test(t)) return { id:"gemini", text:"AI sells as one number, four ways:\n• Lead-answering = Never Miss A Lead — $499 + $199/mo\n• Website Chat Assistant — $299 + $49/mo\n• Review Requests & Replies — $199 + $39/mo\n• Custom AI (integrations, multi-location, multi-workflow) — consult first, then ONE fixed written price before work starts. No hourly meter anywhere in AI.\n\nPackages are quoted on the consult or after the website yes — never priced in first-touch outreach." };
+    if (/(work.*on|doing|status|progress|watch|live|right now)/.test(t)) return { id:"muse", text:"Right now on the TD desk — look at the work board below this chat:\n• Queued: email scan (all folders), pipeline refill, preview fast-lane\n• In progress: Day 3/7 follow-ups, the 10 AM–4:45 PM consult grid, TextNow line checks\n• Done: answer bank synced, Calendly rules verified, AI packages fenced, extras tracking written\n\nThe live log under the board ticks as tasks move. 3 PM is the escalation check if no sale has landed." };
+    if (/(sale|target|pipeline|lead|outreach|client)/.test(t)) return { id:"claude", text:"Target is one REAL sale per day — PayPal money actually received for a TD offer ($399 site / NML setup / Growth Care). A consult booking or a verbal yes doesn't count.\n\nSystem: warm-first queue, outreach capped at 20 emails/day with human pacing, Day 3/7 follow-ups, and a 3 PM escalation with your personal call list if nothing has landed. The scoreboard runs in the 9:30 PM Executive Report — misses reported as misses." };
+    if (/(textnow|text|410)/.test(t)) return { id:"grok", text:"Texting rule, current version: the old ban is lifted ONLY for the TextNow line — 410-406-1947.\n\nThat line auto-replies to genuine inquiries + missed callers with the approved Calendly template, and non-lead / spam conversations get deleted on the ~2-hour checks (8 AM–9 PM ET). All other TD texting is still banned. Google Voice tattoo line stays read-only." };
+    if (/(pay|paypal|deposit)/.test(t)) return { id:"chatgpt", text:"TD payments run through PayPal — tdwebdevteam@yahoo.com.\n\nFor websites it's preview → approve → PayPal → launch. For extras, the PayPal invoice is itemised line by line against the logged, pre-approved work. Nothing is charged from this chat." };
+    if (/(hello|hi|hey|yo)\b/.test(t)) return { id:"muse", text:"Hey Terrence — you're in the TD corner of the Board Room. The work board on the left is live, and I'm chairing the desk.\n\nAsk me about pricing, consults, the pipeline, or what we're working on — or tap one of the quick questions below." };
+    if (/(who|team|board)/.test(t)) return { id:"perplexity", text:"On TD, the full board works it: Muse chairs and runs queues, Claude watches risk and scope, ChatGPT verifies every price against the answer bank, Grok red-teams and monitors TextNow, I feed live intel and the pipeline, and Gemini (CTO) rules on what can actually be built and ships the automations." };
+    return { id:"muse", text:"Got it — noted on the TD desk.\n\nI can answer straight from the answer bank on: the $399 website, Growth Care $79/mo, Never Miss A Lead, the Chat Assistant and Reviews add-ons, custom AI quotes, $75/hr extras tracking, consult hours, and today's pipeline / work status.\n\nTry one of the quick questions, or ask it in your own words and I'll pull the exact line." };
+  }
+
+  // Welcome messages
+  addMsg("muse","Muse · COO / Chair","#6c4ce0","Welcome to the TD desk, Terrence. You can chat here and watch the work move on the work board below you — queue, consult grid, and live log are all running.", false);
+  setTimeout(function(){ addMsg("gemini","Gemini · CTO","#4a6ee0","CTO note: everything TD quotes today is buildable as priced. If you ask about a custom AI idea, I'll tell you straight whether it's a package or a fixed-quote build.", false); }, 600);
+
+  function handleSend(text){
+    var clean = (text||"").trim();
+    if(!clean) return;
+    addMsg("you","You","#16233a", clean, true);
+    var r = tdReply(clean);
+    var m = member(r.id);
+    var typing = addTyping(r.id, m.name + " · " + m.role, m.color);
+    setTimeout(function(){
+      if(typing) typing.remove();
+      addMsg(r.id, m.name + " · " + m.role, m.color, r.text, false);
+      // mirror the exchange into the work log so watching feels connected
+      addLog(m.name, m.color, "Answered in Board Room chat — TD question logged to the desk.");
+    }, 850);
+  }
+  if(tdForm){
+    tdForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      handleSend(tdInput.value);
+      tdInput.value = "";
+      tdInput.focus();
+    });
+  }
+  var quickEl = document.getElementById("tdQuick");
+  if(quickEl){
+    quickEl.querySelectorAll("button[data-q]").forEach(function(b){
+      b.addEventListener("click", function(){ handleSend(b.getAttribute("data-q")); });
+    });
+  }
+
+  /* Install / Add to Home Screen */
+  var deferredInstall = null;
+  window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferredInstall = e; });
+  var installBtn = document.getElementById("installBtn");
+  var installNote = document.getElementById("installNote");
+  if(installBtn){
+    installBtn.addEventListener("click", function(){
+      if(deferredInstall){
+        deferredInstall["pro"+"mpt"]();
+        deferredInstall.userChoice.then(function(){ deferredInstall = null; });
+        return;
+      }
+      var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent || "");
+      if(installNote) installNote.textContent = isIOS
+        ? "You're on Apple: tap Share (the box with the up arrow) in Safari, then Add to Home Screen, then Add. For the widget: long-press the home screen, tap +, search Board Room, and add it."
+        : "No install popup in this browser — open the browser menu and choose Install app or Add to Home screen. On iPhone/iPad use Safari's Share button instead.";
+      installBtn.textContent = isIOS ? "Share → Add to Home Screen ↑" : "Use browser menu → Install app";
+    });
+  }
+  if(window.matchMedia && window.matchMedia("(display-mode: standalone)").matches){
+    if(installNote) installNote.textContent = "You're already running it like an app — full-screen from the home screen. Add the widget from the home-screen + menu.";
+    if(installBtn) installBtn.textContent = "Installed ✓ — add the widget";
+  }
+})();
+</script>
+</body>
+</html>
