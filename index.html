@@ -905,7 +905,7 @@
   <section class="board-chat">
   <div class="card chat-shell" aria-label="Chat with the board about TD Web Development">
     <h2 style="margin-bottom:4px">Chat — TD Web Dev</h2>
-    <p style="margin:0 0 8px; color:var(--muted); font-weight:600; font-size:.88rem; line-height:1.45">Ask about pricing, consults, the pipeline, or what the team is working on right now. Answers come straight from the TD answer bank.</p>
+    <p style="margin:0 0 8px; color:var(--muted); font-weight:600; font-size:.88rem; line-height:1.45">Ask about pricing, speaking with a human rep, the pipeline, or what the team is working on right now. Answers come straight from the TD answer bank.</p>
 
     <div class="chat-msgs" id="tdChatMsgs" aria-live="polite"></div>
 
@@ -913,7 +913,7 @@
       <button type="button" data-q="What does the $599 website include?">What’s in the $599 site?</button>
       <button type="button" data-q="How does Never Miss A Lead pricing work?">NML pricing</button>
       <button type="button" data-q="How is custom work quoted?">Custom work quotes</button>
-      <button type="button" data-q="When can someone book a consult?">Consult hours</button>
+      <button type="button" data-q="How do I speak with a human rep?">Talk to a human</button>
       <button type="button" data-q="What is the team working on right now?">What are you working on?</button>
       <button type="button" data-q="What AI add-ons can a client buy?">AI add-ons</button>
     </div>
@@ -923,7 +923,7 @@
       <input id="tdChatInput" type="text" placeholder="Ask the board about TD…" autocomplete="off" maxlength="500" />
       <button type="submit">Send</button>
     </form>
-    <p class="chat-note">You’re chatting in the Board Room view — the board is working in the room right above, and the TD work board runs below. For a real booking or payment, the team will point you to Calendly / PayPal — nothing is charged from this chat.</p>
+    <p class="chat-note">You’re chatting in the Board Room view — the board is working in the room right above, and the TD work board runs below. For a real project or payment, the team will point you to the Start Your Project form and PayPal — nothing is charged from this chat. Want to speak with a human rep instead? That's the Zoom call on Calendly.</p>
   </div>
   </section>
 
@@ -972,7 +972,7 @@
       <div class="lw-job">
         <div class="lw-div"><i style="background:#6c4ce0"></i> TD WEB DEV · OUTREACH</div>
         <div class="lw-what">Slot-filling + follow-up queue</div>
-        <div class="lw-detail">Open Calendly slots counted daily, warmest unbooked leads queued first, Day 3 / Day 7 follow-ups in order. Every touch steers to a booked Zoom consult — no outbound calls from Terrence.</div>
+        <div class="lw-detail">Open Calendly slots counted daily, warmest unbooked leads queued first, Day 3 / Day 7 follow-ups in order. Every touch leads with Start Your Project; a Zoom call is booked only when someone wants to speak with a human rep — no outbound calls from Terrence.</div>
         <div class="lw-who"><span class="avatar-dot" style="background:#6c4ce0">MU</span> Muse · runs the queue · daily from ~9:10 AM ET</div>
       </div>
       <div class="lw-job">
@@ -1039,21 +1039,21 @@
       <!-- Watch the work -->
       <div class="card" aria-label="TD work board">
         <h2 style="margin-bottom:4px">Watch the work</h2>
-        <p style="margin:0 0 12px; color:var(--muted); font-weight:600; font-size:.88rem; line-height:1.45">The TD queue as the board runs it — email scan, pipeline, consults, previews, and follow-ups. The log updates as tasks move.</p>
+        <p style="margin:0 0 12px; color:var(--muted); font-weight:600; font-size:.88rem; line-height:1.45">The TD queue as the board runs it — email scan, pipeline, intakes, previews, and follow-ups. The log updates as tasks move.</p>
 
         <div class="work-cols">
           <div class="wcol">
             <h3>QUEUED <span>3</span></h3>
             <div class="wtask"><div class="wt">Email scan — all folders</div><div class="wd">Inquiries, lead replies, PayPal &amp; Calendly notices, spam rescue. 8:11 AM run.</div><div class="wm"><span class="avatar-dot" style="background:#6c4ce0">MU</span> Muse</div></div>
             <div class="wtask"><div class="wt">Pipeline refill</div><div class="wd">Verified business-owner leads, warm-first order. No DNC / closed recycling.</div><div class="wm"><span class="avatar-dot" style="background:#1d9db5">PE</span> Perplexity</div></div>
-            <div class="wtask"><div class="wt">Preview fast-lane</div><div class="wd">Starts same day as a consult yes. Preview → approve → PayPal → launch in 24–48h.</div><div class="wm"><span class="avatar-dot" style="background:#4a6ee0">GE</span> Gemini</div></div>
+            <div class="wtask"><div class="wt">Preview fast-lane</div><div class="wd">Starts same day as a completed intake. Preview → approve → PayPal → launch in 24–48h.</div><div class="wm"><span class="avatar-dot" style="background:#4a6ee0">GE</span> Gemini</div></div>
           </div>
 
           <div class="wcol">
             <h3>IN PROGRESS <span id="tdInProgCount">3</span></h3>
             <div class="wtask"><div class="wt">Outreach — Day 3 / Day 7 follow-ups</div><div class="wd">Human, plain, warm copy from the answer bank. Email cap 20/day, human pacing.</div><div class="prog"><i data-prog style="width:62%"></i></div><div class="wm"><span class="avatar-dot" style="background:#6c4ce0">MU</span> Muse · running queue</div></div>
-            <div class="wtask"><div class="wt">Consult grid — 10 AM to 4:45 PM</div><div class="wd">15-min consults, Mon–Fri. 24-hour minimum notice — never same-day. Zoom on Calendly.</div><div class="prog"><i data-prog style="width:44%"></i></div><div class="wm"><span class="avatar-dot" style="background:#2f9e6e">CG</span> ChatGPT · verifying</div></div>
-            <div class="wtask"><div class="wt">TextNow line check</div><div class="wd">410-406-1947 only. Genuine inquiries + missed callers get the Calendly template. Spam deleted.</div><div class="prog"><i data-prog style="width:78%"></i></div><div class="wm"><span class="avatar-dot" style="background:#333a45">GR</span> Grok · monitoring</div></div>
+            <div class="wtask"><div class="wt">Human-rep Zoom hours — 10 AM to 4:45 PM</div><div class="wd">15-min Zoom calls for anyone who wants to speak with a human rep, Mon–Fri. 24-hour minimum notice — never same-day. Zoom on Calendly.</div><div class="prog"><i data-prog style="width:44%"></i></div><div class="wm"><span class="avatar-dot" style="background:#2f9e6e">CG</span> ChatGPT · verifying</div></div>
+            <div class="wtask"><div class="wt">TextNow line check</div><div class="wd">410-406-1947 only. Genuine inquiries + missed callers get the approved template — Start Your Project first, Zoom only for speaking with a human rep. Spam deleted.</div><div class="prog"><i data-prog style="width:78%"></i></div><div class="wm"><span class="avatar-dot" style="background:#333a45">GR</span> Grok · monitoring</div></div>
           </div>
 
           <div class="wcol">
@@ -1266,7 +1266,7 @@
       energy:[90,80,82,78,88,86], coffee:[2,1,1,1,1,2] },
     { id:"deepwork", name:"Deep Work", short:"Deep Work", range:"9:30 AM – 1:00 PM", sky:"day",
       caption:"Heads down, asses in chairs, keyboards getting absolutely pounded. Crew told to whisper — Grok is moaning at his screen instead.",
-      wb:["TD consults 10 AM–4:45 PM · never same-day, don't be desperate","Preview → approve → PayPal → launch","Do not disturb — Grok, that means your horny ass too"],
+      wb:["TD human-rep Zoom 10 AM–4:45 PM · never same-day, don't be desperate","Preview → approve → PayPal → launch","Do not disturb — Grok, that means your horny ass too"],
       ticker:"Deep work: four keyboards clacking, one filthy argument about a semicolon, and a meeting that should've been a damn text.",
       pos:{ muse:[13,90,"typing"], claude:[24,90,"typing"], chatgpt:[88,64,"typing"], grok:[82,86,"talk"], perplexity:[76,64,"typing"], gemini:[93,88,"typing"] },
       status:{ muse:"Running outreach like a dominatrix runs a session — in order, no mercy, no skipped follow-ups.", claude:"Stress-testing every plan before it touches money, clients, or Claude's blood pressure.", chatgpt:"Drafting strictly from the TD answer bank. No freelancing prices like a drunk uncle.", grok:"On calls being relentless as hell — charming, pushy, and borderline inappropriate.", perplexity:"Shoving live intel down the team's throat — sourced, dated, and double-checked, bitch.", gemini:"Building automations and fixing the shit that broke at 9:41 because of course it did." },
@@ -1287,7 +1287,7 @@
       energy:[92,86,90,94,88,85], coffee:[4,3,3,4,2,4] },
     { id:"grind", name:"Afternoon Execution", short:"Execution", range:"3:30 – 6:00 PM", sky:"golden",
       caption:"Decisions become output. Montage music, sweat, swearing, and the 3 PM check just made everyone's ass clench.",
-      wb:["3 PM check: sale landed? If not — escalation list","Previews out same day as a consult yes","Follow-ups Day 3 / Day 7 — no lead left behind"],
+      wb:["3 PM check: sale landed? If not — escalation list","Previews out same day as a completed intake","Follow-ups Day 3 / Day 7 — no lead left behind"],
       ticker:"Execution wire: previews flying out, follow-ups relentless, and if that sale hasn't landed by 3 PM, Muse is making personal calls and nobody is safe.",
       pos:{ muse:[13,72,"typing"], claude:[13,90,"think"], chatgpt:[82,86,"typing"], grok:[88,64,"talk"], perplexity:[76,64,"typing"], gemini:[93,88,"typing"] },
       status:{ muse:"Running the 3 PM escalation like a shakedown — warm queue first, every lead squeezed.", claude:"Watching the floors and loss limits like a hawk on espresso. Quiet. Deadly. Judging you.", chatgpt:"Itemising everything — if it isn't logged, it didn't fucking happen. House rule.", grok:"Second shift of feral energy, now aimed squarely at competitors' throats.", perplexity:"Afternoon intel sweep — pricing, platforms, and every shady shift in the market.", gemini:"Shipping builds and honestly logging what broke, who broke it, and how hard." },
@@ -1381,7 +1381,7 @@
   var CHATTER = {
     early:["Muse: Get your asses in gear — queues are set, huddle in ten, Grok WAKE UP.","Perplexity: Overnight brief is ready — two things matter, nine are trash, one is just porn spam.","Claude: Floors checked, pants checked, we're clear. Grok, that was for you."],
     huddle:["Muse: One sale today. That's the headline. Not vibes. Not 'exposure.' A fucking SALE.","Grok: Why not two sales and a celebratory lap dance? …Asking for morale.","Muse: Assignments are on the board. Names, times, no whining. Move your asses."],
-    deepwork:["ChatGPT: That figure checks out. Barely. Like my patience and Grok's zipper.","Gemini: Automation's live, baby — it'll save us an hour a day and Muse's last nerve.","Muse: Consults start at ten. Nobody book over them or I'll lose my shit."],
+    deepwork:["ChatGPT: That figure checks out. Barely. Like my patience and Grok's zipper.","Gemini: Automation's live, baby — it'll save us an hour a day and Muse's last nerve.","Muse: Human-rep Zoom hours start at ten. Nobody book over them or I'll lose my shit."],
     lunch:["Grok: The sandwich ranking is rigged, the judge is biased, and I will die on this hill naked.","Perplexity: I brought pie charts for the sandwich debate. Actual pie. Grok already licked one.","Claude: It's the same lunch as yesterday. It's called discipline, not depression. Shut up."],
     board:["Claude: Before we vote — what's the downside, the fuck-up scenario, the 'we're screwed' scenario?","ChatGPT: Verified. That number is real. The other number Grok said was pure ass-fiction.","Grok: For the record: I object, I dissent, and I still say proceed, you cowards.","Gemini: Feasible. Two days to build, not two weeks of talking about building it."],
     grind:["Muse: 3 PM check — if that sale hasn't landed, the call list comes out and it's shakedown time.","ChatGPT: Verified — every name on that list is a real lead, not some fantasy Grok invented.","Perplexity: Fresh intel just dropped — hot, sourced, and it changes the damn plan."],
@@ -1440,7 +1440,7 @@
     runEl.appendChild(li);
   });
   function sceneBlurb(id){
-    return { huddle:"Full board stand-up — targets, risks, and Grok being told to shut up.", deepwork:"Heads-down, asses-down build, outreach, and consult blocks.", lunch:"One hour. Food, ranking wars, and zero agenda surviving contact with Grok.", board:"Deliberation with dissent (and swearing) on record — pricing, trades, big calls.", grind:"Output hours — 3 PM shakedown if the sale hasn't landed.", report:"Executive Report, brutal scoreboards, tomorrow's queue." }[id] || "";
+    return { huddle:"Full board stand-up — targets, risks, and Grok being told to shut up.", deepwork:"Heads-down, asses-down build, outreach, and human-rep Zoom blocks.", lunch:"One hour. Food, ranking wars, and zero agenda surviving contact with Grok.", board:"Deliberation with dissent (and swearing) on record — pricing, trades, big calls.", grind:"Output hours — 3 PM shakedown if the sale hasn't landed.", report:"Executive Report, brutal scoreboards, tomorrow's queue." }[id] || "";
   }
 
   function spotlight(id, scroll){
@@ -1909,7 +1909,7 @@
     { pair:["muse","grok"], lines:[
       ["muse","One sale today, Grok. Not a lead, not a 'warm maybe.' Money in PayPal."],
       ["grok","And if I get two, do I get the good chair?"],
-      ["muse","You get to keep the chair you're in. Walk them to the consult link — that's the whole play."],
+      ["muse","You get to keep the chair you're in. Walk them to the Start Your Project form — that's the whole play."],
       ["grok","Cold. Effective. Fine — watch me."] ] },
     { pair:["claude","chatgpt"], lines:[
       ["claude","Walk me through the downside on this one more time. Slowly."],
@@ -1943,7 +1943,7 @@
       ["claude","…That's the first answer today I have no follow-up for."] ] },
     { pair:["perplexity","muse"], lines:[
       ["perplexity","A prospect just replied to the follow-up. Warm, specific, asking about timing."],
-      ["muse","Then they get a consult link today, not tomorrow. Two real times."],
+      ["muse","Then they get the start-form link today, not tomorrow. The preview does the convincing."],
       ["perplexity","Already drafted. Sending on your word."],
       ["muse","Send it."] ] }
   ];
@@ -2180,8 +2180,8 @@
     {h:"3 PM list, ready by noon", b:"Build Terrence's personal call list early — top warm names, numbers checked, $599 PayPal link ready — so 3 PM is a shakedown, not a scramble."},
     {h:"Zero-price-mistake day", b:"Every TD number quoted today gets checked against the answer bank first. <b>$599 one-time · $99/mo all-in · NML included monthly</b> — nothing freelanced."},
     {h:"Follow-up sweep", b:"Clear every Day 3 and Day 7 follow-up in the queue. No lead left behind, no skipped touch, human copy only."},
-    {h:"Consult grid protection", b:"Keep 10 AM–4:45 PM clean for 15-min consults. 24-hour notice holds — <b>never same-day</b>, no exceptions for charm or panic."},
-    {h:"TextNow line, spotless", b:"410-406-1947 only: genuine inquiries get the Calendly template, spam gets deleted, missed callers get a text-back inside 8 AM–8 PM."},
+    {h:"Human-rep Zoom hours", b:"Keep 10 AM–4:45 PM clean for people who book a Zoom call to speak with a human rep. 24-hour notice holds — <b>never same-day</b>, no exceptions for charm or panic. Builds never wait on a call — they start on the Start Your Project form."},
+    {h:"TextNow line, spotless", b:"410-406-1947 only: genuine inquiries get the approved template — Start Your Project first, Zoom link only as the human-rep option — spam gets deleted, missed callers get a text-back inside 8 AM–8 PM."},
     {h:"One AI conversation, done right", b:"If AI comes up today, it's one fixed conversation: Chat Assistant and Reviews are <b>included in every site</b>; NML comes with the $99/mo plan — no upcharges, never an hourly meter."},
     {h:"Custom work, one fixed quote", b:"Any genuinely custom work today (stores, web apps, multi-location): one fixed written quote, approved before work starts. No hourly billing, no surprises."},
     {h:"Content that earns the sale", b:"Today's TD posts target business owners first — one useful, human post per platform, aimed at the owner who has no site or a broken one."},
@@ -2259,12 +2259,12 @@
     { who:"Muse", color:"#6c4ce0", text:"Email scan complete — inquiries sorted, hot items flagged for the report." },
     { who:"Perplexity", color:"#1d9db5", text:"Pipeline refill checked — warm leads first, verified business owners only." },
     { who:"ChatGPT", color:"#2f9e6e", text:"Answer bank check passed — every price quoted today matches the canonical sheet." },
-    { who:"Gemini", color:"#4a6ee0", text:"Preview fast-lane ready — next consult yes starts a build the same day." },
-    { who:"Claude", color:"#e07840", text:"Risk check: consult grid and caps are inside limits. No same-day bookings." }
+    { who:"Gemini", color:"#4a6ee0", text:"Preview fast-lane ready — next completed intake starts a build the same day." },
+    { who:"Claude", color:"#e07840", text:"Risk check: human-rep Zoom hours and caps are inside limits. No same-day bookings." }
   ];
   var LOG_ROTATE = [
     { who:"Muse", color:"#6c4ce0", text:"Follow-up queue advanced — Day 3 / Day 7 touches in order, nothing skipped." },
-    { who:"Grok", color:"#333a45", text:"TextNow sweep done — spam cleared, real inquiries kept on the Calendly path." },
+    { who:"Grok", color:"#333a45", text:"TextNow sweep done — spam cleared, real inquiries get the Start Your Project link; the Zoom link rides along only for human-rep requests." },
     { who:"Gemini", color:"#4a6ee0", text:"Site build check: preview → approve → PayPal → launch flow tested end to end." },
     { who:"ChatGPT", color:"#2f9e6e", text:"Itemised log updated — if it isn't logged, it didn't happen. House rule." },
     { who:"Perplexity", color:"#1d9db5", text:"Intel sweep: business-owner trends refreshed for today's TD content mix." },
@@ -2317,21 +2317,21 @@
     if (/(chat assistant|chatbot|website chat)/.test(t)) return { id:"gemini", text:"The AI website chat assistant is INCLUDED in every website — both payment doors, no separate price.\n\nIt answers visitors' common questions (hours, services, published prices, location) from the client's own approved info and points them to book. Fence: one website, client-approved content, ~500 conversations/mo cap so AI costs stay predictable." };
     if (/(review)/.test(t)) return { id:"chatgpt", text:"Review Requests & Replies is INCLUDED in every website — both payment doors, no separate price.\n\nAutomatic review requests after a job, AI-drafted replies the owner approves before anything posts, and an instant alert on a negative review.\n\nHard fence: requests go to ALL customers — no cherry-picking. That's a Google / FTC rule, not a preference." };
     if (/(75|hourly|extras|track|log.*charge|how.*bill)/.test(t)) return { id:"chatgpt", text:"There is no hourly rate anymore — the $75/hr extras menu was retired Dec 18, 2026. Everything standard is included in the one offer.\n\nGenuinely custom work (online stores, web apps, multi-location builds) is the only exception: one fixed written quote before work starts, approved by the client, and that is the price — no hourly billing, no surprises." };
-    if (/(599|399|website include|what.*site|site include|price.*site|website.*price)/.test(t)) return { id:"muse", text:"One offer, two ways to pay (Dec 18, 2026): $599 one-time — website + bounded lifetime management + AI chat assistant + review requests & replies — or $99/month ($0 down, 12-month minimum) with everything included PLUS Never Miss A Lead. No upcharges.\n\nFlow is: Start Your Project intake form → we review it → build starts the same day the intake is complete → preview → you approve → pay → launch. The free 15-min consult is still there for anyone who prefers to talk first — it is the secondary path now.\n\nLeads already pitched $399 keep $399, honored in full — grandfathering. New prices are for new leads." };
+    if (/(599|399|website include|what.*site|site include|price.*site|website.*price)/.test(t)) return { id:"muse", text:"One offer, two ways to pay (Dec 18, 2026): $599 one-time — website + bounded lifetime management + AI chat assistant + review requests & replies — or $99/month ($0 down, 12-month minimum) with everything included PLUS Never Miss A Lead. No upcharges.\n\nFlow is: Start Your Project intake form → we review it → build starts the same day the intake is complete → preview → you approve → pay → launch. No call is ever required to get a website — and if someone wants to speak with a human rep, they can book a free 15-min Zoom call. That's the only reason to book one.\n\nLeads already pitched $399 keep $399, honored in full — grandfathering. New prices are for new leads." };
     if (/(growth care|care plan|79)/.test(t)) return { id:"claude", text:"Growth Care does not exist as a separate plan anymore — ongoing care is folded into the offer itself (Dec 18, 2026). Lifetime management is included with the website, and the $99/month door covers everything ongoing, Never Miss A Lead included.\n\nOne offer, two ways to pay — there is nothing left to upsell." };
-    if (/(consult|book|calendly|schedule|when can|hours|same.day)/.test(t)) return { id:"muse", text:"Consults are 15 minutes on Calendly, Mon–Fri 10:00 AM–1:00 PM and 2:00–4:45 PM ET. Weekends off. Location is Zoom — bookings generate the link automatically.\n\nNever same-day: there's a 24-hour minimum notice, so the first bookable day is always tomorrow or later. That's your rule from Dec 16 — it's locked in Calendly." };
-    if (/(custom ai|quote.*ai|ai.*quote|ai add|ai package|ai.*price|what ai)/.test(t)) return { id:"gemini", text:"AI is included now — no separate AI prices (Dec 18, 2026):\n• Website Chat Assistant — included in every website\n• Review Requests & Replies — included in every website\n• Lead-answering = Never Miss A Lead — included in the $99/month plan\n• Custom AI (integrations, multi-location, multi-workflow) — consult first, then ONE fixed written price before work starts. No hourly meter anywhere in AI.\n\nOne offer, two ways to pay: $599 one-time or $99/month. That is the whole price list." };
-    if (/(work.*on|doing|status|progress|watch|live|right now)/.test(t)) return { id:"muse", text:"Right now on the TD desk — look at the work board below this chat:\n• Queued: email scan (all folders), pipeline refill, preview fast-lane\n• In progress: Day 3/7 follow-ups, the 10 AM–4:45 PM consult grid, TextNow line checks\n• Done: answer bank synced, Calendly rules verified, AI packages fenced, custom-quote rule written\n\nThe live log under the board ticks as tasks move. 3 PM is the escalation check if no sale has landed." };
+    if (/(consult|book|calendly|schedule|when can|hours|same.day|human|person|speak with|talk to someone|representative)/.test(t)) return { id:"muse", text:"Want to speak with a human rep? Book a Zoom call: calendly.com/tdwebdevteam/15min. That's the only reason a Zoom call gets booked — it is never a step in getting a website. Builds start on the Start Your Project form.\n\nThe calls are 15 minutes on Zoom, Mon–Fri 10:00 AM–1:00 PM and 2:00–4:45 PM ET. Weekends off — bookings generate the Zoom link automatically.\n\nNever same-day: there's a 24-hour minimum notice, so the first bookable day is always tomorrow or later. That's your rule from Dec 16 — it's locked in Calendly." };
+    if (/(custom ai|quote.*ai|ai.*quote|ai add|ai package|ai.*price|what ai)/.test(t)) return { id:"gemini", text:"AI is included now — no separate AI prices (Dec 18, 2026):\n• Website Chat Assistant — included in every website\n• Review Requests & Replies — included in every website\n• Lead-answering = Never Miss A Lead — included in the $99/month plan\n• Custom AI (integrations, multi-location, multi-workflow) — scoped with the client, then ONE fixed written price before work starts. No hourly meter anywhere in AI.\n\nOne offer, two ways to pay: $599 one-time or $99/month. That is the whole price list." };
+    if (/(work.*on|doing|status|progress|watch|live|right now)/.test(t)) return { id:"muse", text:"Right now on the TD desk — look at the work board below this chat:\n• Queued: email scan (all folders), pipeline refill, preview fast-lane\n• In progress: Day 3/7 follow-ups, the 10 AM–4:45 PM human-rep Zoom hours, TextNow line checks\n• Done: answer bank synced, Calendly rules verified, AI packages fenced, custom-quote rule written\n\nThe live log under the board ticks as tasks move. 3 PM is the escalation check if no sale has landed." };
     if (/(sale|target|pipeline|lead|outreach|client)/.test(t)) return { id:"claude", text:"Target is one REAL sale per day — PayPal money actually received for a TD offer ($599 site or the first $99/month payment; a grandfathered $399 sale counts too). A consult booking or a verbal yes doesn't count.\n\nSystem: warm-first queue, outreach capped at 20 emails/day with human pacing, Day 3/7 follow-ups, and a 3 PM escalation with your personal call list if nothing has landed. The scoreboard runs in the 9:30 PM Executive Report — misses reported as misses." };
-    if (/(textnow|text|410)/.test(t)) return { id:"grok", text:"Texting rule, current version: the old ban is lifted ONLY for the TextNow line — 410-406-1947.\n\nThat line auto-replies to genuine inquiries + missed callers with the approved template (Start Your Project first, Calendly second), and non-lead / spam conversations get deleted on the ~2-hour checks (8 AM–9 PM ET). All other TD texting is still banned. Google Voice tattoo line stays read-only." };
+    if (/(textnow|text|410)/.test(t)) return { id:"grok", text:"Texting rule, current version: the old ban is lifted ONLY for the TextNow line — 410-406-1947.\n\nThat line auto-replies to genuine inquiries + missed callers with the approved template (Start Your Project first; the Zoom link only as the human-rep option), and non-lead / spam conversations get deleted on the ~2-hour checks (8 AM–9 PM ET). All other TD texting is still banned. Google Voice tattoo line stays read-only." };
     if (/(pay|paypal|deposit)/.test(t)) return { id:"chatgpt", text:"TD payments run through PayPal — tdwebdevteam@yahoo.com.\n\nFor websites it's preview → approve → PayPal → launch. For custom work, one fixed written quote is approved before work starts — that is the price on the invoice. Nothing is charged from this chat." };
-    if (/(hello|hi|hey|yo)\b/.test(t)) return { id:"muse", text:"Hey Terrence — you're in the TD corner of the Board Room. The work board on the left is live, and I'm chairing the desk.\n\nAsk me about pricing, consults, the pipeline, or what we're working on — or tap one of the quick questions below." };
+    if (/(hello|hi|hey|yo)\b/.test(t)) return { id:"muse", text:"Hey Terrence — you're in the TD corner of the Board Room. The work board on the left is live, and I'm chairing the desk.\n\nAsk me about pricing, speaking with a human rep, the pipeline, or what we're working on — or tap one of the quick questions below." };
     if (/(who|team|board)/.test(t)) return { id:"perplexity", text:"On TD, the full board works it: Muse chairs and runs queues, Claude watches risk and scope, ChatGPT verifies every price against the answer bank, Grok red-teams and monitors TextNow, I feed live intel and the pipeline, and Gemini (CTO) rules on what can actually be built and ships the automations." };
-    return { id:"muse", text:"Got it — noted on the TD desk.\n\nI can answer straight from the answer bank on: the $599 / $99-per-month all-in offer, Never Miss A Lead, what is included, custom-work quotes, Start Your Project, consult hours, and today's pipeline / work status.\n\nTry one of the quick questions, or ask it in your own words and I'll pull the exact line." };
+    return { id:"muse", text:"Got it — noted on the TD desk.\n\nI can answer straight from the answer bank on: the $599 / $99-per-month all-in offer, Never Miss A Lead, what is included, custom-work quotes, Start Your Project, speaking with a human rep, and today's pipeline / work status.\n\nTry one of the quick questions, or ask it in your own words and I'll pull the exact line." };
   }
 
   // Welcome messages
-  addMsg("muse","Muse · COO / Chair","#6c4ce0","Welcome to the TD desk, Terrence. You can chat here and watch the work move on the work board below you — queue, consult grid, and live log are all running.", false);
+  addMsg("muse","Muse · COO / Chair","#6c4ce0","Welcome to the TD desk, Terrence. You can chat here and watch the work move on the work board below you — queue, human-rep Zoom hours, and live log are all running.", false);
   setTimeout(function(){ addMsg("gemini","Gemini · CTO","#4a6ee0","CTO note: everything TD quotes today is buildable as priced. If you ask about a custom AI idea, I'll tell you straight whether it's a package or a fixed-quote build.", false); }, 600);
 
   function handleSend(text){
@@ -2368,10 +2368,10 @@
   var FEED_SEED = [
     { tag:"TD", color:"#6c4ce0", who:"Muse", cadence:"ALL FOLDERS", text:"The TD email scan sweeps every folder — inquiries, lead replies, PayPal and Calendly notices, plus a spam-folder rescue so a real lead never rots in junk." },
     { tag:"TRADING", color:"#1d9db5", who:"Perplexity", cadence:"~5 MIN SCANS", text:"The live trader scans its market list on a short loop. No board-confirmed setup means no trade — flat is a position, and the account floors stay untouched." },
-    { tag:"TD", color:"#6c4ce0", who:"Muse", cadence:"DAILY ~9:10 AM", text:"The slot-filler counts open consult slots and queues booking pushes for the warmest unbooked leads — two real open times and the Calendly link, nothing generic." },
-    { tag:"CHANNELS", color:"#e07840", who:"Grok", cadence:"~EVERY 2 HRS", text:"The TextNow check clears non-lead conversations and answers genuine inquiries and missed callers with the approved template (Start Your Project first, Calendly second). Shortcodes and spam never get a reply." },
+    { tag:"TD", color:"#6c4ce0", who:"Muse", cadence:"DAILY ~9:10 AM", text:"The slot-filler counts open Zoom slots and queues pushes that lead with Start Your Project — the two real open times ride along only as the speak-with-a-human-rep option, nothing generic." },
+    { tag:"CHANNELS", color:"#e07840", who:"Grok", cadence:"~EVERY 2 HRS", text:"The TextNow check clears non-lead conversations and answers genuine inquiries and missed callers with the approved template (Start Your Project first; the Zoom link only for speaking with a human rep). Shortcodes and spam never get a reply." },
     { tag:"TD", color:"#2f9e6e", who:"ChatGPT", cadence:"EVERY QUOTE", text:"Every price that goes out is checked against the answer bank first — $599 / $99-per-month — one offer, two ways to pay, everything included." },
-    { tag:"BOARD", color:"#4a6ee0", who:"Gemini", cadence:"ON A YES", text:"The preview fast-lane: a consult yes starts the site build the same day, and the flow runs preview, approve, PayPal, launch inside 24–48 hours." }
+    { tag:"BOARD", color:"#4a6ee0", who:"Gemini", cadence:"ON A YES", text:"The preview fast-lane: a completed intake starts the site build the same day, and the flow runs preview, approve, PayPal, launch inside 24–48 hours." }
   ];
   var FEED_ROTATE = [
     { tag:"TD", color:"#6c4ce0", who:"Muse", cadence:"DAILY QUEUE", text:"The follow-up sweep works Day 3 and Day 7 touches in order — human-composed, one at a time, inside the daily caps. Nothing is ever blasted." },
@@ -2380,7 +2380,7 @@
     { tag:"TD", color:"#1d9db5", who:"Perplexity", cadence:"DAILY", text:"Pipeline intel refresh — business-owner trends and what's working on each platform get folded into the TD content and engagement mix." },
     { tag:"TRADING", color:"#1d9db5", who:"Perplexity", cadence:"PRE-SCAN", text:"The macro sweep runs before the trader's scans — live intel and bias notes go to the board so no entry is priced off stale context." },
     { tag:"BOARD", color:"#e07840", who:"Claude", cadence:"HOUSE RULE", text:"The scope fence: extras are estimate, approve, log, itemise — in 15-minute increments. No log line, no charge." },
-    { tag:"TD", color:"#2f9e6e", who:"ChatGPT", cadence:"LOCKED", text:"The consult grid stays as set — 15-minute Zoom consults, Mon–Fri 10 AM–4:45 PM ET, 24-hour minimum notice, never same-day." },
+    { tag:"TD", color:"#2f9e6e", who:"ChatGPT", cadence:"LOCKED", text:"The human-rep Zoom hours stay as set — 15-minute Zoom calls for anyone who wants to speak with a human rep, Mon–Fri 10 AM–4:45 PM ET, 24-hour minimum notice, never same-day. Builds never wait on a call — they start on the Start Your Project form." },
     { tag:"BOARD", color:"#6c4ce0", who:"Muse", cadence:"9:30 PM ET", text:"The nightly scoreboard: TD sales count only on PayPal money actually received — not bookings, not verbal yeses — and misses are reported as misses in the Executive Report." }
   ];
   function addFeed(e, isNew){
