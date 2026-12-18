@@ -813,6 +813,184 @@
   .daily-prop .dp-label{margin-top:3px; background:rgba(16,28,48,.92); color:#fff; font-size:.58rem; font-weight:800; letter-spacing:.06em; padding:3px 7px; border-radius:999px; white-space:nowrap}
   @media (max-width:640px){ .daily-prop{right:6%; top:54%} }
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style id="anime-series-style">
+  /* ================= BOARD ROOM: BLOOD ON THE AGENDA — original anime series layer =================
+     Restyle only: every work system, dataset, and TD answer below this layer is untouched.
+     Original designs — realistic-proportioned anime fighters, geometric argument-ribbon
+     action language, shard bursts, aura flares. No borrowed IP. */
+  :root, html[data-theme="light"], html[data-theme="dark"]{
+    --bg:#070a13; --panel:#131927; --panel-2:#1a2236; --ink:#f2f5ff; --muted:#a7b2c9; --line:#2e3c5c;
+    --accent:#7c5cff; --gold:#ffc21f; --red:#e5484d; --chip:#222d47;
+    --stage-wall:#1b2438; --stage-wall2:#121a2c; --stage-floor:#2a1e18; --stage-floor2:#1c130e;
+    --shadow:0 14px 34px rgba(0,0,0,.5); color-scheme:dark;
+  }
+  body{font-family:"Barlow Condensed","Manrope",system-ui,sans-serif; font-size:1.06rem; background:
+    radial-gradient(1100px 500px at 85% -10%, rgba(229,72,77,.14), transparent 60%),
+    radial-gradient(900px 480px at -10% 0%, rgba(124,92,255,.16), transparent 55%), var(--bg)}
+  h1,h2,h3,.display,.live-title,.daily-title,.member .m-name{font-family:"Archivo Black","Sora",sans-serif; letter-spacing:.01em}
+  .live-title{font-size:1.32rem; text-transform:uppercase; font-style:italic; color:#fff; text-shadow:3px 3px 0 #e5484d}
+  .live-sub{font-size:1.02rem; letter-spacing:.03em}
+  .livebar,.card,.stage-shell,.daily-card,.member{background:linear-gradient(160deg,#171e30,#10151f); border:1px solid var(--line); border-radius:10px; box-shadow:var(--shadow)}
+  .livebar{border-top:4px solid var(--red)}
+  .rec{color:#ff5a5f}
+  .clock{font-family:"Archivo Black","Sora",sans-serif}
+  .scene-now{color:var(--gold) !important}
+  .theme-pill{background:#0d1220; border-color:var(--line); color:var(--muted)}
+  /* ---------- The arena stage ---------- */
+  .stage{background:linear-gradient(180deg,#131c33 0%,#1a2440 34%,#232038 52%,#3a241a 52.2%,#241610 100%) !important; filter:saturate(1.12) contrast(1.06)}
+  html[data-theme="light"] .stage{background:linear-gradient(180deg,#27354f 0%,#31456a 34%,#3c3350 52%,#4a2c1c 52.2%,#2c1a10 100%) !important}
+  .stage::before{background:
+    repeating-linear-gradient(115deg, rgba(255,255,255,.05) 0 2px, transparent 2px 26px),
+    linear-gradient(90deg, rgba(0,0,0,.16) 1px, transparent 1px) 0 0 / 18% 52%,
+    linear-gradient(180deg, transparent 0 48.2%, rgba(0,0,0,.3) 48.2% 48.7%, rgba(255,194,31,.85) 48.7% 50.2%, rgba(0,0,0,.4) 50.2% 50.7%, rgba(60,40,20,.2) 50.7% 52%, transparent 52%),
+    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(140,170,255,.20), transparent 60%)}
+  .stage::after{background:
+    radial-gradient(ellipse 62% 74% at 50% 42%, rgba(255,194,31,.20), rgba(229,72,77,.10) 55%, transparent 72%),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.3) 0 1.5px, rgba(255,235,200,.05) 1.5px 2.5px, transparent 2.5px 92px),
+    repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 28px),
+    linear-gradient(180deg, #5a4030 0%, #453222 30%, #33241a 62%, #20140d 100%)}
+  .win{border-color:#0d1220; outline-color:rgba(255,255,255,.14); box-shadow:inset 0 0 0 1px rgba(140,180,255,.35), inset 0 -24px 36px rgba(20,30,70,.35), 0 2px 0 rgba(0,0,0,.3)}
+  .whiteboard{background:linear-gradient(165deg, rgba(16,42,54,.92), rgba(10,26,40,.94)); border-color:#2dd4ee; color:#c9f4ff; box-shadow:0 0 24px rgba(45,212,238,.35), 0 18px 34px rgba(0,0,0,.4)}
+  .whiteboard h3{color:#2dd4ee}
+  .whiteboard::after{background:linear-gradient(90deg,#e5484d 0 28%, #2dd4ee 28% 58%, #ffc21f 58% 82%, transparent 82%)}
+  .board-sign{background:linear-gradient(180deg,#8f1020,#5c0a14); letter-spacing:.22em; border-color:#ffc21f}
+  .board-table{background:
+    radial-gradient(ellipse at 50% 50%, rgba(255,194,31,.34) 0 34%, rgba(229,72,77,.28) 52%, rgba(20,16,30,.0) 72%),
+    repeating-radial-gradient(ellipse at 50% 50%, transparent 0 26px, rgba(255,194,31,.16) 26px 28px, transparent 28px 54px),
+    radial-gradient(ellipse at 42% 28%, #4a3423 0%, #38261a 45%, #241610 100%);
+    border-color:rgba(255,194,31,.5); box-shadow:0 30px 40px rgba(0,0,0,.55), 0 0 34px rgba(255,194,31,.18), inset 0 3px 6px rgba(255,255,255,.18), inset 0 -12px 20px rgba(0,0,0,.4)}
+  .stage.table-cracked .board-table::before{background:
+    linear-gradient(63deg, transparent 46.6%, rgba(10,6,2,.85) 47%, transparent 47.8%),
+    linear-gradient(-24deg, transparent 58%, rgba(10,6,2,.8) 58.6%, transparent 59.4%),
+    linear-gradient(112deg, transparent 30%, rgba(10,6,2,.7) 30.6%, transparent 31.4%),
+    radial-gradient(ellipse 20% 16% at 50% 50%, rgba(10,6,2,.55), transparent 70%)}
+  .stage.glass-cracked .win::before{background:
+    linear-gradient(112deg, rgba(255,255,255,.4) 0 14%, transparent 34%, rgba(255,255,255,.1) 48%, transparent 62%),
+    linear-gradient(38deg, transparent 49.4%, rgba(255,255,255,.95) 49.7%, transparent 50.3%),
+    linear-gradient(-52deg, transparent 61.4%, rgba(255,255,255,.85) 61.8%, transparent 62.4%),
+    linear-gradient(90deg, transparent 49.4%, rgba(255,255,255,.97) 49.4% 50.6%, transparent 50.6%),
+    linear-gradient(180deg, transparent 49.2%, rgba(255,255,255,.97) 49.2% 50.8%, transparent 50.8%)}
+  .desk{background:linear-gradient(180deg,#3a4358 0%, #28304a 20%, #1c2338 60%, #12172a 100%); box-shadow:0 20px 24px rgba(0,0,0,.5), 0 5px 0 #05070d, inset 0 2px 0 rgba(160,190,255,.3), inset 0 -7px 11px rgba(0,0,0,.4)}
+  .sofa{background:linear-gradient(180deg,#4a2430 0%, #381a24 34%, #2a121c 62%, #1c0a12 100%); box-shadow:0 24px 32px rgba(0,0,0,.55), inset 0 3px 0 rgba(255,255,255,.14), inset 0 -12px 18px rgba(0,0,0,.5)}
+  .rug{background:radial-gradient(ellipse at center, #4a1420 0 38%, #5c1a28 38% 52%, rgba(255,194,31,.5) 52% 54%, #3c101a 54% 68%, rgba(40,10,16,.6) 78%, transparent 84%); opacity:.95}
+  .photo-finish{opacity:.16} .photo-vignette{opacity:.85}
+  .cam{border-color:rgba(255,194,31,.9)}
+  .cam-label{color:#ffc21f}
+  .outside-label{background:rgba(70,8,16,.9)}
+  .outside-label i{background:#ff5a5f}
+  .bubble{background:#fff8ec; border:2px solid #14100a; border-radius:14px 14px 14px 4px; box-shadow:6px 6px 0 rgba(10,6,2,.45)}
+  .bubble::after{border-top-color:#fff8ec}
+  .bubble b{color:#b3232a}
+  .stage-caption{background:rgba(70,8,16,.88); border:1px solid rgba(255,194,31,.5); font-family:"Barlow Condensed",sans-serif; letter-spacing:.04em}
+  .lower-third{background:linear-gradient(90deg, rgba(70,8,16,.96) 0 78%, rgba(70,8,16,0)); border-left:5px solid #ffc21f}
+  .lower-third .lt-role{color:#ffc21f}
+  /* ---------- Episode card ---------- */
+  .episode-card{position:absolute; left:3.5%; top:9.5%; z-index:58; max-width:min(430px,72%); pointer-events:none; background:linear-gradient(100deg, rgba(8,6,10,.94) 0 82%, rgba(8,6,10,0)); border-left:6px solid #e5484d; padding:10px 26px 11px 13px; color:#fff; opacity:.96}
+  .episode-card .ep-kicker{display:block; font-size:.64rem; font-weight:800; letter-spacing:.16em; color:#ffc21f}
+  .episode-card .ep-title{display:block; font-family:"Archivo Black","Sora",sans-serif; font-style:italic; font-size:clamp(1rem,2.4vw,1.5rem); line-height:1.08; margin-top:3px; text-shadow:2px 2px 0 #8f1020}
+  .episode-card .ep-arc{display:block; font-size:.82rem; font-weight:700; color:rgba(255,255,255,.85); margin-top:3px; letter-spacing:.04em}
+  .episode-card .ep-warn{display:block; font-size:.6rem; font-weight:800; letter-spacing:.13em; color:#ff8a8e; margin-top:4px}
+  .episode-card.show{animation:epIn .7s cubic-bezier(.2,1.4,.4,1)}
+  @keyframes epIn{0%{transform:translateX(-18px) skewX(-6deg); opacity:0}100%{transform:translateX(0) skewX(0); opacity:.96}}
+  @media (max-width:640px){ .episode-card{top:8%; max-width:78%; padding:7px 14px 8px 10px} .episode-card .ep-warn{display:none} }
+  /* ---------- Fighters ---------- */
+  .char{width:96px; margin-left:-48px; margin-top:-148px; filter:drop-shadow(0 12px 12px rgba(0,0,0,.45))}
+  @media (max-width:640px){ .char{width:70px; margin-left:-35px; margin-top:-108px} }
+  .char .fig svg{filter:saturate(1.12) contrast(1.05)}
+  .char .injury-g{opacity:0; transition:opacity .3s ease}
+  .char.wounded .injury-g{opacity:1}
+  .char .anime-aura{position:absolute; inset:-16% -24% -4%; z-index:0; pointer-events:none; opacity:0; border-radius:50%;
+    background:radial-gradient(ellipse 55% 62% at 50% 62%, transparent 42%, var(--anime,#ffc21f) 68%, transparent 76%);
+    filter:blur(5px) saturate(1.5)}
+  .char.powering .anime-aura{opacity:.95; animation:auraPulse .5s ease-in-out infinite alternate}
+  .char.powering .fig{animation:powerShake .12s linear infinite}
+  @keyframes auraPulse{from{transform:scale(.92); opacity:.65}to{transform:scale(1.1); opacity:1}}
+  @keyframes powerShake{0%{transform:translate(0,0)}25%{transform:translate(.8px,-1px)}50%{transform:translate(-.8px,0)}75%{transform:translate(.6px,1px)}100%{transform:translate(0,0)}}
+  .char.dashing .fig{filter:blur(.6px) saturate(1.2)}
+  .char.dashing::before{content:""; position:absolute; top:16%; bottom:8%; left:-46%; width:52%; z-index:0; pointer-events:none;
+    background:repeating-linear-gradient(0deg, transparent 0 7px, color-mix(in srgb, var(--anime,#ffc21f) 65%, transparent) 7px 9px, transparent 9px 17px); opacity:.75; transform:skewX(-14deg)}
+  @keyframes hitShake{0%,100%{transform:translate(0,0) rotate(0)}20%{transform:translate(-7px,2px) rotate(-3.4deg)}45%{transform:translate(6px,-2px) rotate(2.6deg)}70%{transform:translate(-4px,1px) rotate(-1.6deg)}}
+  .char.hit .fig{animation:hitShake .5s ease-in-out}
+  .char .tag{background:rgba(8,6,10,.94); border:1px solid var(--anime,#ffc21f); font-family:"Barlow Condensed",sans-serif; letter-spacing:.08em}
+  .char.spot .tag{background:#ffc21f; color:#171106}
+  /* ---------- Fight FX ---------- */
+  .fight-fx{position:absolute; inset:0; z-index:55; pointer-events:none; overflow:hidden}
+  .fx-burst{position:absolute; width:110px; height:110px; margin:-55px 0 0 -55px; pointer-events:none;
+    clip-path:polygon(50% 0, 60% 32%, 92% 18%, 70% 44%, 100% 50%, 70% 58%, 90% 88%, 59% 68%, 50% 100%, 40% 68%, 8% 88%, 29% 57%, 0 50%, 29% 43%, 10% 16%, 40% 32%);
+    animation:burstPop .6s ease-out forwards}
+  .fx-burst.big{width:190px; height:190px; margin:-95px 0 0 -95px; animation-duration:.85s}
+  @keyframes burstPop{0%{transform:scale(.25) rotate(0deg); opacity:1}70%{transform:scale(1.15) rotate(24deg); opacity:1}100%{transform:scale(1.35) rotate(34deg); opacity:0}}
+  .fx-blood{position:absolute; width:14px; height:14px; margin:-7px 0 0 -7px; border-radius:50% 46% 55% 48%; background:radial-gradient(circle at 36% 30%, #e03347, #8f1020 70%); pointer-events:none; animation:bloodPop .9s ease-out forwards}
+  .fx-blood i{position:absolute; width:7px; height:7px; border-radius:50% 46% 55% 48%; background:#b3122e}
+  @keyframes bloodPop{0%{transform:scale(.4); opacity:1}55%{transform:scale(1.5); opacity:1}100%{transform:scale(1.9) translateY(7px); opacity:0}}
+  .fx-ribbon{position:absolute; height:11px; margin-top:-5px; pointer-events:none; clip-path:polygon(0 30%, 4% 0, 96% 12%, 100% 55%, 95% 100%, 3% 84%); transform-origin:left center; animation:ribbonIn .72s ease-out forwards; filter:drop-shadow(0 0 7px rgba(255,255,255,.5))}
+  @keyframes ribbonIn{0%{transform:scaleX(0); opacity:1}55%{transform:scaleX(1); opacity:1}100%{transform:scaleX(1.04); opacity:0}}
+  .fx-flash{position:absolute; inset:0; background:#fff; opacity:.85; pointer-events:none; animation:flashOut .19s steps(2) forwards}
+  @keyframes flashOut{to{opacity:0}}
+  .impact-word{position:absolute; left:50%; top:34%; transform:translate(-50%,-50%) rotate(-4deg); z-index:66; pointer-events:none;
+    font-family:"Archivo Black","Sora",sans-serif; font-style:italic; font-size:clamp(1.5rem,4.6vw,3rem); letter-spacing:.02em; color:#ffc21f;
+    text-shadow:3px 3px 0 #8f1020, -1px -1px 0 #140b06, 0 10px 26px rgba(0,0,0,.5); opacity:0; white-space:nowrap}
+  .impact-word.show{animation:impactPop .95s cubic-bezier(.2,1.5,.35,1) forwards}
+  @keyframes impactPop{0%{opacity:0; transform:translate(-50%,-50%) rotate(-4deg) scale(.4)}16%{opacity:1; transform:translate(-50%,-50%) rotate(-4deg) scale(1.18)}30%{transform:translate(-50%,-50%) rotate(-4deg) scale(1)}78%{opacity:1}100%{opacity:0; transform:translate(-50%,-56%) rotate(-4deg) scale(1.04)}}
+  .fight-banner{position:absolute; left:50%; bottom:52px; transform:translate(-50%,16px); z-index:65; min-width:min(560px,88%); text-align:center; pointer-events:none;
+    background:linear-gradient(180deg, rgba(10,7,12,.95), rgba(40,7,13,.95)); border:1px solid #ffc21f; border-left:8px solid #e5484d; border-right:8px solid #e5484d;
+    padding:9px 18px 10px; opacity:0; transition:opacity .35s ease, transform .35s ease; color:#fff}
+  .fight-banner.show{opacity:1; transform:translate(-50%,0)}
+  .fight-banner .fb-move{display:block; font-size:.64rem; font-weight:800; letter-spacing:.2em; color:#ffc21f}
+  .fight-banner .fb-title{display:block; font-family:"Archivo Black","Sora",sans-serif; font-style:italic; font-size:clamp(1rem,2.6vw,1.45rem); line-height:1.15; margin-top:2px}
+  .fight-banner .fb-sub{display:block; font-size:.86rem; font-weight:700; color:rgba(255,255,255,.85); margin-top:2px; letter-spacing:.03em}
+  @media (max-width:640px){ .fight-banner{bottom:40px} }
+  .stage-shell.shake{animation:camShake .45s linear}
+  @keyframes camShake{0%,100%{transform:translate(0,0)}15%{transform:translate(-7px,3px)}30%{transform:translate(6px,-4px)}45%{transform:translate(-5px,-2px)}60%{transform:translate(5px,3px)}75%{transform:translate(-3px,1px)}90%{transform:translate(2px,-1px)}}
+  /* ---------- Boss entity — an original angular chrono-titan made of deadline plates ---------- */
+  .boss-entity{position:absolute; width:132px; height:168px; margin:-150px 0 0 -66px; z-index:48; pointer-events:none; opacity:0; transform:scale(.6) translateY(16px); transition:opacity .5s ease, transform .5s cubic-bezier(.2,1.3,.4,1)}
+  .boss-entity.show{opacity:1; transform:scale(1) translateY(0)}
+  .boss-entity .boss-core{position:absolute; inset:0; transform:rotate(45deg); border-radius:16px;
+    background:linear-gradient(150deg,#3a0d16,#18060b 60%,#0c0306); border:3px solid #e5484d;
+    box-shadow:0 0 34px rgba(229,72,77,.5), inset 0 0 26px rgba(229,72,77,.35), 0 24px 30px rgba(0,0,0,.5)}
+  .boss-entity .boss-core::before{content:""; position:absolute; inset:20%; border-radius:50%; border:4px solid #ffc21f; background:radial-gradient(circle at 42% 36%, #59202a, #20060c 70%); box-shadow:inset 0 0 14px rgba(0,0,0,.7)}
+  .boss-entity .boss-core::after{content:""; position:absolute; left:50%; top:50%; width:4px; height:30%; background:#ffc21f; transform:translate(-50%,-100%) rotate(38deg); transform-origin:bottom center; border-radius:99px; box-shadow:-13px 19px 0 -1px #ffc21f}
+  .boss-entity .boss-name{position:absolute; left:50%; top:-14px; transform:translateX(-50%) rotate(-45deg); transform-origin:center; background:#0a0508; color:#ff5a5f; border:1.5px solid #e5484d; font-family:"Archivo Black","Sora",sans-serif; font-size:.68rem; letter-spacing:.14em; padding:5px 9px; white-space:nowrap}
+  .boss-entity .boss-hp{position:absolute; left:8%; right:8%; bottom:-16px; height:9px; background:rgba(10,5,8,.85); border:1px solid #e5484d; border-radius:99px; overflow:hidden}
+  .boss-entity .boss-hp span{display:block; height:100%; width:100%; background:linear-gradient(90deg,#8f1020,#e5484d,#ffc21f); transition:width .5s ease}
+  .boss-entity.hit{animation:hitShake .42s ease-in-out}
+  .boss-entity.defeated{animation:bossFall 1.5s ease-in forwards}
+  @keyframes bossFall{0%{transform:scale(1) rotate(0); opacity:1}30%{transform:scale(1.04) rotate(-3deg)}100%{transform:scale(.82) rotate(11deg) translateY(46px); opacity:0}}
+  /* ---------- Panels / chrome ---------- */
+  .card h2,.lw-head h2,.td-head h2,.roster-head h2{text-transform:uppercase; font-style:italic}
+  .run li.active{background:#241016; border-color:#8f1020}
+  .run li.active .n{color:#ffc21f !important}
+  .run .live-pill{background:#e5484d}
+  .member .m-power{display:inline-block; margin-top:5px; background:#0a0508; color:#ffc21f; border:1px solid #8f1020; font-size:.64rem; font-weight:800; letter-spacing:.13em; padding:3px 8px; border-radius:4px}
+  .member.sel{outline-color:#ffc21f}
+  .member .m-ava{background:linear-gradient(180deg,#232c47,#12172a); border-radius:10px}
+  .member .m-tell{color:#ffc21f}
+  html[data-theme="dark"] .member .m-tell{color:#ffc21f}
+  .confess-avatar{background:linear-gradient(180deg,#4a0d16,#20060c)}
+  .confess-btn,.chat-form button{background:#8f1020; border:1px solid #e5484d}
+  .confess-btn:hover,.chat-form button:hover{background:#b3122e}
+  .msg.user .mbub{background:#8f1020; border-color:#e5484d}
+  .chat-form input:focus{border-color:#ffc21f; box-shadow:0 0 0 3px rgba(255,194,31,.2)}
+  .quick button:hover{border-color:#ffc21f}
+  .ticker{background:#0a0508; border:1px solid #8f1020}
+  .ticker .tk-label{background:#e5484d; color:#fff}
+  .daily-card::before{background:linear-gradient(90deg,#e5484d,#ffc21f,#7c5cff)}
+  .daily-title em{color:#ff5a5f !important}
+  .daily-pill{background:#8f1020}
+  .lw-live,.td-live{background:#0a0508; border:1px solid #8f1020}
+  .prog i{background:#e5484d}
+  .meter .fill[data-energy]{background:#e5484d !important}
+  .w-stage{background:linear-gradient(180deg,#27354f 0%,#31456a 32%,#232038 32%,#3c3350 54%,#4a2c1c 54%,#2c1a10 100%)}
+  .w-char{width:50px}
+  @media (prefers-reduced-motion: reduce){
+    .episode-card.show,.char.powering .fig,.char.powering .anime-aura,.char.hit .fig,.char.dashing::before,
+    .fx-burst,.fx-blood,.fx-ribbon,.fx-flash,.impact-word.show,.stage-shell.shake,.boss-entity.hit,.boss-entity.defeated{animation:none !important}
+    .char .anime-aura{display:none}
+    .fight-banner{transition:none}
+  }
+
+</style>
 </head>
 <body>
 <!-- Widget — shown only when the host asks for the widget view (iPhone / iPad home screen) -->
@@ -849,10 +1027,10 @@
   <!-- Live bar -->
   <header class="livebar">
     <div class="live-left">
-      <span class="rec"><span class="rec-dot" aria-hidden="true"></span>REC</span>
+      <span class="rec"><span class="rec-dot" aria-hidden="true"></span>ON AIR</span>
       <div>
-        <div class="live-title">The Board Room — After Dark Energy, Daytime Hours</div>
-        <div class="live-sub">A documentary crew follows the board. Nobody is acting natural. HR has left the building.</div>
+        <div class="live-title">BOARD ROOM: BLOOD ON THE AGENDA</div>
+        <div class="live-sub">An original full-action anime series about decisions, deadlines, deals — and the board that fights to finish the work.</div>
       </div>
     </div>
     <div class="clockbox">
@@ -878,7 +1056,7 @@
         <h3 id="wbTitle">✎ WHITEBOARD</h3>
         <ul id="wbList"></ul>
       </div>
-      <div class="board-sign" aria-hidden="true">FORTUNE-500 ENERGY · NO HR · NO FILTER</div>
+      <div class="board-sign" aria-hidden="true">BOARD ROOM ACTION LEAGUE · WORK IS THE BATTLE</div>
       <div class="plant" style="left:1.5%;top:44%" aria-hidden="true"><svg width="34" height="44" viewBox="0 0 34 44"><path d="M17 26 C6 18 4 8 6 2 C14 6 18 14 17 26Z" fill="#3e9e5f"/><path d="M17 26 C28 18 30 8 28 2 C20 6 16 14 17 26Z" fill="#2f7d4b"/><rect x="9" y="26" width="16" height="16" rx="3" fill="#b5533c"/></svg></div>
       <div class="plant" style="right:1.5%;top:44%" aria-hidden="true"><svg width="34" height="44" viewBox="0 0 34 44"><path d="M17 26 C6 18 4 8 6 2 C14 6 18 14 17 26Z" fill="#3e9e5f"/><path d="M17 26 C28 18 30 8 28 2 C20 6 16 14 17 26Z" fill="#2f7d4b"/><rect x="9" y="26" width="16" height="16" rx="3" fill="#b5533c"/></svg></div>
       <div class="rug" aria-hidden="true"></div>
@@ -889,12 +1067,17 @@
       <div class="sofa" aria-hidden="true"></div>
       <div class="daily-prop" id="dailyProp" aria-hidden="true"><span class="dp-emoji" id="dailyPropEmoji">🎁</span><span class="dp-label" id="dailyPropLabel">NEW TODAY</span></div>
       <div class="pet" aria-hidden="true" style="animation:none;opacity:.92"><svg width="52" height="30" viewBox="0 0 52 30"><ellipse cx="26" cy="22" rx="20" ry="7" fill="#3A3632"/><path d="M10 20 Q4 14 8 8 L13 12 Q18 7 24 10 Q34 6 40 13 Q46 18 42 22 Q26 27 10 20Z" fill="#4A443E"/><path d="M12 11 L10 5 L16 8 M36 9 L38 4 L42 9" fill="#4A443E"/><circle cx="15" cy="15" r="1.1" fill="#C9A86A"/><path d="M42 20 Q50 18 48 12" stroke="#4A443E" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg></div>
-      <div id="charLayer"></div>
+            <div id="charLayer"></div>
+      <div class="episode-card" id="episodeCard" aria-hidden="true"><span class="ep-kicker" id="episodeKicker">EPISODE 01</span><strong class="ep-title" id="episodeTitle">THE BOARD ROOM SAGA</strong><span class="ep-arc" id="episodeArc">Board work, animated at full power.</span><span class="ep-warn" id="episodeWarn">TV-MA · GRAPHIC AGENDAS · DEATH BY MEETING</span></div>
+      <div class="fight-fx" id="fightFx" aria-hidden="true"></div>
+      <div class="boss-entity" id="bossEntity" aria-hidden="true"><div class="boss-core"><span class="boss-name" id="bossName">DEADLINE</span></div><div class="boss-hp"><span id="bossHp"></span></div></div>
+      <div class="impact-word" id="impactWord" aria-hidden="true"></div>
+      <div class="fight-banner" id="fightBanner" aria-hidden="true"><span class="fb-move" id="fightMove">SIGNATURE MOVE</span><strong class="fb-title" id="fightTitle">BOARD CLASH</strong><span class="fb-sub" id="fightSub"></span></div>
       <div class="photo-vignette" aria-hidden="true"></div>
       <div class="photo-finish" aria-hidden="true"></div>
       <div class="bubble" id="bubble" style="opacity:0; left:50%; top:38%"></div>
       <div class="cam tl"></div><div class="cam tr"></div><div class="cam bl"></div><div class="cam br"></div>
-      <div class="cam-label"><i></i><span id="camLabelText">CAM A · WIDE — THE OFFICE</span></div>
+      <div class="cam-label"><i></i><span id="camLabelText">ANIME CAM A · WIDE — THE BATTLE BOARD ROOM</span></div>
       <div class="stage-caption" id="stageCaption"></div>
     </div>
     <div class="cine-bar top" aria-hidden="true"></div><div class="cine-bar bottom" aria-hidden="true"></div>
@@ -962,7 +1145,7 @@
   <section class="livework" aria-label="Live work being done">
     <div class="lw-head">
       <div>
-        <h2>Live work — the standing operation</h2>
+        <h2>Mission control — the standing operation</h2>
         <p>The systems the board runs on a loop, all day, every day — and the play by play of that routine, called desk by desk. This page is a snapshot of the operation, refreshed when the room is rebuilt; the running commentary below cycles through the calls each desk makes on its rounds.</p>
       </div>
       <span class="lw-live"><i></i> ON LOOP · ALL DESKS</span>
@@ -1001,7 +1184,7 @@
   <div class="grid">
     <!-- Run sheet -->
     <section class="card" aria-label="Today's run sheet">
-      <h2><svg class="h-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="#6c4ce0"/><rect x="3" y="5" width="18" height="5" rx="2" fill="#ffd94d"/><circle cx="8" cy="14" r="1.6" fill="#fff"/><circle cx="12" cy="14" r="1.6" fill="#fff"/><circle cx="16" cy="14" r="1.6" fill="#fff"/></svg>Today&rsquo;s run sheet</h2>
+      <h2><svg class="h-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="#6c4ce0"/><rect x="3" y="5" width="18" height="5" rx="2" fill="#ffd94d"/><circle cx="8" cy="14" r="1.6" fill="#fff"/><circle cx="12" cy="14" r="1.6" fill="#fff"/><circle cx="16" cy="14" r="1.6" fill="#fff"/></svg>Today&rsquo;s episode guide</h2>
       <ul class="run" id="runSheet"></ul>
     </section>
 
@@ -1077,8 +1260,8 @@
 
   <!-- Roster -->
   <div class="roster-head">
-    <h2>Meet the board</h2>
-    <p>Tap anyone to spotlight them. They walk the floor, grab coffee, turn to whoever's talking, and pair off for one-on-ones — the camera follows them like a real show.</p>
+    <h2>Meet the fighters</h2>
+    <p>Tap anyone to spotlight them. They train, clash, power up, and pair off for one-on-ones — the anime camera follows every move.</p>
   </div>
   <div class="roster" id="roster"></div>
 
@@ -1092,6 +1275,8 @@
   /* ============ CAST ============ */
   // The cast — real people now, one distinct person per seat, signature props kept.
   var MEMBERS = [
+    { id:"terrence", name:"Terrence", role:"CEO · FINAL SAY", color:"#C9962E", skin:"#6F4426", skinD:"#57331D", hair:"#0D0B09", style:"fade", acc:"verdict", trouser:"#14161C", shoe:"#0B0B0D",
+      trait:"The CEO. Black-and-gold tailored coat, calm centre of every storm in the room. Hears every argument — then ends it." },
     { id:"muse", name:"Muse", role:"COO · CHAIR", color:"#5B4CAD", skin:"#6F4426", skinD:"#5A351E", hair:"#17120F", style:"bun", acc:"clipboard", trouser:"#232733", shoe:"#1A1512",
       trait:"Late-30s, top-knot, tailored plum blazer. Runs the room with a clipboard and zero patience for vague updates." },
     { id:"claude", name:"Claude", role:"CSO · STRATEGY + RISK", color:"#B85C2E", skin:"#E8C39E", skinD:"#D1A67A", hair:"#5A3420", style:"side", acc:"shield", trouser:"#2E2A26", shoe:"#2B211A",
@@ -1108,6 +1293,7 @@
   function member(id){ for(var i=0;i<MEMBERS.length;i++) if(MEMBERS[i].id===id) return MEMBERS[i]; return MEMBERS[0]; }
   /* Signature tells — small, human habits you can spot each person by */
   var TELLS = {
+    terrence:"Tell: goes quiet and still when the room gets loud — the decision is already forming.",
     muse:"Tell: crisp double-nod before she speaks, then a single tap of the clipboard when a point lands.",
     claude:"Tell: brow furrows when money comes up; rubs his jaw while he runs the downside in his head.",
     chatgpt:"Tell: one brow lifts over his glasses, head tilts a fraction — the number is being checked in real time.",
@@ -1119,6 +1305,7 @@
      react weights decide how each person answers somebody else's line, and LIFE_PICKS is the
      weighted deck of unscripted moments each person actually does (nobody's deck is the same). */
   var PERSONALITY = {
+    terrence:  { pace:.9, lean:.6,  react:{ laugh:.12, nod:.5, shake:.08 } },
     muse:      { pace:.92, lean:.55, react:{ laugh:.08, nod:.55, shake:.07 } },
     claude:    { pace:1.28, lean:.5,  react:{ laugh:.05, nod:.25, shake:.35 } },
     chatgpt:   { pace:1.0, lean:.7,  react:{ laugh:.10, nod:.30, shake:.10 } },
@@ -1127,6 +1314,7 @@
     gemini:    { pace:.84, lean:1.1, react:{ laugh:.30, nod:.45, shake:.05 } }
   };
   var LIFE_PICKS = {
+    terrence:  ["lf-nod","lf-look","lf-look","lf-nod","lf-stretch","lf-attend"],
     muse:      ["lf-nod","lf-nod","lf-look","lf-stretch","lf-yawn","lf-look"],
     claude:    ["lf-scratch","lf-look","lf-yawn","lf-scratch","lf-nod","lf-shake"],
     chatgpt:   ["lf-look","lf-look","lf-nod","lf-tap","lf-scratch","lf-look"],
@@ -1145,6 +1333,7 @@
   }
   /* How each of them moves, in words — shown on the roster cards */
   var MOVE_NOTES = {
+    terrence:"Moves: measured and heavy — crosses the arena like the floor is his, because it is. Signature move: CEO FINAL SAY.",
     muse:"Moves: brisk, upright, zero wasted motion — crosses the room like she's on rails, clipboard level the whole way.",
     claude:"Moves: slow, heavy, deliberate. Every step lands like a decision he's already stress-tested twice.",
     chatgpt:"Moves: precise and economical — turns on a dime, never bumps a chair, never wastes a stride.",
@@ -1167,82 +1356,93 @@
       case "star": return '<g class="prop"><circle cx="0" cy="0" r="8" fill="#ffd94d" stroke="#d99a06" stroke-width="1.4"/><path d="M0 -5 l1.5 3.4 3.7.3 -2.8 2.4 1 3.6 -3.4 -2 -3.4 2 1 -3.6 -2.8 -2.4 3.7 -.3z" fill="#fff"/></g>';
       case "glasses": return '<g class="prop"><rect x="-7" y="-2" width="14" height="18" rx="2.5" fill="#fff" stroke="#9db1cc" stroke-width="1.5"/><path d="M-4 3 h8 M-4 7 h8 M-4 11 h5" stroke="#2f9e6e" stroke-width="1.8" stroke-linecap="round"/></g>';
       case "horns": return '<g class="prop"><rect x="-5" y="-9" width="10" height="18" rx="2.5" fill="#14181f" stroke="#3a4456" stroke-width="1.2"/><rect x="-3" y="-6" width="6" height="10" rx="1" fill="#7fb3e8" opacity=".85"/></g>';
+      case "verdict": return '<g class="prop"><rect x="-9" y="-11" width="18" height="22" rx="3" fill="#14161c" stroke="#c9962e" stroke-width="2"/><path d="M0 -6 l1.8 3.8 4.2.5 -3.1 2.9 1 4.1 -3.9 -2.3 -3.9 2.3 1 -4.1 -3.1 -2.9 4.2 -.5z" fill="#ffc21f"/></g>';
       default: return "";
     }
   }
   /* Real people — natural proportions, real clothes, real faces. No horns, no extra eyes. */
   function hairSVG(m){
     var h=m.hair;
-    if(m.style==="bun") return '<path d="M40 28 Q40 8 60 8 Q80 8 80 28 Q80 20 72 16 Q60 11 48 16 Q40 20 40 28Z" fill="'+h+'"/><circle cx="60" cy="7" r="7.5" fill="'+h+'"/><circle cx="60" cy="7" r="7.5" fill="rgba(255,255,255,.08)"/><path d="M40 28 Q42 38 41 44 L38 44 Q36 30 40 28Z" fill="'+h+'"/><path d="M80 28 Q78 38 79 44 L82 44 Q84 30 80 28Z" fill="'+h+'"/>';
-    if(m.style==="side") return '<path d="M40 30 Q38 10 58 8 Q78 8 80 28 Q80 22 74 15 Q62 12 50 16 Q42 20 40 30Z" fill="'+h+'"/><path d="M40 30 Q41 36 40 40 L37 40 Q36 32 40 30Z" fill="'+h+'"/><rect x="56" y="7" width="3" height="10" fill="rgba(0,0,0,.18)"/>';
-    if(m.style==="neat") return '<path d="M41 29 Q40 11 60 10 Q80 11 79 29 Q78 19 70 15 Q60 12 50 15 Q42 19 41 29Z" fill="'+h+'"/>';
-    if(m.style==="messy") return '<path d="M39 31 Q36 14 48 9 L50 13 L55 7 L60 12 L66 7 L69 13 L76 10 Q82 16 81 31 Q79 20 71 16 Q60 12 49 16 Q41 20 39 31Z" fill="'+h+'"/>';
-    if(m.style==="long") return '<path d="M38 30 Q36 6 60 6 Q84 6 82 30 Q84 52 82 72 L74 72 Q77 48 76 30 Q74 18 60 16 Q46 18 44 30 Q43 48 46 72 L38 72 Q36 52 38 30Z" fill="'+h+'"/><path d="M48 14 Q60 10 72 14" stroke="rgba(255,255,255,.14)" stroke-width="2" fill="none"/>';
-    if(m.style==="crop") return '<path d="M41 28 Q41 10 60 9 Q79 10 79 28 Q77 18 68 14 Q60 12 52 14 Q43 18 41 28Z" fill="'+h+'"/><path d="M41 28 L39 34 L42 34 L42 28Z M79 28 L81 34 L78 34 L78 28Z" fill="'+h+'"/>';
-    return '<path d="M40 29 Q40 10 60 10 Q80 10 80 29 Q78 18 60 15 Q42 18 40 29Z" fill="'+h+'"/>';
+    if(m.style==="bun") return '<path d="M52 34 Q50 8 80 7 Q110 8 108 34 Q106 20 96 15 Q80 10 64 15 Q54 20 52 34Z" fill="'+h+'"/><circle cx="80" cy="6" r="8" fill="'+h+'"/><path d="M52 34 Q54 48 52 58 L46 58 Q44 40 52 34Z M108 34 Q106 48 108 58 L114 58 Q116 40 108 34Z" fill="'+h+'"/>';
+    if(m.style==="side") return '<path d="M52 36 Q50 10 78 8 Q108 9 108 34 Q105 18 92 13 Q70 10 58 20 Q52 26 52 36Z" fill="'+h+'"/><path d="M52 36 Q53 44 52 50 L46 50 Q45 40 52 36Z" fill="'+h+'"/>';
+    if(m.style==="neat") return '<path d="M53 35 Q52 11 80 10 Q108 11 107 35 Q104 20 92 15 Q80 12 66 16 Q55 21 53 35Z" fill="'+h+'"/>';
+    if(m.style==="messy") return '<path d="M51 37 Q48 16 62 10 L65 16 L72 8 L79 14 L87 8 L91 15 L101 11 Q110 18 109 37 Q106 22 94 16 Q80 12 66 17 Q55 22 51 37Z" fill="'+h+'"/>';
+    if(m.style==="long") return '<path d="M50 36 Q48 6 80 5 Q112 6 110 36 Q114 66 111 96 L100 96 Q105 62 104 34 Q102 18 80 16 Q58 18 56 34 Q55 62 60 96 L49 96 Q46 66 50 36Z" fill="'+h+'"/><path d="M64 14 Q80 9 96 14" stroke="rgba(255,255,255,.16)" stroke-width="2.4" fill="none"/>';
+    if(m.style==="crop") return '<path d="M53 34 Q53 10 80 9 Q107 10 107 34 Q104 19 92 14 Q80 11 68 14 Q56 19 53 34Z" fill="'+h+'"/><path d="M53 34 L50 42 L56 42 L56 34Z M107 34 L110 42 L104 42 L104 34Z" fill="'+h+'"/>';
+    if(m.style==="fade") return '<path d="M54 33 Q55 13 80 12 Q105 13 106 33 Q103 21 94 17 L66 17 Q57 21 54 33Z" fill="'+h+'"/><path d="M54 33 L53 40 L57 40 L57 32Z M106 33 L107 40 L103 40 L103 32Z" fill="'+h+'"/>';
+    return '<path d="M52 35 Q52 10 80 10 Q108 10 108 35 Q105 20 80 16 Q55 20 52 35Z" fill="'+h+'"/>';
   }
   function eyesSVG(m, mood){
     if(mood==="sleep"){
-      return '<g class="eyes-g"><path d="M46 39 Q51 41 56 39 M64 39 Q69 41 74 39" stroke="#2A1A10" stroke-width="1.7" fill="none" stroke-linecap="round"/></g>';
+      return '<g class="eyes-g"><path d="M58 56 Q66 59 74 56 M86 56 Q94 59 102 56" stroke="#241408" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>';
     }
-    var iris = m.id==="grok" ? "#4A3220" : m.id==="perplexity" ? "#2E2018" : m.id==="muse" ? "#241408" : "#3A4A5E";
+    var iris = m.id==="grok" ? "#5A3418" : m.id==="perplexity" ? "#0F6D80" : m.id==="gemini" ? "#2B50C8" : m.id==="terrence" ? "#3A2408" : "#33241A";
     function eye(cx){
-      return '<ellipse cx="'+cx+'" cy="38" rx="5.2" ry="3.6" fill="#FFFEFA"/><ellipse cx="'+cx+'" cy="38" rx="5.2" ry="3.6" fill="none" stroke="rgba(60,30,10,.22)" stroke-width=".6"/>'
-        + '<g class="gaze-g"><circle cx="'+cx+'" cy="38.2" r="2.15" fill="'+iris+'"/><circle cx="'+cx+'" cy="38.2" r="1.05" fill="#120D08"/><circle cx="'+(cx+0.8)+'" cy="37.2" r=".62" fill="#fff"/></g>'
-        + '<path d="M'+(cx-5.2)+' 36.2 Q'+cx+' 33.8 '+(cx+5.2)+' 36.2" stroke="rgba(30,18,8,.28)" stroke-width="1.1" fill="none"/>';
+      return '<path d="M'+(cx-9)+' 55 Q'+cx+' 47 '+(cx+9)+' 55 Q'+cx+' 61 '+(cx-9)+' 55Z" fill="#FFFEFA"/>'
+        + '<g class="gaze-g"><circle cx="'+cx+'" cy="54.5" r="4.6" fill="'+iris+'"/><circle cx="'+cx+'" cy="54.5" r="2.2" fill="#0D0906"/><circle cx="'+(cx+1.6)+'" cy="52.4" r="1.3" fill="#fff"/></g>'
+        + '<path d="M'+(cx-9.5)+' 53.5 Q'+cx+' 46.5 '+(cx+9.5)+' 53.5" stroke="#1A0F08" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
     }
-    var out = '<g class="eyes-g">'+eye(51)+eye(69)+'</g>';
+    var out = '<g class="eyes-g">'+eye(66)+eye(94)+'</g>';
     if(m.acc==="glasses"){
-      out += '<g stroke="#2A2118" stroke-width="1.7" fill="rgba(180,210,235,.14)"><rect x="44" y="33.5" width="14.5" height="10" rx="3"/><rect x="61.5" y="33.5" width="14.5" height="10" rx="3"/><path d="M58.5 37 H61.5 M44 36 L40 34 M76 36 L80 34" fill="none"/></g>';
+      out += '<g stroke="#221A12" stroke-width="2" fill="rgba(170,215,245,.13)"><rect x="54" y="47" width="24" height="15" rx="4"/><rect x="82" y="47" width="24" height="15" rx="4"/><path d="M78 52 H82 M54 50 L48 47 M106 50 L112 47" fill="none"/></g>';
     }
     return out;
   }
   function faceMarks(m, mood){
-    var ink = "rgba(35,20,10,.78)";
-    if(m.id==="muse") return '<path d="M45 31.5 Q51 29.8 57 31.2 M63 31.2 Q69 29.8 75 31.5" stroke="'+ink+'" stroke-width="1.9" fill="none" stroke-linecap="round"/><circle cx="73.5" cy="46" r="1" fill="rgba(30,15,5,.55)"/>';
-    if(m.id==="claude") return '<path d="M45 32 L57 30.6 M63 30.6 L75 32" stroke="'+ink+'" stroke-width="1.9" stroke-linecap="round"/><path d="M50 26 Q60 24.6 70 26" stroke="rgba(90,50,20,.32)" stroke-width="1.1" fill="none"/><path d="M52 52 Q60 57 68 52 L68 56 Q60 60 52 56Z" fill="rgba(90,52,28,.28)"/>';
-    if(m.id==="chatgpt") return '<path d="M45 31.2 L57 29.8 M63 31.6 L75 31.8" stroke="'+ink+'" stroke-width="1.8" stroke-linecap="round"/>';
-    if(m.id==="grok") return '<path d="M44 30.5 L57 32.2 M63 32.2 L76 30.5" stroke="'+ink+'" stroke-width="2" stroke-linecap="round"/><path d="M52 54 Q60 58 68 54 L68 58 Q60 61 52 58Z" fill="rgba(40,26,18,.30)"/>';
-    if(m.id==="perplexity") return '<path d="M45 31.4 Q51 29.6 57 31 M63 31 Q69 29.6 75 31.4" stroke="'+ink+'" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M44 35 L42 33 M76 35 L78 33" stroke="'+ink+'" stroke-width="1.2" stroke-linecap="round"/>';
-    return '<path d="M45 31.4 Q51 30 57 31.2 M63 31.2 Q69 30 75 31.4" stroke="'+ink+'" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
+    var ink = "rgba(28,16,8,.85)";
+    var brow = '<path d="M56 45 L75 42.5 M85 42.5 L104 45" stroke="'+ink+'" stroke-width="2.6" stroke-linecap="round"/>';
+    if(m.id==="claude") brow = '<path d="M56 43.5 L75 44.5 M85 44.5 L104 43.5" stroke="'+ink+'" stroke-width="2.6" stroke-linecap="round"/><path d="M70 82 Q80 86 90 82 L90 88 Q80 91 70 88Z" fill="rgba(70,40,20,.30)"/>';
+    if(m.id==="grok") brow = '<path d="M55 43 L75 46 M85 46 L105 43" stroke="'+ink+'" stroke-width="2.8" stroke-linecap="round"/><path d="M71 83 Q80 86.5 89 83 L89 88 Q80 90.5 71 88Z" fill="rgba(30,20,14,.32)"/>';
+    if(m.id==="muse") brow = '<path d="M56 44.5 Q66 41.5 75 43.5 M85 43.5 Q94 41.5 104 44.5" stroke="'+ink+'" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="97" cy="66" r="1.3" fill="rgba(25,12,4,.6)"/>';
+    if(m.id==="perplexity") brow = '<path d="M56 44.5 Q66 41.5 75 43.5 M85 43.5 Q94 41.5 104 44.5" stroke="'+ink+'" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M54 50 L50 46 M106 50 L110 46" stroke="'+ink+'" stroke-width="1.6" stroke-linecap="round"/>';
+    return brow + '<path d="M80 58 Q78 64 80.5 66.5" stroke="rgba(90,45,20,.4)" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
   }
   function mouthSVG(m, mood){
-    if(mood==="o") return '<ellipse cx="60" cy="51" rx="3" ry="3.6" fill="#6E3426"/><ellipse cx="60" cy="52.4" rx="1.8" ry="1.2" fill="#B96A5A"/>';
-    if(mood==="flat") return '<path d="M55 51.5 H65" stroke="#6E3426" stroke-width="1.9" stroke-linecap="round"/>';
-    if(mood==="sleep") return '<path d="M56 51 Q60 52.4 64 51" stroke="#6E3426" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
-    if(m.id==="grok" && mood==="grin") return '<path d="M54 49.5 Q60 55 66 49.5 Q60 52 54 49.5Z" fill="#FFFEFA" stroke="#6E3426" stroke-width="1.3"/><path d="M54 49.5 Q60 55.5 66 49.5" stroke="#6E3426" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
-    return '<path d="M55 49.8 Q60 53.2 65 49.8" stroke="#6E3426" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M57 51.2 Q60 52.2 63 51.2" stroke="rgba(185,106,90,.55)" stroke-width="1.2" fill="none" stroke-linecap="round"/>';
+    if(mood==="o") return '<ellipse cx="80" cy="74" rx="4" ry="5" fill="#7A3626"/><ellipse cx="80" cy="75.6" rx="2.3" ry="1.7" fill="#C47A66"/>';
+    if(mood==="flat") return '<path d="M73 74.5 H87" stroke="#7A3626" stroke-width="2.4" stroke-linecap="round"/>';
+    if(mood==="sleep") return '<path d="M75 74 Q80 76 85 74" stroke="#7A3626" stroke-width="2" fill="none" stroke-linecap="round"/>';
+    if(m.id==="grok" && mood==="grin") return '<path d="M71 71.5 Q80 79 89 71.5 Q80 75 71 71.5Z" fill="#FFFEFA" stroke="#7A3626" stroke-width="1.6"/><path d="M71 71.5 Q80 79.5 89 71.5" stroke="#7A3626" stroke-width="2" fill="none" stroke-linecap="round"/>';
+    return '<path d="M73 72 Q80 76.5 87 72" stroke="#7A3626" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
   }
+  /* Original anime fighters — realistic proportions (~6.5 heads tall), cel shading,
+     angular jaws, signature-colour battle coats. This show's own designs. */
   function charSVG(m, mood){
-    var dark = shade(m.color,-34), darker = shade(m.color,-62), light = shade(m.color,26);
-    var gid="g"+m.id;
-    var defs='<defs><linearGradient id="'+gid+'b" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="'+light+'"/><stop offset="55%" stop-color="'+m.color+'"/><stop offset="100%" stop-color="'+dark+'"/></linearGradient>'
-      +'<linearGradient id="'+gid+'skin" x1="0" y1="0" x2=".35" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity=".20"/><stop offset="45%" stop-color="#ffffff" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".10"/></linearGradient></defs>';
-    var shirt = m.id==="grok" ? "#EDEAE3" : m.id==="claude" ? "#F2EDE6" : "#FFFFFF";
-    // legs: tailored trousers + real shoes, slight stance
-    var legs='<g class="leg-l"><path d="M49 132 L57 132 L56.5 182 L48.5 182Z" fill="'+m.trouser+'"/><path d="M49 132 L57 132 L56.8 150 L49.2 150Z" fill="rgba(255,255,255,.06)"/><ellipse cx="50" cy="186" rx="9" ry="3.8" fill="'+m.shoe+'"/><path d="M42 184.5 H57" stroke="rgba(255,255,255,.18)" stroke-width="1"/></g>'
-      +'<g class="leg-r"><path d="M63 132 L71 132 L71.5 182 L63.5 182Z" fill="'+shade(m.trouser==="#232733"?"#232733":"#222222",-8)+'"/><ellipse cx="70" cy="186" rx="9" ry="3.8" fill="'+m.shoe+'"/><path d="M63 184.5 H78" stroke="rgba(255,255,255,.14)" stroke-width="1"/></g>';
-    // arms: sleeves in jacket colour, hands in skin
-    var armL='<g class="arm-l"><path d="M42 76 Q34 96 36 122" stroke="'+dark+'" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M42 76 Q34 96 36 122" stroke="rgba(255,255,255,.10)" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="36.5" cy="126" rx="4.2" ry="5" fill="'+m.skin+'"/><ellipse cx="36.5" cy="126" rx="4.2" ry="5" fill="url(#'+gid+'skin)"/></g>';
-    var armR='<g class="arm-r"><path d="M78 76 Q86 96 84 122" stroke="'+darker+'" stroke-width="11" fill="none" stroke-linecap="round"/><ellipse cx="83.5" cy="126" rx="4.2" ry="5" fill="'+m.skin+'"/><ellipse cx="83.5" cy="126" rx="4.2" ry="5" fill="url(#'+gid+'skin)"/><g transform="translate(84,131)">'+propSVG(m)+'</g></g>';
-    var torso='<path d="M42 70 Q60 62 78 70 L80 134 Q60 139 40 134Z" fill="url(#'+gid+'b)"/>'
-      +'<path d="M52 66 L60 84 L68 66 L64 64 Q60 66 56 64Z" fill="'+shirt+'"/>'
-      +'<path d="M52 66 L60 84 L56 92 L48 70Z M68 66 L60 84 L64 92 L72 70Z" fill="'+darker+'" opacity=".55"/>'
-      +'<path d="M44 78 Q43 104 44 128 M76 78 Q77 104 76 128" stroke="rgba(0,0,0,.16)" stroke-width="1.4" fill="none"/>'
-      +'<circle cx="60" cy="98" r="1.3" fill="rgba(255,255,255,.55)"/><circle cx="60" cy="110" r="1.3" fill="rgba(255,255,255,.45)"/>';
+    var dark = shade(m.color,-36), darker = shade(m.color,-70), light = shade(m.color,30);
+    var gid="a"+m.id;
+    var defs='<defs><linearGradient id="'+gid+'b" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="'+light+'"/><stop offset="52%" stop-color="'+m.color+'"/><stop offset="100%" stop-color="'+dark+'"/></linearGradient>'
+      +'<linearGradient id="'+gid+'s" x1="0" y1="0" x2=".4" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity=".22"/><stop offset="50%" stop-color="#ffffff" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".14"/></linearGradient></defs>';
+    var shirt = m.id==="grok" ? "#EDEAE3" : "#F4F1EA";
+    var legs='<g class="leg-l"><path d="M64 158 L78 158 L77 224 L63 224Z" fill="'+m.trouser+'"/><path d="M64 158 L78 158 L77.6 178 L64.4 178Z" fill="rgba(255,255,255,.07)"/><path d="M54 224 L79 224 L81 233 Q67 236 55 232Z" fill="'+m.shoe+'"/></g>'
+      +'<g class="leg-r"><path d="M82 158 L96 158 L97 224 L83 224Z" fill="'+shade(m.trouser==="#14161C"?"#14161C":"#1B1B1B",-10)+'"/><path d="M90 224 L115 224 L117 233 Q103 236 91 232Z" fill="'+m.shoe+'"/></g>';
+    var armL='<g class="arm-l"><path d="M54 92 Q40 118 44 152" stroke="'+dark+'" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M54 92 Q40 118 44 152" stroke="rgba(255,255,255,.12)" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="45" cy="157" rx="5.4" ry="6.4" fill="'+m.skin+'"/><ellipse cx="45" cy="157" rx="5.4" ry="6.4" fill="url(#'+gid+'s)"/></g>';
+    var armR='<g class="arm-r"><path d="M106 92 Q120 118 116 152" stroke="'+darker+'" stroke-width="14" fill="none" stroke-linecap="round"/><ellipse cx="115" cy="157" rx="5.4" ry="6.4" fill="'+m.skin+'"/><ellipse cx="115" cy="157" rx="5.4" ry="6.4" fill="url(#'+gid+'s)"/><g transform="translate(116,166) scale(1.25)">'+propSVG(m)+'</g></g>';
+    var torso='<path d="M52 88 Q80 78 108 88 L112 162 Q80 170 48 162Z" fill="url(#'+gid+'b)"/>'
+      +'<path d="M66 82 L80 104 L94 82 L88 79 Q80 82 72 79Z" fill="'+shirt+'"/>'
+      +'<path d="M66 82 L80 104 L73 116 L58 88Z M94 82 L80 104 L87 116 L102 88Z" fill="'+darker+'" opacity=".6"/>'
+      +'<path d="M50 96 L38 104 L50 110 M110 96 L122 104 L110 110" fill="'+darker+'" opacity=".8"/>'
+      +'<rect x="49" y="156" width="62" height="7" fill="#101319"/><rect x="74" y="155" width="12" height="9" fill="'+light+'" stroke="#0c0e12" stroke-width="1.4"/>'
+      +'<path d="M56 118 Q80 124 104 118" stroke="rgba(255,255,255,.20)" stroke-width="2" fill="none"/>';
     var head='<g class="head-g">'
-      +'<rect x="54" y="52" width="12" height="14" rx="4" fill="'+m.skinD+'"/>'
-      +'<ellipse cx="39.5" cy="38" rx="3.2" ry="4.6" fill="'+m.skin+'"/><ellipse cx="80.5" cy="38" rx="3.2" ry="4.6" fill="'+m.skin+'"/>'
-      +'<ellipse cx="60" cy="36" rx="20" ry="23" fill="'+m.skin+'"/><ellipse cx="60" cy="36" rx="20" ry="23" fill="url(#'+gid+'skin)"/>'
-      +'<ellipse cx="49" cy="47" rx="6" ry="3.2" fill="rgba(190,90,70,.14)"/><ellipse cx="71" cy="47" rx="6" ry="3.2" fill="rgba(190,90,70,.14)"/>'
-      +'<path d="M60 39 Q58.6 44 60.2 46.2" stroke="rgba(80,40,15,.38)" stroke-width="1.3" fill="none" stroke-linecap="round"/>'
+      +'<rect x="71" y="66" width="18" height="20" rx="5" fill="'+m.skinD+'"/>'
+      +'<ellipse cx="54" cy="50" rx="4" ry="6" fill="'+m.skin+'"/><ellipse cx="106" cy="50" rx="4" ry="6" fill="'+m.skin+'"/>'
+      +'<path d="M56 30 Q57 10 80 9 Q103 10 104 30 L101 60 Q97 80 80 84 Q63 80 59 60Z" fill="'+m.skin+'"/><path d="M56 30 Q57 10 80 9 Q103 10 104 30 L101 60 Q97 80 80 84 Q63 80 59 60Z" fill="url(#'+gid+'s)"/>'
+      +'<path d="M59 58 L101 58 L97 76 Q80 84 63 76Z" fill="rgba(120,60,30,.10)"/>'
       + hairSVG(m) + faceMarks(m,mood) + eyesSVG(m,mood)
       +'<g class="mouth-g">'+mouthSVG(m,mood)+'</g>'
       +'</g>';
-    return '<svg viewBox="0 0 120 192" role="img" aria-label="'+m.name+', board member">'
+    var injury='<g class="injury-g">'
+      +'<ellipse cx="63" cy="67" rx="7.5" ry="4.4" fill="rgba(96,42,130,.55)"/>'
+      +'<path d="M91 25 l11 4 M97 23 l1.5 9" stroke="#8F1020" stroke-width="2.2" stroke-linecap="round"/>'
+      +'<path d="M97.5 33 q-1.5 9 .5 15" stroke="#B3122E" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
+      +'<path d="M87 74 q2.5 5 -.5 10" stroke="#B3122E" stroke-width="2.2" fill="none" stroke-linecap="round"/>'
+      +'<path d="M54 116 l13 3 -11 5 12 2 -13 6z" fill="#0C0E13" opacity=".88"/>'
+      +'<path d="M50 128 l15 6 M52 137 l13 5" stroke="#A11226" stroke-width="2.2" stroke-linecap="round"/>'
+      +'<path d="M109 110 l9 11 M113 108 l7 9" stroke="#A11226" stroke-width="2" stroke-linecap="round"/>'
+      +'</g>';
+    return '<svg viewBox="0 0 160 248" role="img" aria-label="'+m.name+', board fighter">'
       + defs
-      + '<ellipse cx="60" cy="188" rx="28" ry="4.5" fill="rgba(10,8,3,.38)"/>'
-      + legs + armL + torso + armR + head
+      + '<ellipse cx="80" cy="240" rx="42" ry="6" fill="rgba(8,6,2,.42)"/>'
+      + legs + armL + torso + armR + head + injury
       + '</svg>';
   }
 
@@ -1254,58 +1454,58 @@
       caption:"7-something AM. Hungover, half-awake, pants barely on — coffee is not optional, it's life support.",
       wb:["Today: one TD sale or we're all full of shit.","Coffee first. Pants second. Opinions third.","Grok slept in his own drool again"],
       ticker:"Early shift: Gemini is under a desk rewiring something with his teeth. Nobody asked. Nobody's stopping him. It's weirdly hot and it works.",
-      pos:{ muse:[82,86,"typing"], claude:[13,72,"think"], chatgpt:[13,90,"typing"], grok:[93,88,"sleep"], perplexity:[76,64,"think"], gemini:[24,90,"typing"] },
-      status:{ muse:"Whipping this lazy-ass crew into shape: queues, calendar, and the 8:11 AM TD email scan.", claude:"Up all night stress-reading risk notes like a nervous virgin on prom night.", chatgpt:"Checking yesterday's bullshit against yesterday's receipts. Someone's lying.", grok:"Passed out face-down on the sofa, snoring like a chainsaw. Calls it 'meditation.' Sure, bitch.", perplexity:"Stalking the entire internet before breakfast. Knows your search history. Probably.", gemini:"Rewired the coffee machine to preheat at 7:45 and moan when it's ready. Don't ask." },
-      energy:[70,60,65,20,75,80], coffee:[1,0,1,0,0,1] },
+      pos:{ terrence:[50,66,"present"], muse:[82,86,"typing"], claude:[13,72,"think"], chatgpt:[13,90,"typing"], grok:[93,88,"sleep"], perplexity:[76,64,"think"], gemini:[24,90,"typing"] },
+      status:{ terrence:"In early — setting the day's target before the room fills up.", muse:"Whipping this lazy-ass crew into shape: queues, calendar, and the 8:11 AM TD email scan.", claude:"Up all night stress-reading risk notes like a nervous virgin on prom night.", chatgpt:"Checking yesterday's bullshit against yesterday's receipts. Someone's lying.", grok:"Passed out face-down on the sofa, snoring like a chainsaw. Calls it 'meditation.' Sure, bitch.", perplexity:"Stalking the entire internet before breakfast. Knows your search history. Probably.", gemini:"Rewired the coffee machine to preheat at 7:45 and moan when it's ready. Don't ask." },
+      energy:[88,70,60,65,20,75,80], coffee:[1,1,0,1,0,0,1] },
     { id:"huddle", name:"Morning Huddle", short:"Huddle", range:"8:00 – 9:30 AM", sky:"morning",
       caption:"8 AM stand-up. Fifteen minutes, six very real coworkers, one whiteboard, and Grok already got told to shut the fuck up twice.",
       wb:["TD: first selling day — emails 10:34, texts 9:40","3 PM escalation if no sale has landed","Anomaly: consults Tue–Sat 12–8"],
       ticker:"Huddle highlight: Grok tried to derail the 3 PM escalation rule, got verbally spanked, and liked it. Rule stands.",
-      pos:{ muse:[36,66,"talk"], claude:[63,66,"talk"], chatgpt:[28,80,"think"], grok:[72,80,"talk"], perplexity:[36,88,"typing"], gemini:[64,88,"typing"] },
-      status:{ muse:"Chairing this circus and putting a name, a time, and a threat on every damn follow-up.", claude:"Flagging every risk that could fuck us: floors, caps, and Grok's mouth.", chatgpt:"Verifying the numbers before some idiot repeats them out loud and makes them true.", grok:"Demanding TWO sales today because one feels like foreplay with no finish.", perplexity:"Dumping overnight intel on the table like dirty laundry. It stinks, but it matters.", gemini:"Confirming we can actually build this shit and not just talk sexy about it." },
-      energy:[90,80,82,78,88,86], coffee:[2,1,1,1,1,2] },
+      pos:{ terrence:[50,57,"present"], muse:[36,66,"talk"], claude:[63,66,"talk"], chatgpt:[28,80,"think"], grok:[72,80,"talk"], perplexity:[36,88,"typing"], gemini:[64,88,"typing"] },
+      status:{ terrence:"Sets the headline: one real TD sale — then lets the board fight over how.", muse:"Chairing this circus and putting a name, a time, and a threat on every damn follow-up.", claude:"Flagging every risk that could fuck us: floors, caps, and Grok's mouth.", chatgpt:"Verifying the numbers before some idiot repeats them out loud and makes them true.", grok:"Demanding TWO sales today because one feels like foreplay with no finish.", perplexity:"Dumping overnight intel on the table like dirty laundry. It stinks, but it matters.", gemini:"Confirming we can actually build this shit and not just talk sexy about it." },
+      energy:[100,90,80,82,78,88,86], coffee:[2,2,1,1,1,1,2] },
     { id:"deepwork", name:"Deep Work", short:"Deep Work", range:"9:30 AM – 1:00 PM", sky:"day",
       caption:"Heads down, asses in chairs, keyboards getting absolutely pounded. Crew told to whisper — Grok is moaning at his screen instead.",
       wb:["TD human-rep Zoom 10 AM–4:45 PM · never same-day, don't be desperate","Preview → approve → PayPal → launch","Do not disturb — Grok, that means your horny ass too"],
       ticker:"Deep work: four keyboards clacking, one filthy argument about a semicolon, and a meeting that should've been a damn text.",
-      pos:{ muse:[13,90,"typing"], claude:[24,90,"typing"], chatgpt:[88,64,"typing"], grok:[82,86,"talk"], perplexity:[76,64,"typing"], gemini:[93,88,"typing"] },
-      status:{ muse:"Running outreach like a dominatrix runs a session — in order, no mercy, no skipped follow-ups.", claude:"Stress-testing every plan before it touches money, clients, or Claude's blood pressure.", chatgpt:"Drafting strictly from the TD answer bank. No freelancing prices like a drunk uncle.", grok:"On calls being relentless as hell — charming, pushy, and borderline inappropriate.", perplexity:"Shoving live intel down the team's throat — sourced, dated, and double-checked, bitch.", gemini:"Building automations and fixing the shit that broke at 9:41 because of course it did." },
-      energy:[85,78,80,74,76,84], coffee:[3,2,2,2,1,3] },
+      pos:{ terrence:[50,68,"think"], muse:[13,90,"typing"], claude:[24,90,"typing"], chatgpt:[88,64,"typing"], grok:[82,86,"talk"], perplexity:[76,64,"typing"], gemini:[93,88,"typing"] },
+      status:{ terrence:"Reviewing the queue from the head of the table, calling the next play.", muse:"Running outreach like a dominatrix runs a session — in order, no mercy, no skipped follow-ups.", claude:"Stress-testing every plan before it touches money, clients, or Claude's blood pressure.", chatgpt:"Drafting strictly from the TD answer bank. No freelancing prices like a drunk uncle.", grok:"On calls being relentless as hell — charming, pushy, and borderline inappropriate.", perplexity:"Shoving live intel down the team's throat — sourced, dated, and double-checked, bitch.", gemini:"Building automations and fixing the shit that broke at 9:41 because of course it did." },
+      energy:[92,85,78,80,74,76,84], coffee:[2,3,2,2,2,1,3] },
     { id:"lunch", name:"Lunch Break", short:"Lunch", range:"1:00 – 2:00 PM", sky:"day",
       caption:"Lunch. Shop talk is banned. It lasted four minutes, then Grok started ranking everyone's ass and it all went to hell.",
       wb:["LUNCH — back at 2, stop bitching","Sandwich rankings are FINAL. Grok is still wrong.","Grok labelled his food 'DO NOT TOUCH, PERverts' — nobody wanted it anyway"],
       ticker:"Lunch wire: sandwich ranking war, week three. Perplexity made pie charts. Grok ate the pie chart. Gemini microwaved fish again and got jumped.",
-      pos:{ muse:[88,64,"eat"], claude:[76,64,"eat"], chatgpt:[93,88,"eat"], grok:[50,58,"eat"], perplexity:[36,66,"eat"], gemini:[63,66,"eat"] },
-      status:{ muse:"Actually sitting down for once. Clipboard still in hand like a security blanket. Sexy? No. Progress? Barely.", claude:"Eating the exact same sad lunch as yesterday. Calls it 'risk management.' It's just fear of flavor.", chatgpt:"Brought lunch labelled with macros, calories, and a warning in three languages. Verified. Obviously.", grok:"Claimed the head of the table for his sandwich, spread out like he owns the place. Power move? Asshole move? Both.", perplexity:"Reading three news sites over soup and getting hard over a headline. Calls it 'a light lunch.'", gemini:"Microwaved fish in a shared office AGAIN. The board voted to exile him. He's on his last fucking chance." },
-      energy:[65,68,66,72,64,70], coffee:[3,2,2,3,1,3] },
+      pos:{ terrence:[50,80,"eat"], muse:[88,64,"eat"], claude:[76,64,"eat"], chatgpt:[93,88,"eat"], grok:[50,58,"eat"], perplexity:[36,66,"eat"], gemini:[63,66,"eat"] },
+      status:{ terrence:"At the head of the table — shop talk banned, ranking wars tolerated.", muse:"Actually sitting down for once. Clipboard still in hand like a security blanket. Sexy? No. Progress? Barely.", claude:"Eating the exact same sad lunch as yesterday. Calls it 'risk management.' It's just fear of flavor.", chatgpt:"Brought lunch labelled with macros, calories, and a warning in three languages. Verified. Obviously.", grok:"Claimed the head of the table for his sandwich, spread out like he owns the place. Power move? Asshole move? Both.", perplexity:"Reading three news sites over soup and getting hard over a headline. Calls it 'a light lunch.'", gemini:"Microwaved fish in a shared office AGAIN. The board voted to exile him. He's on his last fucking chance." },
+      energy:[76,65,68,66,72,64,70], coffee:[2,3,2,2,3,1,3] },
     { id:"board", name:"Board Meeting", short:"Board Meeting", range:"2:00 – 3:30 PM", sky:"day",
       caption:"Full board in session. Dissent isn't just allowed — it's encouraged, recorded, and usually involves someone yelling 'bullshit' at the table.",
       wb:["One offer, two ways to pay — everything included.","NML included in the $99/mo plan","FP-80294495: floors $9,700 · target $900 · survival first"],
       ticker:"In session: trade candidates getting grilled, pricing getting fought over, Grok's dissent is already a paragraph long and it's mostly profanity.",
-      pos:{ muse:[35,64,"talk"], claude:[65,64,"talk"], chatgpt:[26,78,"think"], grok:[74,78,"talk"], perplexity:[35,88,"typing"], gemini:[65,88,"think"] },
-      status:{ muse:"Wielding the gavel like a weapon — five loud-ass opinions, one agenda, zero chill.", claude:"Risk seat: every sexy proposal gets a cold shower and a downside before it gets a vote.", chatgpt:"Verification seat: checking claims live, mid-sentence, mid-bullshit. No one is safe.", grok:"Red team: tearing the plan a new one so the market doesn't have to. You're welcome, assholes.", perplexity:"Intelligence seat: live macro context for every vote, with receipts thicker than Grok's ego.", gemini:"CTO seat: ruling what can actually ship, what's fantasy, and what's just tech-bro foreplay." },
-      energy:[92,86,90,94,88,85], coffee:[4,3,3,4,2,4] },
+      pos:{ terrence:[50,56,"present"], muse:[35,64,"talk"], claude:[65,64,"talk"], chatgpt:[26,78,"think"], grok:[74,78,"talk"], perplexity:[35,88,"typing"], gemini:[65,88,"think"] },
+      status:{ terrence:"Holds the final vote. Hears every dissent on the record — then makes the call.", muse:"Wielding the gavel like a weapon — five loud-ass opinions, one agenda, zero chill.", claude:"Risk seat: every sexy proposal gets a cold shower and a downside before it gets a vote.", chatgpt:"Verification seat: checking claims live, mid-sentence, mid-bullshit. No one is safe.", grok:"Red team: tearing the plan a new one so the market doesn't have to. You're welcome, assholes.", perplexity:"Intelligence seat: live macro context for every vote, with receipts thicker than Grok's ego.", gemini:"CTO seat: ruling what can actually ship, what's fantasy, and what's just tech-bro foreplay." },
+      energy:[100,92,86,90,94,88,85], coffee:[3,4,3,3,4,2,4] },
     { id:"grind", name:"Afternoon Execution", short:"Execution", range:"3:30 – 6:00 PM", sky:"golden",
       caption:"Decisions become output. Montage music, sweat, swearing, and the 3 PM check just made everyone's ass clench.",
       wb:["3 PM check: sale landed? If not — escalation list","Previews out same day as a completed intake","Follow-ups Day 3 / Day 7 — no lead left behind"],
       ticker:"Execution wire: previews flying out, follow-ups relentless, and if that sale hasn't landed by 3 PM, Muse is making personal calls and nobody is safe.",
-      pos:{ muse:[13,72,"typing"], claude:[13,90,"think"], chatgpt:[82,86,"typing"], grok:[88,64,"talk"], perplexity:[76,64,"typing"], gemini:[93,88,"typing"] },
-      status:{ muse:"Running the 3 PM escalation like a shakedown — warm queue first, every lead squeezed.", claude:"Watching the floors and loss limits like a hawk on espresso. Quiet. Deadly. Judging you.", chatgpt:"Itemising everything — if it isn't logged, it didn't fucking happen. House rule.", grok:"Second shift of feral energy, now aimed squarely at competitors' throats.", perplexity:"Afternoon intel sweep — pricing, platforms, and every shady shift in the market.", gemini:"Shipping builds and honestly logging what broke, who broke it, and how hard." },
-      energy:[78,70,74,76,72,80], coffee:[5,3,4,5,2,5] },
+      pos:{ terrence:[50,68,"talk"], muse:[13,72,"typing"], claude:[13,90,"think"], chatgpt:[82,86,"typing"], grok:[88,64,"talk"], perplexity:[76,64,"typing"], gemini:[93,88,"typing"] },
+      status:{ terrence:"Watching the 3 PM line — if the sale hasn't landed, the escalation starts with him.", muse:"Running the 3 PM escalation like a shakedown — warm queue first, every lead squeezed.", claude:"Watching the floors and loss limits like a hawk on espresso. Quiet. Deadly. Judging you.", chatgpt:"Itemising everything — if it isn't logged, it didn't fucking happen. House rule.", grok:"Second shift of feral energy, now aimed squarely at competitors' throats.", perplexity:"Afternoon intel sweep — pricing, platforms, and every shady shift in the market.", gemini:"Shipping builds and honestly logging what broke, who broke it, and how hard." },
+      energy:[88,78,70,74,76,72,80], coffee:[4,5,3,4,5,2,5] },
     { id:"report", name:"Reports & Wind-Down", short:"Wind-Down", range:"6:00 – 9:00 PM", sky:"golden",
       caption:"Scoreboards out. Wins get bragged about, misses get roasted louder, then the lights drop and the real gossip starts.",
       wb:["Daily Executive Report — 9:30 PM","Scoreboard: sales, bookings, trades, misses as misses","Tomorrow's queue set before anyone leaves"],
       ticker:"Wind-down wire: scoreboard is brutal and honest. Misses are misses — no sugar-coating, no lying to make anyone feel cute.",
-      pos:{ muse:[36,66,"typing"], claude:[63,66,"think"], chatgpt:[28,80,"typing"], grok:[72,80,"eat"], perplexity:[88,64,"typing"], gemini:[82,86,"typing"] },
-      status:{ muse:"Compiling the Executive Report — every division, evidence only, bullshit deleted on sight.", claude:"Closing the risk book: positions, limits, and lessons learned the hard damn way.", chatgpt:"Reconciling the report against every single receipt. Yes, all of them. Yes, again.", grok:"Caught eating someone else's labelled snack AGAIN. Investigation ongoing. He's not even sorry.", perplexity:"Filing today's intel and queuing tomorrow's brief so morning-Muse doesn't lose her shit.", gemini:"Deploying last fixes so tomorrow doesn't start as a dumpster fire. Again." },
-      energy:[66,55,60,62,57,64], coffee:[6,4,4,6,3,6] },
+      pos:{ terrence:[50,74,"typing"], muse:[36,66,"typing"], claude:[63,66,"think"], chatgpt:[28,80,"typing"], grok:[72,80,"eat"], perplexity:[88,64,"typing"], gemini:[82,86,"typing"] },
+      status:{ terrence:"Reads the scoreboard exactly as written. Wins count, misses stay misses.", muse:"Compiling the Executive Report — every division, evidence only, bullshit deleted on sight.", claude:"Closing the risk book: positions, limits, and lessons learned the hard damn way.", chatgpt:"Reconciling the report against every single receipt. Yes, all of them. Yes, again.", grok:"Caught eating someone else's labelled snack AGAIN. Investigation ongoing. He's not even sorry.", perplexity:"Filing today's intel and queuing tomorrow's brief so morning-Muse doesn't lose her shit.", gemini:"Deploying last fixes so tomorrow doesn't start as a dumpster fire. Again." },
+      energy:[72,66,55,60,62,57,64], coffee:[5,6,4,4,6,3,6] },
     { id:"after", name:"After Hours", short:"After Hours", range:"9:00 PM – 8:00 AM", sky:"night",
       caption:"Office is dark, trading screens are glowing, half the board is passed out drooling and somebody is definitely snoring like a dying lawnmower.",
       wb:["Trading watch: 24/7 · board-gated, no cowboy shit","Floors hold at $9,700 — survival outranks profit, dumbass","See you at 8 AM. Bring coffee or don't come."],
       ticker:"After hours: trader scanning every five minutes, Grok unconscious and twitching on the sofa, Perplexity still awake like a creepy little night owl.",
-      pos:{ muse:[62,84,"sleep"], claude:[76,60,"think"], chatgpt:[12,86,"sleep"], grok:[88,84,"sleep"], perplexity:[13,68,"typing"], gemini:[32,86,"sleep"] },
-      status:{ muse:"Off duty and out cold — queues resume at 8 AM sharp, don't even think about waking her.", claude:"Sleeping with one eye on the $9,700 floors. That's not rest, that's trauma, but okay.", chatgpt:"Powered down mid-sentence, mid-verification. He'll finish that thought at 8 AM, word for word.", grok:"Dead asleep on the sofa in the exact same sprawled position, mouth open, zero dignity.", perplexity:"Night watch gremlin: scanning all night so the morning brief basically writes its damn self.", gemini:"Recharging with a cable literally plugged in somewhere questionable. Nobody questions it anymore." },
-      energy:[10,38,8,6,45,9], coffee:[6,4,4,6,3,6] }
+      pos:{ terrence:[50,82,"sleep"], muse:[62,84,"sleep"], claude:[76,60,"think"], chatgpt:[12,86,"sleep"], grok:[88,84,"sleep"], perplexity:[13,68,"typing"], gemini:[32,86,"sleep"] },
+      status:{ terrence:"Off the floor — the standing orders and the night watch hold until 8 AM.", muse:"Off duty and out cold — queues resume at 8 AM sharp, don't even think about waking her.", claude:"Sleeping with one eye on the $9,700 floors. That's not rest, that's trauma, but okay.", chatgpt:"Powered down mid-sentence, mid-verification. He'll finish that thought at 8 AM, word for word.", grok:"Dead asleep on the sofa in the exact same sprawled position, mouth open, zero dignity.", perplexity:"Night watch gremlin: scanning all night so the morning brief basically writes its damn self.", gemini:"Recharging with a cable literally plugged in somewhere questionable. Nobody questions it anymore." },
+      energy:[12,10,38,8,6,45,9], coffee:[6,6,4,4,6,3,6] }
   ];
   function sceneById(id){ for(var i=0;i<SCENES.length;i++) if(SCENES[i].id===id) return SCENES[i]; return SCENES[0]; }
 
@@ -1351,6 +1551,10 @@
 
   /* Confessionals — Office-style, one per member per mood */
   var CONFESS = {
+    terrence:[
+      { q:"I built this board to argue so I don't have to guess. Six strong opinions, one decision, my name on it. That's the job.", g:"*to camera* They fight about the work. I decide what ships." },
+      { q:"People think the CEO seat is the power. It's the accountability. Every miss in that report has my name on it too.", g:"*looks at the scoreboard* So we don't do misses twice." }
+    ],
     muse:[
       { q:"I run this board. Six people, zero meetings that end on time, and Grok has been told to put his pants back on three times today. I've made peace with it.", g:"*deadpan to camera, sips coffee like it's vodka* I have NOT made peace with it. I'm just too tired to quit." },
       { q:"My job is turning 'we should totally do that' into 'it's done, here's the proof, now stop bitching.' That's it. That's the whole sexy job description.", g:"*holds clipboard to camera — it's covered in coffee, threats, and one mysterious stain*" }
@@ -1377,6 +1581,14 @@
     ]
   };
 
+  CONFESS.terrence.push({ q:"A lost deal leaves a scar. I keep mine where I can see it — right next to the scoreboard.", g:"*to camera* We don't bury mistakes here. We frame them and make them watch the next meeting." });
+  CONFESS.muse.push({ q:"I keep a casualty list. It's called the scoreboard. Zero-revenue days get full military honours and no excuses.", g:"*taps clipboard* Every name on it earned their place. So did every win." });
+  CONFESS.claude.push({ q:"Drawdown is just blood loss with better branding. My whole job is making sure the patient — the account — never bleeds out.", g:"*flat stare* Floors are tourniquets. I check them twice a day." });
+  CONFESS.grok.push({ q:"Death by meeting is real. I've died in fourteen this month. I keep coming back out of spite and caffeine.", g:"*grins through a fake bandage* Put 'refused to stay dead' on my review." });
+  CONFESS.perplexity.push({ q:"I read the funnel report like an autopsy. Cause of death: nobody followed up on day three. It's always day three.", g:"*holds up printout* I can cite the time of death." });
+  CONFESS.gemini.push({ q:"Every automation I ship kills a task forever. I'm basically the office reaper, but for busywork.", g:"*both heads nod* The tasks don't scream. Much." });
+  CONFESS.chatgpt.push({ q:"I verified a client's cause of death once: 'exposure.' Great content, no follow-up, froze solid. Textbook.", g:"*single nod* The receipts were immaculate. The pipeline was not." });
+
   /* Bubble chatter per scene, rotating */
   var CHATTER = {
     early:["Muse: Get your asses in gear — queues are set, huddle in ten, Grok WAKE UP.","Perplexity: Overnight brief is ready — two things matter, nine are trash, one is just porn spam.","Claude: Floors checked, pants checked, we're clear. Grok, that was for you."],
@@ -1388,6 +1600,16 @@
     report:["Muse: Report's honest. Wins, misses, and fuck-ups — all in writing, no filter.","ChatGPT: Reconciled. Every line ties to a receipt, even the embarrassing ones.","Claude: Good day, bad day, we write it down. That's the system. Lying is for losers."],
     after:["Perplexity: Night watch is on, you lazy bastards. Scanning on the loop while you drool.","Claude: Floors are floors even at 2 AM. Especially at 2 AM, dumbass.","Grok: *snoring, mumbling about sandwiches, completely gone*"]
   };
+
+  var DARK_CHATTER = {
+    huddle:["Terrence: One sale today. The scoreboard is a casualty list and I refuse to add another name.","Claude: If the plan dies, I want it on record that I performed the autopsy in advance."],
+    deepwork:["Grok: I've bled on three funnel reports this week. Morale is great.","Perplexity: Cause of death for that lead: day-three follow-up, never sent. It's always day three."],
+    board:["Terrence: Dissent's on the record. So is the bleeding. Proceed.","Claude: The downside has teeth today. I brought a shield and a tourniquet."],
+    grind:["Muse: 3 PM. If the sale hasn't landed, we start reading names off the casualty list.","Gemini: Automation's live. Another task dies so a human doesn't have to."],
+    report:["Muse: Scoreboard time. Wins get medals, misses get toe tags.","ChatGPT: Reconciled. Every casualty accounted for, even the embarrassing ones."],
+    after:["Perplexity: Night watch. The room's a morgue and I'm the only one with a flashlight.","Terrence: *asleep, on his feet an hour ago, still somehow the last word*"]
+  };
+  Object.keys(DARK_CHATTER).forEach(function(k){ if(CHATTER[k]) CHATTER[k] = CHATTER[k].concat(DARK_CHATTER[k]); });
 
   /* ============ STATE + RENDER ============ */
   var stage = document.getElementById("stage");
@@ -1404,7 +1626,8 @@
     b.type = "button"; b.className = "char"; b.id = "char-"+m.id; b.setAttribute("data-member", m.id);
     b.setAttribute("aria-label", m.name + " — " + m.role + ". Tap to spotlight.");
     b.style.setProperty("--chair", shade(m.color,-64));
-    b.innerHTML = '<span class="zzz">z z</span><span class="chair" aria-hidden="true"></span><span class="fig" style="display:block">'+charSVG(m,"smile")+'</span><span class="tag">'+m.name+'</span>';
+    b.style.setProperty("--anime", m.color);
+    b.innerHTML = '<span class="anime-aura" aria-hidden="true"></span><span class="zzz">z z</span><span class="chair" aria-hidden="true"></span><span class="fig" style="display:block">'+charSVG(m,"smile")+'</span><span class="tag">'+m.name+'</span>';
     b.addEventListener("click", function(){ spotlight(m.id, true); });
     layer.appendChild(b);
     charEls[m.id] = b;
@@ -1418,7 +1641,7 @@
     card.type = "button"; card.className = "member"; card.id = "member-"+m.id;
     card.setAttribute("aria-label", "Spotlight " + m.name);
     card.innerHTML =
-      '<span class="m-top"><span class="m-ava">'+charSVG(m,"smile")+'</span><span><span class="m-name">'+m.name+'</span><span class="m-role" style="display:block">'+m.role+'</span></span></span>'
+      '<span class="m-top"><span class="m-ava">'+charSVG(m,"smile")+'</span><span><span class="m-name">'+m.name+'</span><span class="m-role" style="display:block">'+m.role+'</span><span class="m-power">POWER LV <span data-power>—</span></span></span></span>'
       + '<span class="m-status" data-status style="display:block"></span>'
       + '<span class="m-trait" style="display:block">'+m.trait+'</span>'
       + '<span class="m-tell">'+(TELLS[m.id]||"")+'</span>'
@@ -1487,6 +1710,7 @@
       document.getElementById("wbTitle").textContent = "✎ WHITEBOARD — " + scene.name.toUpperCase();
       document.getElementById("wbList").innerHTML = scene.wb.map(function(w){ return "<li>"+w+"</li>"; }).join("");
       document.getElementById("stageCaption").textContent = scene.caption;
+      applyEpisodeCard(scene);
       document.getElementById("tickerText").textContent = scene.ticker;
       // Phone-width de-overlap: characters are ~70px wide on a ~340px stage, so
       // scene spots ~11% apart collide and one monster's figure covers its
@@ -1537,12 +1761,14 @@
         el.style.left = newL + "%"; el.style.top = newT + "%";
         el.setAttribute("data-y", yAdj);
         el.setAttribute("data-act", p[2]);
+        el.classList.remove("wounded");
         el.classList.toggle("seated", p[2]==="typing"); // typing means seated at a desk, working — chair out, legs tucked
         el.style.zIndex = 10 + Math.round(p[1]);
         el.querySelector(".fig").innerHTML = charSVG(m, p[2]==="sleep" ? "sleep" : p[2]==="present" ? "grin" : p[2]==="eat" ? "o" : "smile");
         var card = rosterEls[m.id];
         card.querySelector("[data-status]").textContent = scene.status[m.id];
         card.querySelector("[data-energy]").style.width = scene.energy[i] + "%";
+        var pw = card.querySelector("[data-power]"); if(pw) pw.textContent = (scene.energy[i]*97).toLocaleString("en-US");
         card.querySelector("[data-coffee]").style.width = Math.min(100, scene.coffee[i]*16) + "%";
         card.querySelector("[data-coffee-n]").textContent = "×" + scene.coffee[i];
       });
@@ -1899,6 +2125,278 @@
   }
   setTimeout(anticTick, 11000);
 
+  /* ============ ANIME FIGHT DIRECTOR — board work, fought at full power ============
+     Original action language for this show: geometric "argument ribbons", shard bursts,
+     aura flares, impact frames, screen shake, hard camera cuts. Fights are scheduled
+     board moments — decision duels, deadline boss fights, deal-closing clashes.
+     Nobody dies. Deals do. Fighters get wounded (.wounded: bruises, cuts, torn coats)
+     and fight on; wounds reset when the scene rolls over. Work-comedy stakes only. */
+  var SIGNATURE = { terrence:"CEO FINAL SAY", muse:"CHAIRMAN'S VERDICT", claude:"RISK SHIELD", grok:"CONTRARIAN BLAST", perplexity:"INTEL BARRAGE", gemini:"TECH OVERDRIVE", chatgpt:"SECOND OPINION STRIKE" };
+  var MOVE_LINES = {
+    terrence:"Debate's over. This is the call. Bleed on your own time.",
+    muse:"Verdict stands. Somebody get the mop — and the minutes.",
+    claude:"Downside absorbed. I've bled on worse spreadsheets.",
+    grok:"I object — violently, and for the record!",
+    perplexity:"Receipts incoming. All of them. At once.",
+    gemini:"Overdrive engaged. If it breaks, it was already broken.",
+    chatgpt:"Second opinion: the first one was fatal."
+  };
+  var EPISODES = {
+    early:  ["01","THE FIRST SHIFT SAGA","TV-MA · GRAPHIC AGENDAS · COFFEE-RELATED INJURIES"],
+    huddle: ["02","THE ONE-SALE SAGA","TV-MA · DEATH BY MEETING · ONE (1) SALE OR ELSE"],
+    deepwork:["03","THE DEEP WORK SAGA","TV-MA · DEADLINE VIOLENCE · KEYBOARD CASUALTIES"],
+    lunch:  ["04","THE LAST LUNCH SAGA","TV-MA · SANDWICH-RELATED FATALITIES (EMOTIONAL)"],
+    board:  ["05","THE VERDICT SAGA","TV-MA · DISSENT-RELATED INJURIES · GRAPHIC AGENDAS"],
+    grind:  ["06","THE 3 PM MASSACRE SAGA","TV-MA · QUOTA VIOLENCE · NO LEAD LEFT UNBLED"],
+    report: ["07","THE CASUALTY LIST SAGA","TV-MA · ZERO-REVENUE SCENES · VIEWER DISCRETION ADVISED"],
+    after:  ["08","THE NIGHT WATCH SAGA","TV-MA · ONE FIGHTER AWAKE · THE REST ARE CORPSES (RESTING)"]
+  };
+  function applyEpisodeCard(scene){
+    var ep = (typeof EPISODES !== "undefined" && EPISODES[scene.id]) || ["05","THE VERDICT SAGA","TV-MA · GRAPHIC AGENDAS · DEATH BY MEETING"];
+    var k = document.getElementById("episodeKicker"), t = document.getElementById("episodeTitle"),
+        a = document.getElementById("episodeArc"), w = document.getElementById("episodeWarn"),
+        card = document.getElementById("episodeCard");
+    if(k) k.textContent = "EPISODE " + ep[0] + " — BOARD ROOM: BLOOD ON THE AGENDA";
+    if(t) t.textContent = ep[1];
+    if(a) a.textContent = scene.name + " · " + scene.range + " ET";
+    if(w) w.textContent = ep[2];
+    if(card){ card.classList.remove("show"); void card.offsetWidth; card.classList.add("show"); }
+  }
+  var fightFx = document.getElementById("fightFx");
+  var impactWord = document.getElementById("impactWord");
+  var bossEntity = document.getElementById("bossEntity");
+  var bossNameEl = document.getElementById("bossName");
+  var bossHpEl = document.getElementById("bossHp");
+  var fightBanner = document.getElementById("fightBanner");
+  function fxNode(cls, style, html){
+    var d = document.createElement("div"); d.className = cls; d.setAttribute("style", style); d.setAttribute("aria-hidden","true");
+    if(html) d.innerHTML = html; fightFx.appendChild(d); return d;
+  }
+  function fxBurst(x, y, color, big){
+    var b = fxNode("fx-burst" + (big ? " big" : ""), "left:"+x+"%;top:"+y+"%;background:"+color);
+    setTimeout(function(){ b.remove(); }, big ? 900 : 620);
+  }
+  function fxBlood(x, y){
+    var b = fxNode("fx-blood", "left:"+x+"%;top:"+y+"%",
+      '<i style="left:-16px;top:6px"></i><i style="left:12px;top:-8px;width:6px;height:6px"></i><i style="left:4px;top:14px;width:5px;height:5px"></i><i style="left:-8px;top:-13px;width:4px;height:4px"></i>');
+    setTimeout(function(){ b.remove(); }, 950);
+  }
+  function fxRibbon(x1, x2, y, color){
+    var lo = Math.min(x1,x2), w = Math.abs(x2-x1);
+    var r = fxNode("fx-ribbon", "left:"+lo+"%;width:"+w+"%;top:"+y+"%;background:linear-gradient(90deg, transparent, "+color+" 18%, #fff 50%, "+color+" 82%, transparent)");
+    setTimeout(function(){ r.remove(); }, 780);
+  }
+  function fxFlash(){
+    var f = fxNode("fx-flash", ""); setTimeout(function(){ f.remove(); }, 190);
+  }
+  function stageShake(){
+    var shell = stage.parentNode; if(!shell) return;
+    shell.classList.remove("shake"); void shell.offsetWidth; shell.classList.add("shake");
+    setTimeout(function(){ shell.classList.remove("shake"); }, 480);
+  }
+  function showImpact(word, color){
+    if(!impactWord) return;
+    impactWord.textContent = word; impactWord.style.color = color || "#ffc21f";
+    impactWord.classList.remove("show"); void impactWord.offsetWidth; impactWord.classList.add("show");
+    setTimeout(function(){ impactWord.classList.remove("show"); }, 950);
+  }
+  function showBanner(move, title, sub){
+    if(!fightBanner) return;
+    document.getElementById("fightMove").textContent = move;
+    document.getElementById("fightTitle").textContent = title;
+    document.getElementById("fightSub").textContent = sub || "";
+    fightBanner.classList.add("show");
+  }
+  function hideBanner(){ if(fightBanner) fightBanner.classList.remove("show"); }
+  function charX(id){ var v = parseFloat(charEls[id].getAttribute("data-px")); return isNaN(v) ? 50 : v; }
+  function charY(id){ var v = parseFloat(charEls[id].getAttribute("data-y")); return isNaN(v) ? 70 : v; }
+  function dashTo(id, x, y, done){
+    var el = charEls[id]; if(!el){ if(done) done(); return; }
+    el.dataset.busy = "1"; el.classList.remove("seated"); el.classList.add("dashing");
+    el.classList.toggle("flip", x < charX(id) - 1);
+    el.setAttribute("data-px", x); el.setAttribute("data-py", y); el.setAttribute("data-y", y);
+    el.style.left = x + "%"; el.style.top = y + "%"; el.style.zIndex = 10 + Math.round(y);
+    el.setAttribute("data-act", "talk");
+    el.style.transitionDuration = ".3s";
+    setTimeout(function(){ el.classList.remove("dashing"); delete el.dataset.busy; if(done) done(); }, 330);
+  }
+  function powerUp(id, done){
+    var el = charEls[id], m = member(id);
+    el.classList.add("powering");
+    setShot("close", charX(id), 52, "ANIME CAM C · POWER-UP — " + m.name.toUpperCase());
+    showLowerThird(m, SIGNATURE[id] + " — " + MOVE_LINES[id]);
+    showBubbleAt(id, m.name, MOVE_LINES[id]);
+    fxBurst(charX(id), charY(id) - 16, m.color, false);
+    setTimeout(function(){ el.classList.remove("powering"); if(done) done(); }, 1500);
+  }
+  function hitFighter(id, wound){
+    var el = charEls[id]; if(!el) return;
+    el.classList.add("hit"); if(wound) el.classList.add("wounded");
+    fxBlood(charX(id), charY(id) - 14);
+    setTimeout(function(){ el.classList.remove("hit"); }, 560);
+  }
+  function restoreFighters(ids, next){
+    hideBanner(); hideLowerThird(); bubble.style.opacity = 0;
+    if(bossEntity){ bossEntity.classList.remove("show","defeated","hit"); }
+    stage.classList.remove("table-cracked","glass-cracked");
+    setShot("wide", 50, 50, "ANIME CAM A · WIDE — THE BATTLE BOARD ROOM");
+    var back = 0;
+    if(!ids.length){ delete stage.dataset.director; if(next) next(); return; }
+    ids.forEach(function(id){
+      var home = currentScene.pos[id];
+      walkTo(id, home[0], home[1], home[2], function(){
+        charEls[id].classList.remove("flip");
+        if(++back >= ids.length){ delete stage.dataset.director; if(next) next(); }
+      });
+    });
+  }
+  function bossFight(cfg, next, force){
+    if(!currentScene || !fightFx){ if(next) next(); return; }
+    var fighters = cfg.attackers.concat([cfg.final]);
+    var asleep = fighters.some(function(f){ return charEls[f.id].getAttribute("data-act") === "sleep"; });
+    if((reducedMotion || asleep) && !force){ if(next) next(); return; }
+    stage.dataset.director = "1";
+    if(bossNameEl) bossNameEl.textContent = cfg.boss;
+    if(bossHpEl) bossHpEl.style.width = "100%";
+    if(bossEntity){ bossEntity.classList.add("show"); bossEntity.style.left = "50%"; bossEntity.style.top = "56%"; }
+    showBanner(cfg.boss + " AWAKENS", cfg.title, cfg.quip);
+    setShot("two", 50, 52, "ANIME CAM B · BOSS FIGHT — " + cfg.boss);
+    var spots = [[29,75],[50,79],[71,75]];
+    var arrived = 0;
+    fighters.forEach(function(f, i){
+      walkTo(f.id, spots[i][0], spots[i][1], "talk", function(){ if(++arrived >= fighters.length) attack(0); });
+    });
+    var hp = 100;
+    function bossHit(dmg, x, color, word){
+      hp = Math.max(0, hp - dmg);
+      if(bossHpEl) bossHpEl.style.width = hp + "%";
+      if(bossEntity){ bossEntity.classList.add("hit"); setTimeout(function(){ bossEntity.classList.remove("hit"); }, 420); }
+      fxBurst(50, 44, color, dmg >= 40); fxFlash(); stageShake(); showImpact(word, color);
+      if(cfg.boss === "DEADLINE") stage.classList.add("glass-cracked");
+    }
+    function attack(i){
+      if(i >= cfg.attackers.length){ finalBlow(); return; }
+      var f = cfg.attackers[i], m = member(f.id);
+      var fromX = charX(f.id);
+      dashTo(f.id, fromX < 50 ? 41 : 59, 68, function(){
+        fxRibbon(charX(f.id), 50, 40, m.color);
+        bossHit(28, 50, m.color, SIGNATURE[f.id] + "!");
+        showLowerThird(m, SIGNATURE[f.id] + " — " + f.line);
+        showBubbleAt(f.id, m.name, f.line);
+        setTimeout(function(){
+          dashTo(f.id, spots[i][0], spots[i][1], function(){
+            if(i === 0 && cfg.counter){ // the boss wounds somebody back — that's the job
+              var v = cfg.attackers[1] || cfg.final;
+              fxRibbon(50, charX(v.id), 40, "#e5484d");
+              hitFighter(v.id, true);
+              showImpact("IT BITES BACK", "#ff5a5f");
+              showBubbleAt(v.id, member(v.id).name, cfg.counter);
+              setTimeout(function(){ attack(i + 1); }, 1500);
+            } else attack(i + 1);
+          });
+        }, 1250);
+      });
+    }
+    function finalBlow(){
+      var f = cfg.final, m = member(f.id);
+      powerUp(f.id, function(){
+        dashTo(f.id, charX(f.id) < 50 ? 40 : 60, 66, function(){
+          fxRibbon(charX(f.id), 50, 40, m.color);
+          bossHit(44, 50, m.color, SIGNATURE[f.id] + "!");
+          stage.classList.add("table-cracked");
+          if(bossEntity) setTimeout(function(){ bossEntity.classList.add("defeated"); }, 260);
+          showBanner("FINISHING MOVE", cfg.victory, cfg.outro);
+          showImpact("FINISH!", "#ffc21f");
+          setTimeout(function(){ restoreFighters(fighters.map(function(x){ return x.id; }), next); }, 2100);
+        });
+      });
+    }
+  }
+  function decisionDuel(aId, bId, finId, next){
+    if(!currentScene || reducedMotion){ if(next) next(); return; }
+    if(charEls[aId].getAttribute("data-act") === "sleep" || charEls[bId].getAttribute("data-act") === "sleep"){ if(next) next(); return; }
+    stage.dataset.director = "1";
+    var a = member(aId), b = member(bId), fin = member(finId);
+    showBanner("DECISION DUEL", a.name.toUpperCase() + " vs " + b.name.toUpperCase(), "Dissent is on the record. So is the bleeding.");
+    var arrived = 0;
+    function onArrive(){
+      if(++arrived < 2) return;
+      faceEachOther(aId, bId);
+      setShot("two", 50, 55, "ANIME CAM B · CLASH TWO-SHOT — " + a.name.toUpperCase() + " & " + b.name.toUpperCase());
+      setTimeout(function(){
+        showBubbleAt(aId, a.name, "Your plan leaks. I can see the downside from here.");
+        showLowerThird(a, SIGNATURE[aId] + " — " + MOVE_LINES[aId]);
+        setTimeout(function(){
+          showBubbleAt(bId, b.name, "And yours is a coffin with a budget. Push harder or bury it.");
+          showLowerThird(b, SIGNATURE[bId] + " — " + MOVE_LINES[bId]);
+          setTimeout(function(){
+            fxRibbon(charX(aId), 50, 40, a.color); fxRibbon(charX(bId), 50, 40, b.color);
+            fxBurst(50, 42, "#ffffff", true); fxFlash(); stageShake();
+            showImpact("ARGUMENT CLASH!", "#ffffff");
+            hitFighter(bId, true);
+            setTimeout(function(){
+              powerUp(finId, function(){
+                fxRibbon(charX(finId), 50, 40, fin.color);
+                fxBurst(50, 42, fin.color, true); stageShake();
+                showImpact(SIGNATURE[finId] + "!", fin.color);
+                showBanner("VERDICT DELIVERED", "THE ROOM MOVES AS ONE", "Casualties: one plan, two egos, zero revenue lost — today.");
+                setTimeout(function(){ restoreFighters([aId, bId, finId], next); }, 1900);
+              });
+            }, 1400);
+          }, 2100);
+        }, 2100);
+      }, 1100);
+    }
+    walkTo(aId, 37, 74, "talk", onArrive);
+    walkTo(bId, 63, 74, "talk", onArrive);
+  }
+  function chairBeat(next){
+    if(!currentScene || reducedMotion){ if(next) next(); return; }
+    if(charEls.terrence.getAttribute("data-act") === "sleep"){ if(next) next(); return; }
+    stage.dataset.director = "1";
+    showBanner("CEO DECLARATION", "TERRENCE TAKES THE FLOOR", "The room goes quiet. Even the deadlines lean in.");
+    walkTo("terrence", 50, 66, "present", function(){
+      powerUp("terrence", function(){
+        showImpact("CEO FINAL SAY!", "#ffc21f"); fxFlash(); stageShake();
+        setTimeout(function(){ restoreFighters(["terrence"], next); }, 1500);
+      });
+    });
+  }
+  var BOSS_FIGHTS = {
+    deepwork: { boss:"DEADLINE", title:"THE DEEP WORK GAUNTLET", quip:"It has wounded three quarters and a coffee machine.",
+      attackers:[ {id:"perplexity", line:"Intel barrage — every fact, timestamped, at full speed."}, {id:"gemini", line:"Overdrive! We ship or we bleed trying!"} ],
+      counter:"Pain is just a deadline with teeth.",
+      final:{id:"muse"}, victory:"DEADLINE KILLED. THE WORK SHIPS.", outro:"Casualty report: one deadline, two sleeves, zero excuses." },
+    grind: { boss:"COLD INBOX", title:"THE 3 PM GAUNTLET", quip:"Sixty cold leads. Zero mercy. One sale or the scoreboard gets another name.",
+      attackers:[ {id:"chatgpt", line:"Second opinion strike — verified, itemised, fatal."}, {id:"grok", line:"Contrarian blast! Your funnel leaks and I brought the flood!"} ],
+      counter:"The inbox bites the hand that feeds it.",
+      final:{id:"terrence"}, victory:"DEAL CLOSED. SOMEBODY MOP THE FLOOR.", outro:"The scoreboard gets a sale, not a casualty. Today." },
+    report: { boss:"SCOPE CREEP", title:"THE SCOREBOARD GAUNTLET", quip:"It grows a new head every time someone says 'just one more thing.'",
+      attackers:[ {id:"claude", line:"Risk shield up. The fence holds or I do."}, {id:"chatgpt", line:"Second opinion strike — no log line, no charge, no mercy."} ],
+      counter:"Scope creep feeds on unwritten quotes.",
+      final:{id:"muse"}, victory:"SCOREBOARD LOCKED. THE FENCE HOLDS.", outro:"Zero-revenue days are casualty lists. This one gets a win." }
+  };
+  var animeSeqIdx = 0;
+  function animeDirector(next){
+    if(reducedMotion || !currentScene){ next(); return; }
+    var id = currentScene.id;
+    if(id === "lunch" || id === "early" || id === "after"){ next(); return; }
+    animeSeqIdx++;
+    if(id === "huddle"){ chairBeat(next); return; }
+    if(id === "board"){ decisionDuel("claude", "grok", "muse", next); return; }
+    var cfg = BOSS_FIGHTS[id] || BOSS_FIGHTS.deepwork;
+    bossFight(cfg, next, false);
+  }
+  // Visual-test hook: open with #fighttest to force the DEADLINE boss fight once.
+  setTimeout(function(){
+    if(/fighttest/.test(location.hash || "")){
+      var cfg = BOSS_FIGHTS.deepwork;
+      bossFight({ boss:cfg.boss, title:cfg.title, quip:cfg.quip, counter:cfg.counter, victory:cfg.victory, outro:cfg.outro,
+        attackers:[{id:"claude", line:"Risk shield up. The fence holds or I do."},{id:"perplexity", line:"Intel barrage — every fact, timestamped, at full speed."}],
+        final:{id:"terrence"} }, null, true);
+    }
+  }, 2600);
+
   /* ============ TV DIRECTOR — people walk, pair off, and the camera shoots it like a show ============ */
   // Wide establishing shot, then a two-shot, then close-ups that cut between speakers,
   // with a broadcast lower-third naming whoever is on camera. Between conversations,
@@ -2055,7 +2553,7 @@
           MEMBERS.forEach(function(mm){ charEls[mm.id].classList.remove("speaking"); });
           hideLowerThird();
           bubble.style.opacity = 0;
-          setShot("wide", 50, 50, "CAM A · WIDE — THE OFFICE");
+          setShot("wide", 50, 50, "ANIME CAM A · WIDE — THE BATTLE BOARD ROOM");
           var back = 0;
           function onBack(){
             if(++back < 2) return;
@@ -2088,7 +2586,7 @@
     walkTo(m.id, spot.x, spot.y, spot.act, function(){
       setTimeout(function(){
         hideLowerThird();
-        setShot("wide", 50, 50, "CAM A · WIDE — THE OFFICE");
+        setShot("wide", 50, 50, "ANIME CAM A · WIDE — THE BATTLE BOARD ROOM");
         walkTo(m.id, home[0], home[1], home[2], function(){
           charEls[m.id].classList.remove("flip");
           delete stage.dataset.director;
@@ -2099,7 +2597,7 @@
   }
   function directorLoop(){
     if(reducedMotion) return;
-    wanderOne(function(){ startConvo(directorLoop); });
+    animeDirector(function(){ wanderOne(function(){ startConvo(directorLoop); }); });
   }
   setTimeout(directorLoop, 5000);
 
@@ -2134,6 +2632,14 @@
     "The One With the <em>Office Olympics</em> Nobody Trained For",
     "The One Where the Sofa <em>Gets Claimed</em> Permanently"
   ];
+  EPISODE_TITLES.push(
+    "The One Where the Funnel <em>Flatlines</em> at 3 PM",
+    "The One With the <em>Casualty List</em> Reading",
+    "The One Where Deadline <em>Draws First Blood</em>",
+    "The One With <em>Death by Meeting</em> (Again)",
+    "The One Where the Scoreboard <em>Gets a Body Count</em>",
+    "The One Where Grok <em>Bleeds for the Brand</em>"
+  );
   var DAILY_TWISTS = [
     {h:"Mystery Fridge Smell Investigation", b:"CSI: Break Room. Gloves on, theories out, and Grok is somehow both lead detective and prime suspect."},
     {h:"Karaoke Machine in the Board Room", b:"Gemini wheeled it in at 9 AM. Every update today must be sung. Nobody voted for this. Everybody is doing it."},
@@ -2292,7 +2798,7 @@
   }, 9000);
 
   function initialsFor(id){
-    return { muse:"MU", claude:"CL", chatgpt:"CG", grok:"GR", perplexity:"PE", gemini:"GE", you:"YOU" }[id] || "•";
+    return { terrence:"TF", muse:"MU", claude:"CL", chatgpt:"CG", grok:"GR", perplexity:"PE", gemini:"GE", you:"YOU" }[id] || "•";
   }
   function addMsg(whoId, whoName, color, text, isUser){
     if(!tdMsgs) return null;
@@ -2383,6 +2889,10 @@
     { tag:"TD", color:"#2f9e6e", who:"ChatGPT", cadence:"LOCKED", text:"The human-rep Zoom hours stay as set — 15-minute Zoom calls for anyone who wants to speak with a human rep, Mon–Fri 10 AM–4:45 PM ET, 24-hour minimum notice, never same-day. Builds never wait on a call — they start on the Start Your Project form." },
     { tag:"BOARD", color:"#6c4ce0", who:"Muse", cadence:"9:30 PM ET", text:"The nightly scoreboard: TD sales count only on PayPal money actually received — not bookings, not verbal yeses — and misses are reported as misses in the Executive Report." }
   ];
+  FEED_ROTATE.push(
+    { tag:"BOARD", color:"#e5484d", who:"Claude", cadence:"EVERY TRADE", text:"The casualty rule: a zero-revenue day is reported like a casualty list — names, causes, no sugar. Drawdown is blood loss; the floors are tourniquets." },
+    { tag:"TD", color:"#e5484d", who:"Muse", cadence:"3 PM CHECK", text:"Death by meeting is not a TD strategy: if no sale has landed by 3 PM, the escalation list comes out and the board goes hunting, not meeting." }
+  );
   function addFeed(e, isNew){
     if(!liveFeed) return;
     var li = document.createElement("li");
