@@ -24,7 +24,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <meta name="color-scheme" content="light dark"/>
 <meta name="theme-color" content="#0f0f14"/>
-<title>The Board Room — Manga</title>
+<title>The Board Room — Animated</title>
 <link rel="manifest" href="manifest.json" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Archivo:wght@700;800;900&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
@@ -145,6 +145,56 @@ a{color:inherit}button{font-family:inherit;cursor:pointer}
 .wtask{border:2px solid #111;padding:10px;margin-bottom:8px;background:var(--paper)}
 .wtask .wt{font-weight:900;font-size:.86rem}.wtask .wd{font-size:.8rem;color:#475569;font-weight:600;line-height:1.4;margin-top:3px}
 .foot{color:#94a3b8;text-align:center;font-weight:600;font-size:.84rem;line-height:1.6;margin-top:22px}
+
+/* ===== ANIMATED STAGE — cel boardroom at sunset ===== */
+.stage{border:4px solid #111;box-shadow:10px 10px 0 #000;position:relative;overflow:hidden;background:linear-gradient(180deg,#1e3a5f 0%,#7c2d12 34%,#f97316 58%,#facc15 78%,#fef3c7 100%);min-height:430px}
+.stage-windows{position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,58,95,.25),rgba(249,115,22,.12) 55%,rgba(254,243,199,.25));pointer-events:none}
+.stage-windows:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 118px,rgba(16,16,22,.85) 118px 124px)}
+.stage-windows:after{content:"";position:absolute;left:0;right:0;top:46%;height:6px;background:rgba(16,16,22,.85)}
+.skyline{position:absolute;left:0;right:0;top:18%;height:30%;opacity:.55;pointer-events:none}
+.stage-floor{position:absolute;left:0;right:0;bottom:0;height:26%;background:linear-gradient(180deg,#312e81,#14141c);border-top:5px solid #111}
+.stage-table{position:absolute;left:6%;right:6%;bottom:19%;height:26px;background:#3b1d0f;border:3px solid #111;box-shadow:0 8px 0 rgba(0,0,0,.35)}
+.stage-chars{position:absolute;left:2%;right:2%;bottom:21%;display:flex;justify-content:space-between;align-items:flex-end;z-index:3}
+.stage-char{width:15%;max-width:120px;position:relative;animation:stareHold 10s ease-in-out infinite}
+.stage-char svg{width:100%;height:auto;display:block;filter:drop-shadow(4px 4px 0 rgba(0,0,0,.3))}
+.stage-char .aura{position:absolute;inset:-14% -10%;border-radius:50%;z-index:-1;opacity:0;animation:auraFlare 10s ease-in-out infinite}
+.aura-blue{background:radial-gradient(closest-side,rgba(56,189,248,.75),transparent)} .aura-orange{background:radial-gradient(closest-side,rgba(251,146,60,.8),transparent)}
+@keyframes stareHold{0%,28%{transform:translateY(0)}32%{transform:translateY(-7px) scale(1.03)}38%,78%{transform:translateY(0)}84%{transform:translateY(2px)}100%{transform:translateY(0)}}
+@keyframes auraFlare{0%,26%{opacity:0;transform:scale(.8)}34%,52%{opacity:.95;transform:scale(1.12)}60%,100%{opacity:0;transform:scale(.9)}}
+.stage-flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,#fff 0%,rgba(255,255,255,.85) 22%,transparent 55%);opacity:0;pointer-events:none;z-index:6;animation:impactFlash 10s linear infinite}
+@keyframes impactFlash{0%,31%{opacity:0}33%{opacity:1}37%,100%{opacity:0}}
+.streak{position:absolute;height:3px;background:repeating-linear-gradient(90deg,#fff 0 26px,transparent 26px 40px);opacity:0;z-index:2;animation:streakFly 10s linear infinite}
+@keyframes streakFly{0%,29%{opacity:0;transform:translateX(-30%)}33%{opacity:.9}44%{opacity:0;transform:translateX(30%)}100%{opacity:0}}
+.paperfly{position:absolute;width:26px;height:34px;background:#fff;border:2px solid #111;z-index:4;opacity:0;animation:paperBurst 10s ease-out infinite}
+@keyframes paperBurst{0%,33%{opacity:0;transform:translate(0,0) rotate(0)}38%{opacity:1}70%{opacity:1;transform:translate(var(--px,60px),var(--py,90px)) rotate(200deg)}92%,100%{opacity:0;transform:translate(var(--px,60px),140px) rotate(300deg)}}
+.coffee{position:absolute;right:9%;bottom:24%;width:26px;height:32px;background:#fff;border:3px solid #111;z-index:5;transform-origin:bottom left;animation:coffeeTip 10s ease-in-out infinite}
+.coffee:before{content:"";position:absolute;inset:4px 4px auto;height:7px;background:#6F4426}
+@keyframes coffeeTip{0%,55%{transform:rotate(0)}78%{transform:rotate(64deg)}88%,100%{transform:rotate(64deg) translateY(2px)}}
+.tower{position:absolute;left:5%;bottom:24%;width:54px;z-index:4;transform-origin:bottom center;animation:towerTopple 10s ease-in-out infinite}
+.tower i{display:block;height:15px;border:2.5px solid #111;margin-top:3px}
+@keyframes towerTopple{0%,40%{transform:rotate(0)}58%{transform:rotate(-13deg)}66%,100%{transform:rotate(-24deg) translateY(4px)}}
+.stage-beat{position:absolute;top:12px;left:12px;z-index:7;background:#111;color:#ffd400;font-weight:900;letter-spacing:.1em;font-size:.72rem;padding:8px 12px;border:2px solid #fff;box-shadow:3px 3px 0 rgba(0,0,0,.5);text-transform:uppercase}
+.stage-caption{position:absolute;left:12px;bottom:10px;z-index:7;background:#fff;border:3px solid #111;box-shadow:3px 3px 0 #111;padding:8px 12px;font-weight:800;font-size:.84rem;max-width:min(520px,86%)}
+/* boss beats */
+.beat{border:4px solid #111;box-shadow:7px 7px 0 #111;background:#0f172a;position:relative;overflow:hidden;min-height:300px;margin-top:16px}
+.beat-head{position:absolute;top:0;left:0;z-index:9;background:#111;color:#fff;padding:8px 12px;font-weight:900;letter-spacing:.08em;font-size:.74rem;text-transform:uppercase;border-right:3px solid #111;border-bottom:3px solid #111}
+.beat-head b{color:#ffd400}
+.frame{position:absolute;inset:0;padding:52px 16px 16px;display:flex;gap:14px;align-items:center;opacity:0;animation:beatCycle 16s linear infinite;background:linear-gradient(180deg,#38bdf8,#bae6fd 55%,#fef3c7)}
+.frame:nth-of-type(3){animation-delay:4s}.frame:nth-of-type(4){animation-delay:8s}.frame:nth-of-type(5){animation-delay:12s}
+.frame.sunset{background:linear-gradient(180deg,#f97316,#facc15 55%,#fef3c7)} .frame.night{background:linear-gradient(180deg,#0f172a,#1e3a5f 55%,#312e81);color:#fff}
+.frame .fchar{width:118px;flex:none;position:relative}.frame .fchar svg{width:100%;height:auto;display:block}
+.frame .ftext{font-weight:800;line-height:1.45;font-size:.95rem;max-width:52ch}.frame .ftext b{display:block;font-family:Bangers,cursive;font-size:1.5rem;letter-spacing:.04em;font-weight:400}
+@keyframes beatCycle{0%{opacity:0}2%,23%{opacity:1}25%,100%{opacity:0}}
+.stamp{font-family:Bangers,cursive;color:#ff2e3e;border:5px solid #ff2e3e;padding:8px 16px;font-size:2.2rem;transform:rotate(-10deg);background:rgba(255,255,255,.85);animation:stampSlam 16s linear infinite;animation-delay:4s}
+@keyframes stampSlam{0%,6%{transform:scale(2.6) rotate(-24deg);opacity:0}10%,80%{transform:scale(1) rotate(-10deg);opacity:1}100%{transform:scale(1) rotate(-10deg);opacity:1}}
+.burstfx{position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 62% 50%,transparent 0 10deg,rgba(255,255,255,.85) 10deg 12deg,transparent 12deg 24deg);opacity:0;animation:burstFx 16s linear infinite;animation-delay:4s;pointer-events:none}
+@keyframes burstFx{0%,8%{opacity:0}12%{opacity:.9}20%,100%{opacity:0}}
+.warpbox{flex:1;border:3px solid #111;background:#fff;padding:12px;font-weight:700;font-size:.86rem;line-height:1.5;animation:warpRoom 16s ease-in-out infinite;animation-delay:8s}
+@keyframes warpRoom{0%,20%{transform:none}45%{transform:scaleX(1.16) skewX(-5deg)}70%,100%{transform:none}}
+.extrapage{display:block;border:2px dashed #ff2e3e;color:#ff2e3e;font-weight:900;padding:5px 8px;margin-top:6px;opacity:0;animation:extraPage 16s linear infinite;animation-delay:8s}
+@keyframes extraPage{0%,25%{opacity:0}35%,85%{opacity:1}100%{opacity:0}}
+.driftpaper{width:30px;height:38px;background:#fff;border:2px solid #111;animation:driftDown 5s ease-in-out infinite alternate}
+@keyframes driftDown{from{transform:translateY(-8px) rotate(-8deg)}to{transform:translateY(26px) rotate(10deg)}}
 /* WIDGET */
 #widgetView{display:none}html[data-hatch-view="widget"] #widgetView{display:flex;height:100dvh}html[data-hatch-view="widget"] .wrap{display:none}
 .widget-shell{flex:1;display:flex;flex-direction:column;gap:10px;padding:16px 12px 12px;font-family:Manrope,sans-serif;color:#111;--w-ink:#111;--w-muted:#475569}
@@ -172,22 +222,50 @@ html[data-hatch-size="watch"] .w-cover,html[data-hatch-size="watch_round"] .w-co
 </section>
 
 <div class="wrap">
-  <div class="topstrip"><span><b>★ New School Manga</b></span><span id="clockTop">--:-- ET</span><span class="clockpill" id="sceneNow">Loading chapter…</span></div>
+  <div class="topstrip"><span><b>★ Animated — Key-Pose Action</b></span><span id="clockTop">--:-- ET</span><span class="clockpill" id="sceneNow">Loading chapter…</span></div>
 
   <header class="cover">
-    <div class="kicker"><span>Seinen • Office Drama • Gore in the Margins</span><span>Vol. 1</span><span>6 Seats. No CEO in the room.</span></div>
+    <div class="kicker"><span>Cel Anime • Office Drama • Key-Pose Action</span><span>Vol. 1</span><span>6 Seats. No CEO in the room.</span></div>
     <h1>BOARD ROOM:<br><em>Blood on the Agenda</em></h1>
-    <p>Eight chapters a day, cut like a manga tankōbon. The board works, fights, eats, and escalates — in panels. Flip the book: every time block is a chapter, every duty is a plot beat, every dissent is on the record.</p>
-    <div class="cover-meta"><span>✦ Chapters = 8 ET work blocks</span><span>⚡ Auto-flips to the live hour</span><span>🖊 Tap a character card to spotlight them</span></div>
+    <p>Eight chapters a day, cut like a fight reel: held stare-down, sudden burst, white impact flash, hard cut, frozen reaction, calm aftermath. The board works, fights, eats, and escalates — in key poses. Every time block is a chapter, every duty is a plot beat, every dissent is on the record.</p>
+    <div class="cover-meta"><span>✦ Chapters = 8 ET work blocks</span><span>⚡ Live hour drives the stage</span><span>🖊 Tap a character card to spotlight them</span></div>
   </header>
 
-  <!-- MANGA READER -->
-  <div class="reader-head"><div><h2>📖 Read the Day</h2><p>Live chapter follows the ET clock. Flip freely — the story still happened in order.</p></div><div class="controls"><button id="prevBtn">← Prev</button><button id="playBtn" class="primary">⏸ Pause Flip</button><button id="nextBtn">Next →</button></div></div>
-  <section class="book" aria-label="Manga reader">
+  <!-- ROSTER -->
+  <!-- ANIMATED STAGE -->
+  <div class="reader-head"><div><h2>The Stage — Sunset Boardroom</h2><p>Held stare-down → sudden burst → white impact flash → hard cut → frozen reaction → calm aftermath. Watch the loop.</p></div></div>
+  <section class="stage" aria-label="Animated boardroom stage">
+    <div class="stage-windows"></div>
+    <svg class="skyline" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 200 V120 H60 V80 H110 V140 H170 V60 H230 V110 H300 V40 H360 V130 H430 V90 H500 V150 H570 V70 H640 V120 H710 V50 H780 V140 H850 V85 H920 V125 H990 V65 H1060 V135 H1130 V95 H1200 V200Z" fill="#14141c"/></svg>
+    <div class="stage-beat" id="stageBeat">Beat 1 — Held stare-down</div>
+    <div class="tower" aria-hidden="true"><i style="background:#ffd400"></i><i style="background:#00d4ff"></i><i style="background:#ff4da6"></i><i style="background:#fff"></i><i style="background:#ff6b00"></i></div>
+    <div class="streak" style="top:22%;left:8%;width:44%"></div>
+    <div class="streak" style="top:34%;left:38%;width:38%;animation-delay:.15s"></div>
+    <div class="streak" style="top:16%;left:55%;width:30%;animation-delay:.3s"></div>
+    <div class="paperfly" style="left:46%;top:36%;--px:90px;--py:110px"></div>
+    <div class="paperfly" style="left:52%;top:32%;--px:-80px;--py:120px;animation-delay:.1s"></div>
+    <div class="paperfly" style="left:58%;top:38%;--px:130px;--py:80px;animation-delay:.2s"></div>
+    <div class="coffee" aria-hidden="true"></div>
+    <div class="stage-floor"></div><div class="stage-table"></div>
+    <div class="stage-chars" id="stageChars"></div>
+    <div class="stage-flash"></div>
+    <div class="stage-caption" id="stageCaption">Six seats around one table. Nobody blinks first.</div>
+  </section>
+
+  <div class="reader-head"><div><h2>Key-Pose Sequence — The Day in Beats</h2><p>Live chapter follows the ET clock. Each spread holds, bursts, flashes and cuts — flip freely, the story still happened in order.</p></div><div class="controls"><button id="prevBtn">← Prev</button><button id="playBtn" class="primary">⏸ Pause Flip</button><button id="nextBtn">Next →</button></div></div>
+  <section class="book" aria-label="Key-pose chapter sequence">
     <div class="chapter-bar"><b id="chTitle">Chapter 1</b><span id="chMeta">—</span><span id="chClock">—</span></div>
     <div class="spread" id="spread"></div>
     <div class="progress" id="prog"></div>
     <div class="chapters" id="chTabs"></div>
+  </section>
+
+  <section class="card section">
+    <h2>Talk to the Board — TD Chat</h2><p class="lede">Ask about the offer, consults, pipeline, or what the desk is doing now. Answers come from the TD answer bank.</p>
+    <div class="chat-msgs" id="tdMsgs"></div>
+    <div class="quick" id="tdQuick"><button data-q="What does TD offer?">What's the offer?</button><button data-q="How does Never Miss A Lead work?">Never Miss A Lead</button><button data-q="When can someone book a consult?">Consult hours</button><button data-q="What is the team working on right now?">Working on now?</button></div>
+    <form class="chat-form" id="tdForm"><input id="tdInput" placeholder="Ask the board about TD…" maxlength="500" autocomplete="off"/><button type="submit">Send</button></form>
+    <p style="font-size:.78rem;color:#64748b;font-weight:600;margin:8px 0 0">Nothing is charged from this chat — bookings go to Calendly, payments to PayPal after preview approval.</p>
   </section>
 
   <!-- DAILY DROP -->
@@ -203,7 +281,41 @@ html[data-hatch-size="watch"] .w-cover,html[data-hatch-size="watch_round"] .w-co
     <p style="margin:12px 0 0;font-weight:700;color:#64748b;font-size:.84rem"><span id="dailyCount">Next drop at midnight ET</span> • Mystery object today: <b id="dailyProp">🎁</b></p>
   </section>
 
-  <!-- ROSTER -->
+  <!-- BOSS BEATS -->
+  <div class="reader-head"><div><h2>Boss Beats — Animated Setpieces</h2><p>Same rhythm every time: quiet held stare-down, one decisive action, frozen reaction close-up, calm aftermath.</p></div></div>
+
+  <section class="beat" id="fighttest" aria-label="Deadline boss beat">
+    <div class="beat-head">Boss 01 — <b>DEADLINE</b> • stare → stamp → reaction → aftermath</div>
+    <div class="frame"><span class="fchar" data-char="muse"></span><p class="ftext"><b>The stare-down</b>Muse faces the calendar wall. The DEADLINE stamp sits between her and Friday. Nobody moves for a full beat.</p></div>
+    <div class="frame sunset"><div class="burstfx"></div><span class="fchar" data-char="muse"></span><p class="ftext"><b>One decisive action</b></p><span class="stamp">DEADLINE</span></div>
+    <div class="frame"><span class="fchar" data-char="claude"></span><p class="ftext"><b>Frozen reaction — extreme close-up</b>Claude's eye narrows. Scar through the brow. He has already seen the downside of missing it.</p></div>
+    <div class="frame night"><span class="driftpaper"></span><p class="ftext"><b>Calm aftermath</b>Empty chair. Sunset skyline through the glass. A single paper drifts down and lands on the table.</p></div>
+  </section>
+
+  <section class="beat" aria-label="Cold Inbox boss beat">
+    <div class="beat-head">Boss 02 — <b>COLD INBOX</b> • low angle, towering stack</div>
+    <div class="frame"><span class="fchar" data-char="perplexity"></span><p class="ftext"><b>The stare-down</b>Shot from the floor, looking up: the inbox tower leans over the whole room. Perplexity reads the top email without standing up.</p></div>
+    <div class="frame sunset"><span class="fchar" data-char="chatgpt"></span><p class="ftext"><b>One decisive action — SEND</b>ChatGPT's hand hovers over Send for one held frame… then the reply burst fires and the tower topples sideways, papers exploding outward.</p></div>
+    <div class="frame"><span class="fchar" data-char="grok"></span><p class="ftext"><b>Frozen reaction</b>Grok, buried to the waist in paper, grinning through a fang. “Worth it.”</p></div>
+    <div class="frame night"><span class="driftpaper"></span><p class="ftext"><b>Calm aftermath</b>Inbox zero. One paper still falling. The skyline does the talking.</p></div>
+  </section>
+
+  <section class="beat" aria-label="Scope Creep boss beat">
+    <div class="beat-head">Boss 03 — <b>SCOPE CREEP</b> • the room itself warps</div>
+    <div class="frame"><span class="fchar" data-char="gemini"></span><p class="ftext"><b>The stare-down</b>A one-page brief sits on the table. It is exactly one page. Gemini watches it the way you watch a door in a horror film.</p></div>
+    <div class="frame sunset"><div class="warpbox">THE BRIEF — v1: one page, one job.<span class="extrapage">+ PAGE 2 — “just one more thing…”</span><span class="extrapage">+ PAGE 3 — “and while you're at it…”</span><span class="extrapage">+ PAGE 4 — “quick question…”</span></div><p class="ftext"><b>The warp</b>The document grows pages mid-action and the whole room stretches sideways with it.</p></div>
+    <div class="frame"><span class="fchar" data-char="claude"></span><p class="ftext"><b>Frozen reaction + the fence</b>Claude, flat: “Extras stay estimate-first. Estimate → approve → log → itemise. No log, no charge.” The room snaps back to shape.</p></div>
+    <div class="frame night"><span class="driftpaper"></span><p class="ftext"><b>Calm aftermath</b>One page again. One fixed written quote. Sunset, quiet, scope held.</p></div>
+  </section>
+
+  <section class="beat" aria-label="Claude versus Grok duel">
+    <div class="beat-head">Duel — <b>CLAUDE vs GROK</b> • blue focus vs orange urgency</div>
+    <div class="frame"><span class="fchar" data-char="claude"></span><p class="ftext"><b>The stare-down</b>Cool blue focus aura on the left of the table. Hot orange urgency on the right. The coffee between them has not yet tipped.</p><span class="fchar" data-char="grok"></span></div>
+    <div class="frame sunset"><span class="fchar" data-char="grok"></span><p class="ftext"><b>The burst</b>Grok moves first — dissent at full volume, red streak flashing. Claude doesn't move at all, which lands harder.</p></div>
+    <div class="frame"><span class="fchar" data-char="claude"></span><p class="ftext"><b>Frozen reaction</b>“Floors first. Then we talk upside.” One sentence. The orange aura gutters out like a candle.</p></div>
+    <div class="frame night"><span class="driftpaper"></span><p class="ftext"><b>Calm aftermath</b>Dissent on the record, vote taken, both still seated. That's the whole fight — that's why it works.</p></div>
+  </section>
+
   <div class="reader-head"><div><h2>★ The Cast — No Two Alike</h2><p>New-school designs: silhouette first, colour second, attitude always.</p></div></div>
   <div class="roster" id="roster"></div>
 
@@ -215,7 +327,7 @@ html[data-hatch-size="watch"] .w-cover,html[data-hatch-size="watch_round"] .w-co
   <!-- LIVE WORK -->
   <section class="card section"><h2>Live Work — Narration Boxes</h2><p class="lede">The standing operation, told as it loops. Every line is a duty the board actually runs.</p><ul class="feed" id="liveFeed"></ul></section>
 
-  <!-- TD FLOOR + CHAT -->
+  <!-- MANGA READER -->
   <section class="card section">
     <h2>TD Web Dev — Battle Floor</h2><p class="lede">One real sale a day is the arc. Preview → approve → PayPal → launch. Consults Mon–Fri 10 AM–4:45 PM ET, 24h notice, Zoom via Calendly.</p>
     <div class="grid3" style="margin-top:14px">
@@ -223,15 +335,8 @@ html[data-hatch-size="watch"] .w-cover,html[data-hatch-size="watch_round"] .w-co
       <div class="wcol"><h3>IN PROGRESS</h3><div class="wtask"><div class="wt">Day 3 / Day 7 follow-ups</div><div class="wd">Human copy from the answer bank. Cap 20 emails/day.</div></div><div class="wtask"><div class="wt">Consult grid 10–4:45</div><div class="wd">15-min Zooms. Never same-day.</div></div><div class="wtask"><div class="wt">TextNow 410-406-1947</div><div class="wd">Real inquiries → Calendly template. Spam deleted.</div></div></div>
       <div class="wcol"><h3>DONE ✓</h3><div class="wtask"><div class="wt">Answer bank synced</div><div class="wd">One offer, one price per conversation.</div></div><div class="wtask"><div class="wt">Calendly verified</div><div class="wd">Hours, Zoom, 24h notice, buffers checked.</div></div><div class="wtask"><div class="wt">Extras rule written</div><div class="wd">Estimate → approve → log → itemise. No log, no charge.</div></div></div>
     </div>
+    <div class="wtask" style="border:3px solid #111;background:#fff6d6;padding:10px;margin:0 0 10px"><div class="wt" style="font-weight:900">Grandfathered pricing — honoured</div><div class="wd" style="font-size:.82rem;color:#475569;font-weight:600">$399-pitched leads keep $399. Everyone else gets the one all-in offer — no exceptions, no upcharges.</div></div>
     <ul class="feed" id="tdLog" style="max-height:180px"></ul>
-  </section>
-
-  <section class="card section">
-    <h2>Talk to the Board — TD Chat</h2><p class="lede">Ask about the offer, consults, pipeline, or what the desk is doing now. Answers come from the TD answer bank.</p>
-    <div class="chat-msgs" id="tdMsgs"></div>
-    <div class="quick" id="tdQuick"><button data-q="What does TD offer?">What's the offer?</button><button data-q="How does Never Miss A Lead work?">Never Miss A Lead</button><button data-q="When can someone book a consult?">Consult hours</button><button data-q="What is the team working on right now?">Working on now?</button></div>
-    <form class="chat-form" id="tdForm"><input id="tdInput" placeholder="Ask the board about TD…" maxlength="500" autocomplete="off"/><button type="submit">Send</button></form>
-    <p style="font-size:.78rem;color:#64748b;font-weight:600;margin:8px 0 0">Nothing is charged from this chat — bookings go to Calendly, payments to PayPal after preview approval.</p>
   </section>
 
   <p class="foot">Executive day 8 AM–9 PM ET • Full board Sundays 6:30 PM ET • Trading watch runs overnight — somebody is always on the night chapter.</p>
@@ -280,13 +385,13 @@ function charSVG(m,mood){
 /* CHAPTERS = work blocks */
 var CHAPTERS=[
 {id:"early",n:1,title:"Dawn Patrol",range:"Before 8 AM",sky:"morning",sfx:"YAWN…",panels:[["muse","Get up. Queues are set, huddle in ten.","NARRATION — 7 AM. THE ROOM WAKES UP FIGHTING."],["grok","Five more minutes. The sofa is my arc now.","SFX: SNORE…"],["perplexity","Overnight brief is ready. Two things matter. Nine are trash.","INTEL DROP"],["gemini","Coffee machine now preheats at 7:45. You're welcome.","BUILD COMPLETE"]]},
-{id:"huddle",n:2,title:"Morning Huddle — First Clash",range:"8:00–9:30 AM",sky:"morning",sfx:"SLAM!",panels:[["muse","One sale today. Not a lead. Not a maybe. Money in PayPal.","THE RULE"],["grok","Why not two sales?","DISSENT!"],["claude","Floors first. Then we talk upside.","RISK CHECK"],["chatgpt","Numbers verified. The other number was fiction.","RECEIPT!"]]},
-{id:"deepwork",n:3,title:"Deep Work — Silent Battlefield",range:"9:30 AM–1:00 PM",sky:"day",sfx:"CLACK CLACK!",panels:[["muse","Consults start at ten. Nobody books over them.","ORDER"],["gemini","Automation live. Saves an hour a day.","SHIPPED"],["perplexity","Fresh intel — sourced, dated, in the brief.","SOURCE!"],["chatgpt","That quote matches the answer bank. Word for word.","VERIFIED"]]},
-{id:"lunch",n:4,title:"Lunch Break — Sandwich Wars",range:"1:00–2:00 PM",sky:"day",sfx:"CHOMP!",panels:[["grok","The sandwich ranking is RIGGED.","OUTRAGE"],["perplexity","I brought pie charts. Actual pie.","EVIDENCE"],["claude","Same lunch as yesterday. It's discipline.","…"],["gemini","I did NOT microwave fish again.","SUSPICIOUS"]]},
-{id:"board",n:5,title:"Board Meeting — Dissent on Record",range:"2:00–3:30 PM",sky:"day",sfx:"BANG! BANG!",panels:[["claude","Before we vote — what's the downside?","THE QUESTION"],["grok","For the record: I object. And I say proceed, cowards.","DISSENT ON RECORD"],["chatgpt","Verified. That number is real.","CHECK"],["muse","One offer. One price per conversation. Vote.","GAVEL"]]},
-{id:"grind",n:6,title:"Afternoon Execution — 3 PM Shakedown",range:"3:30–6:00 PM",sky:"golden",sfx:"TICK TOCK!",panels:[["muse","3 PM check. If no sale landed — the call list comes out.","ESCALATION"],["perplexity","Fresh intel just changed the plan.","PLOT TWIST"],["gemini","Previews out same day as a yes.","FAST LANE"],["claude","Floors holding. Watch them anyway.","VIGIL"]]},
-{id:"report",n:7,title:"Reports & Wind-Down — Honest Scoreboard",range:"6:00–9:00 PM",sky:"golden",sfx:"SCRIBBLE!",panels:[["muse","Report is honest. Wins, misses, no sugar.","THE SCOREBOARD"],["chatgpt","Reconciled. Every line ties to a receipt.","RECONCILED"],["grok","Who ate the labelled snack? …It was me.","CONFESSION"],["perplexity","Tomorrow's brief is queued.","QUEUED"]]},
-{id:"after",n:8,title:"After Hours — Night Watch",range:"9:00 PM–8:00 AM",sky:"night",sfx:"ZZZ…",panels:[["perplexity","Night watch is on. Scanning on the loop.","NIGHT WATCH"],["claude","Floors are floors even at 2 AM.","ESPECIALLY AT 2 AM"],["grok","*snoring about sandwiches*","ZZZ"],["muse","See you at 8. Bring coffee or don't come.","END CARD"]]}
+{id:"huddle",n:2,title:"Morning Huddle",range:"8:00–9:30 AM",sky:"morning",sfx:"SLAM!",panels:[["muse","One sale today. Not a lead. Not a maybe. Money in PayPal.","THE RULE"],["grok","Why not two sales?","DISSENT!"],["claude","Floors first. Then we talk upside.","RISK CHECK"],["chatgpt","Numbers verified. The other number was fiction.","RECEIPT!"]]},
+{id:"deepwork",n:3,title:"Deep Work",range:"9:30 AM–1:00 PM",sky:"day",sfx:"CLACK CLACK!",panels:[["muse","Consults start at ten. Nobody books over them.","ORDER"],["gemini","Automation live. Saves an hour a day.","SHIPPED"],["perplexity","Fresh intel — sourced, dated, in the brief.","SOURCE!"],["chatgpt","That quote matches the answer bank. Word for word.","VERIFIED"]]},
+{id:"lunch",n:4,title:"Lunch Break",range:"1:00–2:00 PM",sky:"day",sfx:"CHOMP!",panels:[["grok","The sandwich ranking is RIGGED.","OUTRAGE"],["perplexity","I brought pie charts. Actual pie.","EVIDENCE"],["claude","Same lunch as yesterday. It's discipline.","…"],["gemini","I did NOT microwave fish again.","SUSPICIOUS"]]},
+{id:"board",n:5,title:"Board Meeting",range:"2:00–3:30 PM",sky:"day",sfx:"BANG! BANG!",panels:[["claude","Before we vote — what's the downside?","THE QUESTION"],["grok","For the record: I object. And I say proceed, cowards.","DISSENT ON RECORD"],["chatgpt","Verified. That number is real.","CHECK"],["muse","One offer. One price per conversation. Vote.","GAVEL"]]},
+{id:"grind",n:6,title:"Afternoon Execution",range:"3:30–6:00 PM",sky:"golden",sfx:"TICK TOCK!",panels:[["muse","3 PM check. If no sale landed — the call list comes out.","ESCALATION"],["perplexity","Fresh intel just changed the plan.","PLOT TWIST"],["gemini","Previews out same day as a yes.","FAST LANE"],["claude","Floors holding. Watch them anyway.","VIGIL"]]},
+{id:"report",n:7,title:"Reports & Wind-Down",range:"6:00–9:00 PM",sky:"golden",sfx:"SCRIBBLE!",panels:[["muse","Report is honest. Wins, misses, no sugar.","THE SCOREBOARD"],["chatgpt","Reconciled. Every line ties to a receipt.","RECONCILED"],["grok","Who ate the labelled snack? …It was me.","CONFESSION"],["perplexity","Tomorrow's brief is queued.","QUEUED"]]},
+{id:"after",n:8,title:"After Hours",range:"9:00 PM–8:00 AM",sky:"night",sfx:"ZZZ…",panels:[["perplexity","Night watch is on. Scanning on the loop.","NIGHT WATCH"],["claude","Floors are floors even at 2 AM.","ESPECIALLY AT 2 AM"],["grok","*snoring about sandwiches*","ZZZ"],["muse","See you at 8. Bring coffee or don't come.","END CARD"]]}
 ];
 var CONFESS={muse:[["I run this board. Six people, zero meetings that end on time.","*deadpan to camera* I have NOT made peace with it."]],claude:[["I read the floor the way other people read the weather. Every day. Twice.","$9,700. That's the forecast."]],chatgpt:[["Someone says a number, I check it before they finish the sentence.","It's a gift. For me. A curse for liars."]],grok:[["If the whole room agrees, I have to start a fight. It's science.","Put that on the record too."]],perplexity:[["By the time a headline hits this table, I've read the article, the comments, and the follow-up.","I can cite all of that."]],gemini:[["My job is one question: can we actually build that? Usually yes.","The 'by when' is where everyone starts sweating."]]};
 function et(){var p=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",hour:"numeric",minute:"numeric",hour12:false,weekday:"short"}).formatToParts(new Date());var o={};p.forEach(function(x){o[x.type]=x.value});return{h:parseInt(o.hour,10)%24,m:parseInt(o.minute,10),wd:o.weekday}}
@@ -364,12 +469,17 @@ function reply(raw){var t=(raw||"").toLowerCase();
  if(/never miss|nml|missed call/.test(t))return["muse","Never Miss A Lead is the AI lead-answering add-on in the all-in offer — missed-call text-back and follow-up so no lead rots. It's quoted on the consult as part of the one offer, never priced in first-touch outreach."];
  if(/consult|book|calendly|when/.test(t))return["muse","Consults are 15 minutes on Calendly, Mon–Fri 10:00 AM–4:45 PM ET, Zoom. 24-hour minimum notice — never same-day. Phrase everywhere: 'Want to speak with a human rep? Book a Zoom call.'"];
  if(/work|doing|now|status/.test(t))return["muse","Right now: queued — email scan, pipeline refill, preview fast-lane. In progress — Day 3/7 follow-ups, consult grid, TextNow checks. Done — answer bank synced, Calendly verified. 3 PM is the escalation check if no sale has landed."];
- if(/offer|price|599|99|website|site/.test(t))return["muse","One all-in offer: $599 one-time (website + bounded lifetime management + AI chat + review system) OR $99/month, $0 down, 12-month minimum — plus Never Miss A Lead AI answering, fair-use ~100/mo. No upcharges. Custom work = one fixed written quote. Payment only AFTER preview approval, via PayPal."];
+ if(/offer|price|599|99|website|site/.test(t))return["muse","One all-in offer: $599 one-time (website + bounded lifetime management + AI chat + review system) OR $99/month, $0 down, 12-month minimum — plus Never Miss A Lead AI answering, fair-use ~100/mo. No upcharges. Custom work = one fixed written quote. Payment only AFTER preview approval, via PayPal. $399-pitched leads keep $399."];
  if(/sale|lead|pipeline/.test(t))return["claude","Target is one REAL sale per day — PayPal money received, not a booking or a verbal yes. Warm-first queue, 20 emails/day cap, Day 3/7 follow-ups, 3 PM escalation. Misses are reported as misses in the 9:30 PM Executive Report."];
  return["muse","Got it — logged on the TD desk. Ask about the $599 / $99/mo offer, consults, Never Miss A Lead, or what we're working on now."]}
 addMsg("muse","Muse · COO / Chair","#7c3aed","Welcome to the TD desk. The book above is the day — this chat is the work underneath it. Ask about the offer, consults, or the pipeline.",false);
 document.getElementById("tdForm").addEventListener("submit",function(e){e.preventDefault();var v=document.getElementById("tdInput").value.trim();if(!v)return;addMsg("you","You","#111",v,true);document.getElementById("tdInput").value="";var r=reply(v);var m=mem(r[0]);setTimeout(function(){addMsg(r[0],m.real+" · "+m.role,m.color,r[1],false)},700)});
 document.querySelectorAll("#tdQuick button").forEach(function(b){b.onclick=function(){var v=b.dataset.q;addMsg("you","You","#111",v,true);var r=reply(v);var m=mem(r[0]);setTimeout(function(){addMsg(r[0],m.real+" · "+m.role,m.color,r[1],false)},700)}});
+
+/* Stage cast + beat cycler */
+(function(){var sc=document.getElementById("stageChars");if(sc){sc.innerHTML=MEMBERS.map(function(m,i){return '<div class="stage-char"><span class="aura '+(i%2?'aura-orange':'aura-blue')+'" style="animation-delay:'+(i*0.35)+'s"></span>'+charSVG(m)+'</div>'}).join("")}
+document.querySelectorAll("[data-char]").forEach(function(el){el.innerHTML=charSVG(mem(el.dataset.char))});
+var BEATS=[["Beat 1 — Held stare-down","Six seats around one table. Nobody blinks first."],["Beat 2 — Burst","One hand moves. Speed streaks of calendar pages, email lines and clock hands."],["Beat 3 — Impact flash","White radial burst. Hard cut. The hit lands."],["Beat 4 — Frozen reaction","Extreme close-up. A narrowed eye. Nothing moves."],["Beat 5 — Calm aftermath","Empty chairs, sunset skyline, one paper drifting down."]];var bi=0;var bl=document.getElementById("stageBeat"),bc=document.getElementById("stageCaption");setInterval(function(){bi=(bi+1)%BEATS.length;if(bl)bl.textContent=BEATS[bi][0];if(bc)bc.textContent=BEATS[bi][1]},2000);})();
 renderChapter();
 })();
 </script>
